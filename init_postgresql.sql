@@ -169,15 +169,6 @@ VALUES
      '$2b$12$kQICOKRmZQtA/aYUGIeTv.W3RNv.S4MqOUGrd.4yg1B8YifnakVky',
      1);
 
-INSERT INTO tipos_beneficios_ec (name) VALUES
-    ('Insumos agrícolas'),
-    ('Becas'),
-    ('Apoyo para vivienda'),
-    ('Recursos humanitarios'),
-    ('Apoyo económico'),
-    ('Vales de transporte'),
-    ('Canasta básica');
-
 WITH nuevo AS (
     INSERT INTO programas_ed
     (nombre, entidad_responsable, estado, tipo_beneficio, descripcion_beneficio,
