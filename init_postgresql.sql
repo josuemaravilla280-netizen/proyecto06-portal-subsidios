@@ -154,20 +154,21 @@ INSERT INTO personas_ed
 VALUES
     ('000000000', true, 'Administrador', 'PENDIENTE', 1, 1, 'Calle 1', '1900-01-01'),
     ('111111111', true, 'Operador',      'PENDIENTE', 1, 1, 'Calle 2', '1900-01-01'),
-    ('222222222', true, 'Beneficiario',  'PENDIENTE', 1, 1, 'Calle 3', '1900-01-01');
+    ('222222222', true, 'Beneficiario',  'PENDIENTE', 1, 1, 'Calle 3', '1900-01-01'),
+    ('123456789', true, 'test',  'test', 1, 2, 'Calle walaby', '2000-01-01');
 	
 INSERT INTO cuentas_staff_ed
     (persona_documento, contraseña_hash, rol, empresa, estado)
 VALUES
     ('000000000', '$2b$12$Mb5PjwALepi678TUXXcD0eBPUv.TE09155wkSoazTAPWpg7xBEoxG', 1, 1, 1),  -- Administrador
+    ('123456789', '$2b$12$kF/BzYyJVI8tACX2bDN87OtWeKQBQgCEGdy/j0abUSKg.StVAU0m.', 1, 1, 1),  -- Administrador
     ('111111111', '$2b$12$uOxl2VbBdjhH6EroHsMlh.c0HxVLgJJfRLJxyxCuPd7koygbbiJDq', 3, 1, 1);  -- Operador
 
 	INSERT INTO cuentas_beneficiarios_ed
     (persona_documento, contraseña_hash, estado)
 VALUES
-    ('222222222',
-     '$2b$12$kQICOKRmZQtA/aYUGIeTv.W3RNv.S4MqOUGrd.4yg1B8YifnakVky',
-     1);
+    ('222222222','$2b$12$kQICOKRmZQtA/aYUGIeTv.W3RNv.S4MqOUGrd.4yg1B8YifnakVky',1),
+     ('123456789', '$2b$12$zmtjUWhALmCUCVe4RswLB.OkuJLQG9ZB.nyWVHQNY1.v/rLNCEf.C',1);
 
 WITH nuevo AS (
     INSERT INTO programas_ed
