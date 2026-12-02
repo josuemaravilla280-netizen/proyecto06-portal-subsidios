@@ -1,19 +1,152 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal de Subsidios</title><link rel="stylesheet" href="./css/estilos.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Consulta y gestiona beneficios y subsidios de forma clara, segura y transparente con SUBSIDIA.">
+  <title>SUBSIDIA — Asegurando tu bienestar</title>
+  <link rel="icon" href="./favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/landing.css">
 </head>
 <body>
-  <main class="pantalla-layout" id="pantallaLogin">
-    <section class="tarjeta-beneficios">
-      <div class="encabezado-portal"><span class="icono-portal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg></span><span class="tag-portal">PORTAL MULTIEMPRESA</span></div>
-      <h1>Tus beneficios,<br>un proceso claro.</h1>
-      <p class="descripcion-portal">Una plataforma para administrar programas de ayuda y mantener la información organizada.</p>
-      <ul class="lista-beneficios">
-        <li><span class="icono-item" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><strong>Empresas y personal</strong><p>Registra programas y coordina la administración de beneficios.</p></div></li>
-        <li><span class="icono-item" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span><div><strong>Beneficiarios</strong><p>Organiza la información de las personas beneficiarias.</p></div></li>
-        <li><span class="icono-item" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/><path d="m9 12 2 2 4-4"/></svg></span><div><strong>Administración de plataforma</strong><p>Acceso según los permisos asignados a cada rol.</p></div></li>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="./index.html" aria-label="SUBSIDIA, inicio">
+        <span class="brand-symbol" aria-hidden="true"><img src="./img/logo.png" alt=""></span>
+        <span class="brand-name">SUBSIDIA<span>Asegurando tu bienestar</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#beneficios">Beneficios disponibles</a>
+        <a href="#como-funciona">¿Cómo funciona?</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="button button-outline button-small" href="./login.html">Consultar estado</a>
+        <a class="button button-primary button-small" href="./login.html">Iniciar sesión</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero section-shell" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="status-dot"></span>Gestión transparente y segura</span>
+        <h1>Tus beneficios y ayudas, <span>en un solo lugar</span></h1>
+        <p class="hero-description">Un portal para consultar beneficios, realizar trámites y gestionar programas de apoyo con claridad, para personas y empresas.</p>
+        <div class="hero-actions">
+          <a class="button button-primary button-large" href="./login.html">
+            Acceder al portal
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="button button-outline button-large" href="./login.html">Verificar elegibilidad</a>
+        </div>
+        <div class="hero-reassurance">
+          <span class="reassurance-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <p>Un proceso claro, con información protegida en cada paso.</p>
+        </div>
+      </div>
+
+      <div class="hero-visual" role="group" aria-label="Ilustración de apoyo comunitario y beneficios">
+        <img class="hero-photo" src="./img/imagen1.jpeg" alt="Entrega de ayuda y suministros a una comunidad">
+        <div class="visual-wash" aria-hidden="true"></div>
+        <div class="planet-emblem" aria-hidden="true">
+        
+        </div>
+        <div class="floating-card approved-card">
+          <span class="floating-icon success-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+          </span>
+          <span><strong>Subsidio aprobado</strong><small>Estado de ejemplo</small></span>
+        </div>
+        <div class="floating-card secure-card">
+          <span class="floating-icon secure-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>
+          </span>
+          <span><strong>Datos protegidos</strong><small>Seguridad en cada paso</small></span>
+        </div>
+        <span class="visual-caption">Apoyo que llega a quienes lo necesitan</span>
+      </div>
+    </section>
+
+    <section class="audience section-shell section-space" id="beneficios">
+      <div class="section-heading">
+        <span class="section-kicker">Un portal para cada necesidad</span>
+        <h2>¿A quién está dirigido?</h2>
+        <p>Una experiencia sencilla para las personas y organizaciones que hacen posible cada programa.</p>
+      </div>
+      <div class="audience-grid">
+        <article class="audience-card">
+          <span class="audience-icon icon-blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          </span>
+          <h3>Beneficiarios</h3>
+          <p>Consulta tus beneficios y realiza tus trámites de forma ágil y clara.</p>
+          <a href="./login.html">Acceder como beneficiario <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="audience-card">
+          <span class="audience-icon icon-green" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+          </span>
+          <h3>Empresas y personal</h3>
+          <p>Gestiona programas de apoyo y coordina la información de tu equipo.</p>
+          <a href="./login.html">Acceder como empresa <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="audience-card">
+          <span class="audience-icon icon-amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <h3>Administración</h3>
+          <p>Administra los programas con trazabilidad y acceso según cada rol.</p>
+          <a href="./login.html">Acceder a la plataforma <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="how-it-works section-space" id="como-funciona">
+      <div class="section-shell">
+        <div class="section-heading">
+          <span class="section-kicker">Simple, claro y seguro</span>
+          <h2>¿Cómo funciona?</h2>
+          <p>Tres pasos para consultar la información de tus beneficios.</p>
+        </div>
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-number">1</span>
+            <h3>Verifica tu identidad</h3>
+            <p>Ingresa con tu DUI o número de pasaporte.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number">2</span>
+            <h3>Consulta tus beneficios activos</h3>
+            <p>Revisa la información disponible para tu perfil.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number">3</span>
+            <h3>Recibe tu apoyo de forma segura</h3>
+            <p>Sigue el estado de tus trámites desde el portal.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="trust-banner section-shell" aria-label="Compromiso de SUBSIDIA">
+      <div class="trust-copy">
+        <span class="trust-kicker">SUBSIDIA</span>
+        <h2>Asegurando tu bienestar</h2>
+        <p>Una gestión transparente para acercar cada apoyo a las personas y empresas.</p>
+      </div>
+      <ul class="trust-points">
+        <li><span aria-hidden="true">✓</span>Protección de datos</li>
+        <li><span aria-hidden="true">✓</span>Soporte 24/7</li>
+        <li><span aria-hidden="true">✓</span>Procesos 100% digitales</li>
       </ul>
     </section>
     <section class="seccion-formulario">
@@ -26,15 +159,56 @@
                 <button type="submit" class="btn-continuar">Continuar</button>
       </form>
       
+
+    <section class="faq section-shell section-space" id="preguntas">
+      <div class="section-heading">
+        <span class="section-kicker">Estamos para ayudarte</span>
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>¿Qué necesito para ingresar al portal?</summary>
+          <p>Tu DUI o número de pasaporte y la contraseña de tu cuenta.</p>
+        </details>
+        <details>
+          <summary>¿Dónde puedo consultar mis beneficios?</summary>
+          <p>Inicia sesión y revisa la información disponible según tu perfil y los programas activos.</p>
+        </details>
+      </div>
     </section>
   </main>
-  <main class="panel-app oculto" id="panelApp">
-    <header class="barra-app"><div><span class="tag-portal">PORTAL MULTIEMPRESA</span><h1>Portal de Subsidios</h1><p id="datosUsuario"></p></div><button id="btnSalir" class="btn-secundario">Cerrar sesión</button></header>
-    <nav id="menuPrincipal" class="menu-principal" aria-label="Navegación principal"></nav>
-    <section id="vista" class="vista-panel"><h2>Bienvenido</h2><p>Seleccione una opción del menú según sus permisos.</p></section>
-  </main>
-  <footer><span>Subsidios · ayudas</span><div class="links-footer"><a href="#" data-static="privacidad">Privacidad y tratamiento de datos</a><a href="#" data-static="condiciones">Condiciones de uso</a></div></footer>
-  <script src="/js/common.js"defer></script>
-  <script src="/js/formularios.js"defer></script>
-  <script src="/js/app.js" defer></script>
-</body></html>
+
+  <footer class="site-footer">
+    <div class="footer-grid section-shell">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="./index.html" aria-label="SUBSIDIA, inicio">
+          <span class="brand-symbol" aria-hidden="true"><img src="./img/logo.png" alt=""></span>
+          <span class="brand-name">SUBSIDIA<span>Asegurando tu bienestar</span></span>
+        </a>
+        <p>Beneficios y subsidios gestionados con claridad y transparencia.</p>
+      </div>
+      <div class="footer-column">
+        <h2>Enlaces rápidos</h2>
+        <a href="#inicio">Inicio</a>
+        <a href="#beneficios">Beneficios disponibles</a>
+        <a href="#como-funciona">¿Cómo funciona?</a>
+      </div>
+      <div class="footer-column">
+        <h2>Ayuda</h2>
+        <a href="#preguntas">Preguntas frecuentes</a>
+        <a href="./login.html">Consultar estado</a>
+        <a href="./login.html">Iniciar sesión</a>
+      </div>
+      <div class="footer-column">
+        <h2>Información legal</h2>
+        <a href="./login.html#privacidad">Privacidad y tratamiento de datos</a>
+        <a href="./login.html#condiciones">Condiciones de uso</a>
+      </div>
+    </div>
+    <div class="footer-bottom section-shell">
+      <span>© SUBSIDIA · Asegurando tu bienestar</span>
+      <span>Una plataforma para gestionar apoyos de forma transparente.</span>
+    </div>
+  </footer>
+</body>
+</html>
