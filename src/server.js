@@ -15,10 +15,16 @@ app.disable('x-powered-by');
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: '100kb' }));
 app.use(express.urlencoded({ extended: false, limit: '100kb' }));
+// esta version de la funcion necesita https para funcionar
+// app.use(session({
+//     name: 'sid', secret: process.env.SESSION_SECRET || 'solo-desarrollo-cambie-este-secreto',
+//     resave: false, saveUninitialized: false,
+//     cookie: { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', maxAge: 1000 * 60 * 60 }
+// }));
 app.use(session({
     name: 'sid', secret: process.env.SESSION_SECRET || 'solo-desarrollo-cambie-este-secreto',
     resave: false, saveUninitialized: false,
-    cookie: { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', maxAge: 1000 * 60 * 60 }
+    cookie: { httpOnly: true, sameSite: 'lax', secure: false, maxAge: 1000 * 60 * 60 }
 }));
 app.use(express.static(path.join(__dirname, '..', 'public')));
 app.use('/api/catalogos', require('./routes/catalogos'));
