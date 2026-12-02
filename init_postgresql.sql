@@ -185,13 +185,13 @@ WITH nuevo AS (
     '2026-01-15',
     '2026-12-15',
     1,
-    '{[
+    '[
             {
                 "tipo": "numero",
                 "nombre": "funciones que actualmente no tienen uso porque las deje, por si acaso, no tener 4 verciones para la misma tabla",
                 "obligatorio": true
             }
-            ]}'::jsonb,
+            ]'::jsonb,
     '{
         "cantidad": 1,
         "unidad": "Paquete / kit",
