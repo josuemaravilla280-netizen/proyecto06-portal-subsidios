@@ -170,47 +170,50 @@ VALUES
      1);
 
 INSERT INTO tipos_beneficios_ec (name) VALUES
-  ('Insumos agrícolas'),
-  ('Becas'),
-  ('Apoyo para vivienda'),
-  ('Recursos humanitarios'),
-  ('Apoyo económico'),
-  ('Vales de transporte'),
-  ('Canasta básica');
+    ('Insumos agrícolas'),
+    ('Becas'),
+    ('Apoyo para vivienda'),
+    ('Recursos humanitarios'),
+    ('Apoyo económico'),
+    ('Vales de transporte'),
+    ('Canasta básica');
 
 WITH nuevo AS (
-  INSERT INTO programas_ed
+    INSERT INTO programas_ed
     (nombre, entidad_responsable, estado, tipo_beneficio, descripcion_beneficio,
-     fecha_inicio, fecha_final, perioricidad, requisitos, datos)
-  VALUES (
-    'programa test',
-	1,
-	1,
-    (SELECT id FROM tipos_beneficios_ec WHERE name   = 'Insumos agrícolas'),
+        fecha_inicio, fecha_final, perioricidad, requisitos, datos)
+    VALUES ('programa test',
+    1,
+    1,
+    (
+        SELECT id
+        FROM tipos_beneficios_ec
+        WHERE name = 'Insumos agrícolas'
+    ),
     'test insumos agricolas',
     '2026-01-15',
     '2026-12-15',
     1,
     '{[
-        {
-            "tipo": "numero",
-            "nombre": "funciones que actualmente no tienen uso porque las deje, por si acaso, no tener 4 verciones para la misma tabla",
-            "obligatorio": true
-        }
-        ]}'::jsonb,
+            {
+                "tipo": "numero",
+                "nombre": "funciones que actualmente no tienen uso porque las deje, por si acaso, no tener 4 verciones para la misma tabla",
+                "obligatorio": true
+            }
+            ]}'::jsonb,
     '{
-      "cantidad": 1,
-      "unidad": "Paquete / kit",
-      "cupos": 250,
-      "monto": 0,
-      "clave_correlativa": "PRG-AGR-02-001",
-      "composicion": "Semillas, fertilizante y herramientas básicas.",
-      "periodo": "Campaña 2026",
-      "criterios": ["unidad", "residencia", "declaracion", "consentimiento"]
-    }'::jsonb
-  )
-  RETURNING id
-)
+        "cantidad": 1,
+        "unidad": "Paquete / kit",
+        "cupos": 250,
+        "monto": 0,
+        "clave_correlativa": "PRG-AGR-02-001",
+        "composicion": "Semillas, fertilizante y herramientas básicas.",
+        "periodo": "Campaña 2026",
+        "criterios": ["unidad", "residencia", "declaracion", "consentimiento"]
+        }'::jsonb
+    )
+    RETURNING id
+    )
 INSERT INTO programas_departamentos_ep (programa_id, departamento_id)
 SELECT nuevo.id, d.id
 FROM nuevo
