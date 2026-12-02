@@ -350,9 +350,15 @@ h1, h2, h3 {
 .hero-visual {
   position: relative;
   isolation: isolate;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  align-content: flex-end;
+  justify-content: center;
+  gap: 16px;
   min-height: 480px;
+  padding: 28px 24px 62px;
   overflow: visible;
   border: 1px solid rgba(186, 230, 253, 0.75);
   border-radius: 32px;
@@ -371,7 +377,7 @@ h1, h2, h3 {
   height: 100%;
   border-radius: inherit;
   object-fit: cover;
-  opacity: 0.4;
+  opacity: 0.75;
 }
 
 .visual-wash {
@@ -379,30 +385,36 @@ h1, h2, h3 {
   z-index: -1;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(135deg, rgba(240, 249, 255, 0.45), rgba(240, 253, 244, 0.38));
+  background: linear-gradient(135deg, rgba(240, 249, 255, 0.2), rgba(240, 253, 244, 0.16));
 }
 
 .planet-emblem {
+  flex: 0 0 100%;
   width: min(68%, 330px);
+  margin-inline: auto;
+  margin-bottom: auto;
   filter: drop-shadow(0 18px 22px rgba(15, 41, 66, 0.14));
   animation: float-gently 5s ease-in-out infinite;
 }
 
-.planet-emblem svg {
+.planet-emblem svg,
+.planet-emblem img {
   width: 100%;
   height: auto;
 }
 
 .floating-card {
-  position: absolute;
+  position: static;
   display: flex;
   align-items: center;
   gap: 11px;
-  min-width: 220px;
-  padding: 13px 15px;
+  flex: 1 1 200px;
+  max-width: 245px;
+  min-width: 185px;
+  padding: 12px 14px;
   border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.88);
   box-shadow: 0 14px 36px rgba(15, 41, 66, 0.13);
   backdrop-filter: blur(14px);
 }
@@ -422,14 +434,12 @@ h1, h2, h3 {
   font-size: 0.69rem;
 }
 
-.approved-card {
-  top: 13%;
-  right: -24px;
-}
-
+.approved-card,
 .secure-card {
-  bottom: 17%;
-  left: -28px;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
 }
 
 .floating-icon {
@@ -463,9 +473,13 @@ h1, h2, h3 {
 
 .visual-caption {
   position: absolute;
-  right: 20px;
-  bottom: 17px;
-  color: #475569;
+  right: 16px;
+  bottom: 14px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: var(--navy);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
   font-size: 0.69rem;
   font-weight: 600;
 }
@@ -862,14 +876,6 @@ h1, h2, h3 {
     gap: 34px;
   }
 
-  .approved-card {
-    right: -12px;
-  }
-
-  .secure-card {
-    left: -12px;
-  }
-
   .footer-grid {
     gap: 26px;
   }
@@ -949,8 +955,10 @@ h1, h2, h3 {
   }
 
   .hero-visual {
+    gap: 14px;
     min-height: 360px;
     margin-inline: 6px;
+    padding: 24px 18px 54px;
     border-radius: 24px;
   }
 
@@ -959,18 +967,9 @@ h1, h2, h3 {
   }
 
   .floating-card {
-    min-width: 190px;
+    flex: 1 1 155px;
+    min-width: 150px;
     padding: 10px 12px;
-  }
-
-  .approved-card {
-    top: 11%;
-    right: -8px;
-  }
-
-  .secure-card {
-    bottom: 15%;
-    left: -8px;
   }
 
   .visual-caption {
@@ -1081,11 +1080,14 @@ h1, h2, h3 {
   }
 
   .hero-visual {
+    gap: 12px;
     min-height: 315px;
     margin-inline: 0;
   }
 
   .floating-card {
+    flex: 1 1 100%;
+    max-width: none;
     min-width: 174px;
   }
 
@@ -1095,14 +1097,6 @@ h1, h2, h3 {
 
   .floating-card small {
     font-size: 0.64rem;
-  }
-
-  .approved-card {
-    right: -8px;
-  }
-
-  .secure-card {
-    left: -8px;
   }
 
   .trust-points {
@@ -1115,6 +1109,9 @@ h1, h2, h3 {
     gap: 10px;
     font-size: 0.78rem;
   }
+}
+.brand-symbol {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
