@@ -550,3 +550,17 @@ async function cargarAsignaciones() {
         mostrarMensajeVista(err.message);
     }
 }// bajo el ultimo querySelectorAll el codigo es igual a la funcion cargarProgramas asi que este comentario hacia que no se tomara como cambio en esa funcion
+const soporteBtn = document.getElementById('soporteBtn');
+const soportePanel = document.getElementById('soportePanel');
+
+soporteBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    soportePanel.classList.toggle('activo');
+});
+
+// Cierra el panel si el usuario hace clic fuera de él
+document.addEventListener('click', (e) => {
+    if (!soportePanel.contains(e.target) && e.target !== soporteBtn) {
+        soportePanel.classList.remove('activo');
+    }
+});

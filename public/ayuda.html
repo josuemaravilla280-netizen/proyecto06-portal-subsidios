@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Centro de Ayuda - Portal de Subsidia</title>
-    <link rel="stylesheet" href="./css/estilosayuda.css">
+    <link rel="stylesheet" href="./css/estilosayuda.css?v=20261128d">
 </head>
 
 <body>
@@ -50,7 +50,7 @@
 
             <div class="category-grid">
                 <article class="category-card">
-                    <h3> Mi cuenta<span><a href="Correo.html">→</a></span></h3>
+                    <h3><a href="Correo.html" class="category-title-link">Mi cuenta <span>→</span></a></h3>
                     <p>Acceso al sistema, inicio de sesión y recuperación de contraseña.</p>
                 </article>
 
@@ -87,77 +87,61 @@
                 </div>
 
                 <div class="faq-list">
-                    <div class="faq-list">
-    <details class="faq-item" > <!-- Quita 'open' si quieres que empiece cerrado -->
-        <summary class="faq-question">
-            <span>¿Cómo recupero mi contraseña?</span>
-            <span class="faq-toggle"></span>
-        </summary>
-        <div class="faq-answer">
-            <p>Para recuperar tu contraseña, contacta al equipo del sistema a través del correo específico.</p>
-        </div>
-    </details>
-</div>
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            <span>¿Cómo recupero mi contraseña?</span>
+                            <span class="faq-toggle"></span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Para recuperar tu contraseña, contacta al equipo del sistema a través del correo específico el cual es soportesubsidia@gmail.com</p>
+                        </div>
+                    </details>
 
-  <div class="faq-list">
-                    <div class="faq-list">
-    <details class="faq-item" > 
-        <summary class="faq-question">
-            <span>¿Cómo registro una solicitud de beneficio?</span>
-            <span class="faq-toggle"></span>
-        </summary>
-        <div class="faq-answer">
-            <p>Para recibir asistencia, ponte en contacto con los administradores del sitio web a través del correo electrónico soportesubsidia@gmail.com</p>
-        </div>
-    </details>
-</div>
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            <span>¿Cómo registro una solicitud de beneficio?</span>
+                            <span class="faq-toggle"></span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Para recibir asistencia, ponte en contacto con los administradores del sitio web a través del correo electrónico soportesubsidia@gmail.com</p>
+                        </div>
+                    </details>
 
- <div class="faq-list">
-                    <div class="faq-list">
-    <details class="faq-item" > 
-        <summary class="faq-question">
-            <span>¿Que documentos necesito para solicitar un beneficio?</span>
-            <span class="faq-toggle"></span>
-        </summary>
-        <div class="faq-answer">
-            <p>​Para el beneficio al que desees aplicar, puedes encontrar información aquí:​</p>
-               <ul>
-              <li>​Documentos para aplicar al Paquete Agrícola.</li>
-               <li>​Documentos para aplicar al programa de FUSAL.</li>
-        </div>
-    </details>
-</div>
-</ul>
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            <span>¿Qué documentos necesito para solicitar un beneficio?</span>
+                            <span class="faq-toggle"></span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Para el beneficio al que desees aplicar, puedes encontrar información aquí:</p>
+                            <ul>
+                                <li><a href="paqueteAgricola.html">Documentos para aplicar al Paquete Agrícola.</a></li>
+                                <li><a href="FUSAL.html">Documentos para aplicar al programa de FUSAL.</a></li>
+                            </ul>
+                        </div>
+                    </details>
 
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            <span>¿Dónde puedo solicitar el estado de mi cuenta?</span>
+                            <span class="faq-toggle"></span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Puedes consultar el estado de tu cuenta comunicándote con soporte o revisando tu perfil al ingresar al portal.</p>
+                        </div>
+                    </details>
 
-
- <div class="faq-list">
-                    <div class="faq-list">
-    <details class="faq-item" > 
-        <summary class="faq-question">
-            <span>¿Donde puedo solicitar el estado de mi cuenta?</span>
-            <span class="faq-toggle"></span>
-        </summary>
-        <div class="faq-answer">
-            <p></p>
-        </div>
-    </details>
-</div>
-
-
-                    
- <div class="faq-list">
-                    <div class="faq-list">
-    <details class="faq-item" > 
-        <summary class="faq-question">
-            <span>¿Como consulto la fecha de mi entrega?</span>
-            <span class="faq-toggle"></span>
-        </summary>
-        <div class="faq-answer">
-            <p></p>
-        </div>
-    </details>
-</div>
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            <span>¿Cómo consulto la fecha de mi entrega?</span>
+                            <span class="faq-toggle"></span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Las fechas de entrega se publican y actualizan dentro del apartado de entregas y notificaciones del portal.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
         </section>
 
         <!-- 3. GUÍAS Y TUTORIALES -->
@@ -190,35 +174,45 @@
 
         <!-- 4. FORMULARIO DE CONTACTO Y SOPORTE TÉCNICO -->
         <section id="contacto-soporte" class="support-section">
-            <div class="support-layout">
-                
-                <!-- Tarjeta Lateral de Soporte -->
-                <aside class="support-card">
-                    <div class="chat-icon">
-                        <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M36 20C36 11.163 28.837 4 20 4C11.163 4 4 11.163 4 20C4 28.837 11.163 36 20 36C22.316 36 24.516 35.513 26.5 34.629L36 38L32.8 28.5C34.805 26.113 36 23.163 36 20ZM10 23.5C8.895 23.5 8 22.605 8 21.5C8 20.395 8.895 19.5 10 19.5C11.105 19.5 12 20.395 12 21.5C12 22.605 11.105 23.5 10 23.5ZM17 23.5C15.895 23.5 15 22.605 15 21.5C15 20.395 15.895 19.5 17 19.5C18.105 19.5 19 20.395 19 21.5C19 22.605 18.105 23.5 17 23.5ZM24 23.5C22.895 23.5 22 22.605 22 21.5C22 20.395 22.895 19.5 24 19.5C25.105 19.5 26 20.395 26 21.5C26 22.605 25.105 23.5 24 23.5ZM31 23.5C29.895 23.5 29 22.605 29 21.5C29 20.395 29.895 19.5 31 19.5C32.105 19.5 33 20.395 33 21.5C33 22.605 32.105 23.5 31 23.5Z"/>
-                        </svg>
+            <div class="support-unified-card">
+
+                <!-- Panel Izquierdo Integrado -->
+                <aside class="support-aside">
+                    <div class="support-aside-top">
+                        <div class="chat-icon">
+                            <svg width="26" height="26" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M36 20C36 11.163 28.837 4 20 4C11.163 4 4 11.163 4 20C4 28.837 11.163 36 20 36C22.316 36 24.516 35.513 26.5 34.629L36 38L32.8 28.5C34.805 26.113 36 23.163 36 20ZM10 23.5C8.895 23.5 8 22.605 8 21.5C8 20.395 8.895 19.5 10 19.5C11.105 19.5 12 20.395 12 21.5C12 22.605 11.105 23.5 10 23.5ZM17 23.5C15.895 23.5 15 22.605 15 21.5C15 20.395 15.895 19.5 17 19.5C18.105 19.5 19 20.395 19 21.5C19 22.605 18.105 23.5 17 23.5ZM24 23.5C22.895 23.5 22 22.605 22 21.5C22 20.395 22.895 19.5 24 19.5C25.105 19.5 26 20.395 26 21.5C26 22.605 25.105 23.5 24 23.5ZM31 23.5C29.895 23.5 29 22.605 29 21.5C29 20.395 29.895 19.5 31 19.5C32.105 19.5 33 20.395 33 21.5C33 22.605 32.105 23.5 31 23.5Z" />
+                            </svg>
+                        </div>
+                        <span class="card-label">SOPORTE TÉCNICO</span>
+                        <h2 class="card-title">¿Necesitas ayuda adicional?</h2>
+                        <p class="card-description">Cuéntanos qué sucede y nuestro equipo te orientará para continuar con tu trámite.</p>
                     </div>
-                    <span class="card-label">SOPORTE TÉCNICO</span>
-                    <h2 class="card-title">¿Necesitas ayuda adicional?</h2>
-                    <p class="card-description">Cuéntanos qué sucede. Nuestro equipo te orientará para que puedas continuar con tu trámite.</p>
-                    <hr class="card-divider">
-                    <p class="card-subtitle">Estamos para orientarte</p>
-                    <p class="card-description">Recibirás la respuesta en el correo electrónico que indiques en tu consulta.</p>
-                    <a href="#full-name" class="card-link">Solicitar asistencia →</a>
+
+                    <div class="support-aside-info">
+                        <div class="aside-info-item">
+                            <strong>Respuesta por correo</strong>
+                            <span>Te escribiremos al correo que indiques en el formulario.</span>
+                        </div>
+                        <div class="aside-info-item">
+                            <strong>Canal directo</strong>
+                            <span>soportesubsidia@gmail.com</span>
+                        </div>
+                    </div>
                 </aside>
 
-                <!-- Formulario de Consulta -->
-                <div class="contact-form-section">
-                    <h2 class="form-title">Envíanos tu consulta</h2>
-                    <p class="form-top-description">Completa tus datos y describe cómo podemos ayudarte.</p>
-                    <p class="form-obligatory-note">Todos los campos son obligatorios.</p>
+                <!-- Panel Derecho: Formulario -->
+                <div class="contact-form-panel">
+                    <div class="form-header">
+                        <h2 class="form-title">Envíanos tu consulta</h2>
+                        <p class="form-top-description">Completa tus datos y describe brevemente tu situación.</p>
+                    </div>
 
                     <form id="support-form">
                         <div class="form-row">
                             <div class="form-field">
                                 <label for="full-name">Nombre completo</label>
-                                <input type="text" id="full-name" placeholder="Escribe tu nombre completo" required>
+                                <input type="text" id="full-name" placeholder="Ej. Juan Pérez" required>
                             </div>
                             <div class="form-field">
                                 <label for="email">Correo electrónico</label>
@@ -228,13 +222,11 @@
 
                         <div class="form-field">
                             <label for="query-type">Tipo de consulta</label>
-                            <div class="select-wrapper">
-                                <select id="query-type" required>
-                                    <option value="" disabled selected>Selecciona una opción</option>
-                                    <option value="technical">Soporte Técnico</option>
-                                    <option value="general">Consulta General</option>
-                                </select>
-                            </div>
+                            <select id="query-type" required>
+                                <option value="" disabled selected>Selecciona una opción</option>
+                                <option value="technical">Soporte Técnico</option>
+                                <option value="general">Consulta General</option>
+                            </select>
                         </div>
 
                         <div class="form-field">
@@ -242,11 +234,9 @@
                             <textarea id="problem-description" placeholder="Cuéntanos qué ocurrió y en qué paso necesitas ayuda." required></textarea>
                         </div>
 
-                        <p class="security-note">Por seguridad, no incluyas contraseñas ni datos bancarios.</p>
-
-                        <div class="form-actions">
+                        <div class="form-footer">
+                            <span class="security-note">🔒 No incluyas contraseñas ni datos bancarios.</span>
                             <button type="submit" class="btn-submit">Enviar consulta</button>
-                            <p class="privacy-note">Usaremos tus datos solo para atender esta consulta.</p>
                         </div>
                     </form>
                 </div>
@@ -274,4 +264,5 @@
     </footer>
 
 </body>
+
 </html>

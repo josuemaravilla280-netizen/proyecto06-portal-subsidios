@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa FUSAL - Portal de Subsidia</title>
+    <link rel="stylesheet" href="./css/estilosayuda.css?v=20261128f">
+</head>
+
+<body class="fusal-body fusal-sin-cuadros">
+
+    <div class="fusal-texto-contenedor">
+
+        <header class="fusal-encabezado-texto">
+            <a href="ayuda.html" class="fusal-enlace-volver">← Volver al Centro de Ayuda</a>
+            <p class="fusal-kicker">PROGRAMA FUSAL · CALIDAD EDUCATIVA</p>
+            <h1>Calidad Educativa: Generando oportunidades</h1>
+            <p class="fusal-lead">
+                Desarrolla espacios educativos comunitarios y programas enfocados en mejorar los índices de lectura, comprensión y fluidez en la niñez.
+            </p>
+            <p class="fusal-parrafo">
+                Para el componente de Calidad Educativa (orientado a círculos de lectura en espacios comunitarios y centros educativos implementados por iniciativas aliadas de FUSAL), los criterios de selección se basan en la detección de rezago escolar y el acompañamiento del entorno familiar.
+            </p>
+        </header>
+
+        <section class="fusal-bloque-texto">
+            <h2>Objetivos del programa</h2>
+
+            <p class="fusal-parrafo">
+                <strong>Círculos de lectura (6 a 9 años):</strong> Fortalecer la capacidad lectora de niñas y niños de seis a nueve años mediante la facilitación de sesiones impartidas en círculos de lectura que principalmente funcionan en espacios comunitarios.
+            </p>
+
+            <p class="fusal-parrafo">
+                <strong>Acompañamiento a la familia:</strong> Fortalecer a madres, padres y responsables con estrategias que permitan acercar a los niños a la lectura dentro de sus hogares y sensibilizarles para mantener a la niñez dentro del sistema educativo.
+            </p>
+        </section>
+
+        <section class="fusal-bloque-texto">
+            <h2>Requisitos de ingreso y selección</h2>
+            <p class="fusal-parrafo">
+                Condiciones y documentos necesarios para que la niñez sea seleccionada e integre el programa:
+            </p>
+
+            <ul class="fusal-lista-limpia">
+                <li><strong>Edad del estudiante:</strong> Niñas y niños de seis a nueve años.</li>
+                <li><strong>Centro educativo:</strong> Estudiar o estar vinculado a una escuela aliada al programa.</li>
+                <li><strong>Inscripción por un adulto:</strong> El registro debe ser realizado por la madre, el padre o un adulto responsable.</li>
+                <li><strong>Documento de identidad del adulto:</strong> Presentar documento de identidad vigente del responsable (como el DUI).</li>
+                <li><strong>Partida de nacimiento del menor:</strong> Documento o copia legible del niño o niña a inscribir.</li>
+            </ul>
+        </section>
+
+        <!-- DESPLEGABLE: ENVIAR SOLICITUD -->
+        <section class="fusal-solicitud-limpia">
+            <details class="solicitud-desplegable">
+                <summary class="solicitud-boton">
+                    <span>Enviar solicitud</span>
+                    <span class="solicitud-icono" aria-hidden="true"></span>
+                </summary>
+
+                <div class="solicitud-contenido">
+                    <h3>Formulario de inscripción · Programa FUSAL</h3>
+                    <p class="solicitud-nota">
+                        Completa los datos del adulto responsable y del estudiante conforme a los requisitos indicados.
+                    </p>
+
+                    <form class="solicitud-form" action="#" method="post">
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="fusal-adulto-nombre">Nombre completo del adulto responsable</label>
+                                <input type="text" id="fusal-adulto-nombre" name="adulto_nombre" placeholder="Ej. María Elena López" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="fusal-adulto-dui">Documento de identidad del adulto (DUI)</label>
+                                <input type="text" id="fusal-adulto-dui" name="adulto_dui" placeholder="00000000-0" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="fusal-menor-nombre">Nombre completo del estudiante (menor)</label>
+                                <input type="text" id="fusal-menor-nombre" name="menor_nombre" placeholder="Nombre del niño o niña" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="fusal-menor-edad">Edad del estudiante (6 a 9 años)</label>
+                                <select id="fusal-menor-edad" name="menor_edad" required>
+                                    <option value="" disabled selected>Selecciona la edad</option>
+                                    <option value="6">6 años</option>
+                                    <option value="7">7 años</option>
+                                    <option value="8">8 años</option>
+                                    <option value="9">9 años</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="fusal-escuela">Escuela aliada</label>
+                                <input type="text" id="fusal-escuela" name="escuela_aliada" placeholder="Nombre del centro educativo o escuela aliada" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="fusal-contacto">Correo o teléfono de contacto</label>
+                                <input type="text" id="fusal-contacto" name="contacto" placeholder="correo@ejemplo.com o teléfono" required>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="fusal-observaciones">Observaciones o situación de lectura / rezago escolar</label>
+                            <textarea id="fusal-observaciones" name="observaciones" placeholder="Indica brevemente cualquier detalle relevante para el acompañamiento."></textarea>
+                        </div>
+
+                        <label class="solicitud-check">
+                            <input type="checkbox" name="confirma_documentos" required>
+                            <span>Confirmo que cuento con el documento de identidad del adulto (DUI) y la partida de nacimiento del menor.</span>
+                        </label>
+
+                        <div class="solicitud-acciones">
+                            <button type="submit" class="btn-submit">Enviar solicitud</button>
+                            <a href="ayuda.html" class="btn-guia-volver">Volver a ayuda</a>
+                        </div>
+                    </form>
+                </div>
+            </details>
+        </section>
+
+    </div>
+  
+    
+    <footer class="footer-barra">
+    <span class="footer-izquierda">Subsidios · ayudas</span>
+    <div class="links-footer">
+        <a href="#" data-static="privacidad">Privacidad y tratamiento de datos</a>
+        <a href="#" data-static="condiciones">Condiciones de uso</a>
+    </div>
+</footer>
+
+</body>
+
+</html>

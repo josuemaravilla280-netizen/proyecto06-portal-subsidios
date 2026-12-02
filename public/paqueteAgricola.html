@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paquete Agrícola y Bono Agrícola - Portal de Subsidios</title>
+    <link rel="stylesheet" href="./css/estilosayuda.css?v=20261128h">
+</head>
+
+<body class="agricola-sin-cuadros">
+
+    <div class="programa-texto-contenedor">
+
+        <header class="programa-encabezado-texto">
+            <a href="ayuda.html" class="programa-enlace-volver">← Volver al Centro de Ayuda</a>
+            <p class="programa-kicker">MINISTERIO DE AGRICULTURA Y GANADERÍA · APOYO AGRÍCOLA</p>
+            <h1>Programa de Paquetes Agrícolas y Bono Agrícola</h1>
+            <p class="programa-lead">
+                Iniciativa impulsada por el Ministerio de Agricultura y Ganadería (MAG) de El Salvador para respaldar a los productores de subsistencia, fortalecer la producción de granos básicos y garantizar la seguridad alimentaria.
+            </p>
+            <p class="programa-parrafo">
+                El apoyo contempla tanto los paquetes agrícolas (como maíz y frijol) como el Bono Agrícola (BAG), modalidad que consiste en una tarjeta recargada con $75 destinada exclusivamente a la compra de insumos agrícolas.
+            </p>
+        </header>
+
+        <section class="programa-bloque-texto">
+            <h2>Objetivos y alcances del programa</h2>
+
+            <p class="programa-parrafo">
+                <strong>Apoyo a productores de subsistencia:</strong> Brindar respaldo oportuno a los agricultores para el ciclo de siembra y la producción de granos básicos en el país.
+            </p>
+
+            <p class="programa-parrafo">
+                <strong>Modalidad Bono Agrícola (BAG) de $75:</strong> Facilitar una tarjeta recargada con $75 para adquirir insumos agrícolas en puntos autorizados, complementando los esfuerzos de entrega y continuidad del programa.
+            </p>
+
+            <p class="programa-parrafo">
+                <strong>Continuidad y consulta de información:</strong> Dar seguimiento a la cobertura de beneficiarios y poner a disposición portales oficiales para verificar elegibilidad, fechas y lugares de retiro o entrega.
+            </p>
+        </section>
+
+        <section class="programa-bloque-texto">
+            <h2>Requisitos y pasos para verificar o tramitar</h2>
+            <p class="programa-parrafo">
+                Información clave para consultar tu estado y realizar el proceso correspondiente:
+            </p>
+
+            <ul class="programa-lista-limpia">
+                <li><strong>Consulta en línea:</strong> Verifica si apareces como beneficiario en el portal oficial del Bono Agrícola (<a href="https://bonoagricola.cdca.gob.sv" target="_blank" rel="noopener noreferrer">bonoagricola.cdca.gob.sv</a>) o en los sitios oficiales del Ministerio de Agricultura y Ganadería.</li>
+                <li><strong>Datos para verificación:</strong> Ten a la mano tu número de Documento Único de Identidad (DUI) y tu fecha de nacimiento para consultar tu elegibilidad.</li>
+                <li><strong>Entrega y retiro:</strong> Revisa en el portal oficial la fecha, el lugar y la región asignada para presentarte con tu DUI vigente en los agroservicios autorizados o puntos habilitados por el MAG.</li>
+                <li><strong>Uso exclusivo del beneficio:</strong> El monto de $75 del Bono Agrícola está destinado exclusivamente a la compra de insumos agrícolas.</li>
+            </ul>
+        </section>
+
+        <!-- DESPLEGABLE: ENVIAR SOLICITUD -->
+        <section class="programa-solicitud-limpia">
+            <details class="solicitud-desplegable">
+                <summary class="solicitud-boton">
+                    <span>Enviar solicitud</span>
+                    <span class="solicitud-icono" aria-hidden="true"></span>
+                </summary>
+
+                <div class="solicitud-contenido">
+                    <h3>Formulario de solicitud · Apoyo Agrícola</h3>
+                    <p class="solicitud-nota">
+                        Completa tus datos personales y de contacto para registrar tu solicitud o consulta.
+                    </p>
+
+                    <form class="solicitud-form" action="#" method="post">
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="agricola-nombre">Nombre completo del solicitante</label>
+                                <input type="text" id="agricola-nombre" name="solicitante_nombre" placeholder="Ej. José Antonio Hernández" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="agricola-dui">Número de DUI</label>
+                                <input type="text" id="agricola-dui" name="solicitante_dui" placeholder="00000000-0" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="agricola-fecha-nac">Fecha de nacimiento</label>
+                                <input type="date" id="agricola-fecha-nac" name="fecha_nacimiento" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="agricola-modalidad">Tipo de apoyo o consulta</label>
+                                <select id="agricola-modalidad" name="tipo_apoyo" required>
+                                    <option value="" disabled selected>Selecciona una opción</option>
+                                    <option value="bono-agricola">Bono Agrícola (BAG - $75)</option>
+                                    <option value="paquete-agricola">Paquete Agrícola</option>
+                                    <option value="consulta-entrega">Consulta de fecha y lugar de entrega</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="agricola-region">Región, departamento o municipio</label>
+                                <input type="text" id="agricola-region" name="region_ubicacion" placeholder="Ej. San Miguel, Sonsonate, Usulután..." required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="agricola-contacto">Correo o teléfono de contacto</label>
+                                <input type="text" id="agricola-contacto" name="contacto" placeholder="correo@ejemplo.com o teléfono" required>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="agricola-observaciones">Observaciones adicionales</label>
+                            <textarea id="agricola-observaciones" name="observaciones" placeholder="Indica si ya cuentas con tarjeta BAG o algún detalle adicional."></textarea>
+                        </div>
+
+                        <label class="solicitud-check">
+                            <input type="checkbox" name="confirma_datos" required>
+                            <span>Confirmo que los datos ingresados corresponden a mi Documento Único de Identidad (DUI) y a mi información personal.</span>
+                        </label>
+
+                        <div class="solicitud-acciones">
+                            <button type="submit" class="btn-submit">Enviar solicitud</button>
+                            <a href="ayuda.html" class="btn-guia-volver">Volver a ayuda</a>
+                        </div>
+                    </form>
+                </div>
+            </details>
+        </section>
+
+    </div>
+  <footer class="footer-barra">
+    <span class="footer-izquierda">Subsidios · ayudas</span>
+    <div class="links-footer">
+        <a href="#" data-static="privacidad">Privacidad y tratamiento de datos</a>
+        <a href="#" data-static="condiciones">Condiciones de uso</a>
+    </div>
+</footer>
+</body>
+
+</html>

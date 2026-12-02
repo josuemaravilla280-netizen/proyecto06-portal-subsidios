@@ -1,5 +1,9 @@
+/* 
+   PÁGINA: index.html (Login y Panel Principal) */
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -456,8 +460,7 @@ footer a:hover {
     display: none !important;
 }
 
-/* Panel principal de la aplicación */
-
+/* [index.html] Panel principal de la aplicación */
 .panel-app {
     width: 100%;
     max-width: 1100px;
@@ -536,8 +539,7 @@ footer a:hover {
     line-height: 1.5;
 }
 
-/* Formularios */
-
+/* [index.html] Formularios */
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -565,8 +567,7 @@ footer a:hover {
     resize: vertical;
 }
 
-/* Secciones y opciones */
-
+/* [index.html] Secciones y opciones */
 .section {
     border-top: 1px solid #667184;
     margin-top: 20px;
@@ -610,8 +611,7 @@ footer a:hover {
     margin: 16px 0;
 }
 
-/* Tablas */
-
+/* [index.html] Tablas */
 .tabla-contenedor {
     overflow-x: auto;
     margin-top: 16px;
@@ -653,8 +653,7 @@ td {
     color: #94a3b8;
 }
 
-/* Diseño adaptable a móviles */
-
+/* [index.html] Diseño adaptable a móviles */
 @media (max-width: 760px) {
     body {
         padding: 20px 12px;
@@ -758,49 +757,50 @@ td {
     }
 }
 
+/* [index.html] Widget flotante de soporte (arriba a la derecha, estilo claro) */
 .soporte-widget {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
+    position: fixed !important;
+    top: 8px !important;
+    bottom: auto !important;
+    right: 16px !important;
     z-index: 1000;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 12px;
+    gap: 8px;
 }
 
 .soporte-btn {
-    width: 52px;
-    height: 52px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    background-color: var(--primary-color, #3b82f6);
+    background-color: var(--primary-color, #2563eb);
     color: #ffffff;
-    border: none;
-    font-size: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 20px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
     transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .soporte-btn:hover {
-    background-color: var(--primary-hover, #2563eb);
+    background-color: var(--primary-hover, #1d4ed8);
     transform: scale(1.05);
 }
 
 .soporte-panel {
     width: 280px;
-    background-color: var(--panel, #1e293b);
-    border: 1px solid var(--border-color, #334155);
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 12px;
-    padding: 18px;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
-    
-    /* Oculto por defecto con transición suave */
+    padding: 16px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+
     opacity: 0;
     visibility: hidden;
-    transform: translateY(10px);
-    transition: all 0.2s ease;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
 }
 
 .soporte-panel.activo {
@@ -810,17 +810,18 @@ td {
 }
 
 .soporte-header h4 {
-    color: #ffffff;
-    font-size: 15px;
+    color: #0f172a;
+    font-size: 14.5px;
+    font-weight: 700;
     margin-bottom: 4px;
 }
 
 .soporte-header p {
-    color: var(--text-muted, #94a3b8);
+    color: #64748b;
     font-size: 12.5px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     padding-bottom: 10px;
-    border-bottom: 1px solid var(--border-color, #334155);
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .soporte-opciones {
@@ -833,17 +834,292 @@ td {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 10px 12px;
+    padding: 9px 12px;
     border-radius: 8px;
-    background-color: var(--dark-box, #0f172a);
-    color: #e2e8f0;
+    background-color: #f8fafc;
+    color: #1e293b;
     text-decoration: none;
     font-size: 13px;
-    border: 1px solid transparent;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    font-weight: 500;
+    border: 1px solid #e2e8f0;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 .soporte-item:hover {
-    border-color: var(--accent-light, #60a5fa);
-    background-color: rgba(96, 165, 250, 0.1);
+    border-color: #2563eb;
+    background-color: #eff6ff;
+    color: #1d4ed8;
+}
+
+.Quienes-somos {
+    position: fixed;
+    top: 25px;
+    right: 110px;
+    z-index: 1000;
+    color: #2b579a;
+}
+
+
+/* 
+   PÁGINA: Quienes-somos.html (Misión, Visión y Equipo)
+    */
+
+body.pagina-nosotros {
+    --primary-blue: #1F5AA6;
+    --slate-blue: #5A708C;
+    --charcoal-blue: #3F4B59;
+    --dark-navy: #2D3540;
+    --light-bg: #F2F2F2;
+    --white: #FFFFFF;
+
+    display: block;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--dark-navy);
+    line-height: 1.6;
+    padding: 0;
+}
+
+body.pagina-nosotros .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* [Quienes-somos.html] Encabezado Hero */
+body.pagina-nosotros .about-hero {
+    background: linear-gradient(135deg, var(--dark-navy) 0%, var(--primary-blue) 100%);
+    color: var(--white);
+    padding: 80px 0;
+    text-align: center;
+}
+
+body.pagina-nosotros .badge {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.15);
+    color: var(--light-bg);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 3rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+body.pagina-nosotros .about-hero h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    max-width: 800px;
+    margin: 0 auto 20px;
+    line-height: 1.2;
+}
+
+body.pagina-nosotros .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--light-bg);
+    max-width: 680px;
+    margin: 0 auto;
+    font-weight: 300;
+}
+
+/* [Quienes-somos.html] Sección Misión y Visión */
+body.pagina-nosotros .mission-section {
+    margin-top: -40px;
+    margin-bottom: 60px;
+}
+
+body.pagina-nosotros .mission-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+body.pagina-nosotros .mission-card {
+    background-color: var(--white);
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(45, 53, 64, 0.08);
+    border-top: 4px solid var(--primary-blue);
+}
+
+body.pagina-nosotros .mission-card h2 {
+    color: var(--dark-navy);
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+body.pagina-nosotros .mission-card p {
+    color: var(--charcoal-blue);
+    font-size: 0.98rem;
+}
+
+/* [Quienes-somos.html] Sección del Equipo */
+body.pagina-nosotros .team-section {
+    padding: 40px 0 80px;
+}
+
+body.pagina-nosotros .section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+body.pagina-nosotros .section-header h2 {
+    font-size: 2.1rem;
+    color: var(--dark-navy);
+    margin-bottom: 10px;
+}
+
+body.pagina-nosotros .section-header p {
+    color: var(--slate-blue);
+    font-size: 1.05rem;
+}
+
+body.pagina-nosotros .team-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+body.pagina-nosotros .team-card {
+    background-color: var(--white);
+    border-radius: 14px;
+    overflow: hidden;
+    width: 100%;
+    max-width: 350px;
+    box-shadow: 0 8px 20px rgba(45, 53, 64, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+body.pagina-nosotros .team-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(31, 90, 166, 0.15);
+}
+
+body.pagina-nosotros .photo-container {
+    width: 100%;
+    height: 260px;
+    background-color: var(--slate-blue);
+    position: relative;
+    overflow: hidden;
+}
+
+body.pagina-nosotros .photo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+body.pagina-nosotros .photo-placeholder {
+    display: none;
+    width: 100%;
+    height: 100%;
+    background-color: var(--charcoal-blue);
+    color: var(--light-bg);
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    border-bottom: 3px solid var(--primary-blue);
+}
+
+body.pagina-nosotros .card-content {
+    padding: 24px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+body.pagina-nosotros .role {
+    color: var(--primary-blue);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+}
+
+body.pagina-nosotros .card-content h3 {
+    color: var(--dark-navy);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+body.pagina-nosotros .description {
+    color: var(--charcoal-blue);
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+body.pagina-nosotros .about-footer {
+    width: 100%;
+    background-color: var(--dark-navy);
+    color: #cbd5e1; 
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.pagina-nosotros .about-footer p {
+    margin: 0;
+    color: #cbd5e1;
+}
+body.pagina-nosotros .photo-container img.foto-mauricio {
+    object-fit: contain;
+    object-position: center 25%;
+    background-color: #cbd5e1;
+}
+
+html,
+body.pagina-nosotros {
+    max-width: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+body.pagina-nosotros footer.about-footer {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 24px 20px;
+    background-color: var(--dark-navy);
+    color: #cbd5e1;
+    text-align: center;
+    font-size: 0.9rem;
+    position: static;
+}
+
+body.pagina-nosotros footer.about-footer .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+    text-align: center;
+}
+
+body.pagina-nosotros footer.about-footer p {
+    margin: 0;
+    color: #cbd5e1;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    body.pagina-nosotros .about-hero h1 {
+        font-size: 1.9rem;
+    }
+
+    body.pagina-nosotros .team-card {
+        max-width: 100%;
+    }
 }
