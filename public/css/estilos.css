@@ -838,11 +838,14 @@ td {
     background: #3b4f6c;
 }
 
+/* Pulido del menú y del panel principal de la vista autenticada. */
 .modo-aplicacion .menu-principal {
     gap: 8px;
-    margin: 0 30px;
-    padding: 16px 0;
-    border-bottom: 1px solid #ffffff12;
+    margin: 18px 30px 22px;
+    padding: 6px;
+    border: 1px solid #ffffff12;
+    border-radius: 12px;
+    background: #1e293b;
 }
 
 .modo-aplicacion .menu-principal button {
@@ -859,18 +862,24 @@ td {
 
 .modo-aplicacion .menu-principal button:hover,
 .modo-aplicacion .menu-principal button.activo {
-    border-color: #62a0ff;
+    border-color: rgba(96, 165, 250, 0.4);
     color: #fff;
-    background: #3b4f6c;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
 }
 
 .modo-aplicacion .vista-panel {
     min-height: 340px;
     padding: 28px 30px 34px;
-    border: 0;
-    border-radius: 0;
     color: #f4f6fa;
-    background: #303a4c;
+}
+
+.modo-aplicacion #panelApp > .vista-panel {
+    margin: 0 30px 30px;
+    border: 1px solid #ffffff12;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #303a4c, #293445);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
 }
 
 .modo-aplicacion .vista-panel h2,
@@ -1142,9 +1151,11 @@ td {
     background: #fff;
 }
 
+/* Mejora el contraste y la lectura de las tablas de la aplicación. */
 .modo-aplicacion .tabla-contenedor {
     border: 1px solid #536176;
     border-radius: 10px;
+    background: rgba(30, 41, 59, 0.48);
 }
 
 .modo-aplicacion th,
@@ -1154,11 +1165,43 @@ td {
 
 .modo-aplicacion th {
     color: #cbd5e1;
-    background: #242d3d;
+    background: #202b3c;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
 }
 
 .modo-aplicacion td {
     color: #f4f6fa;
+}
+
+.modo-aplicacion tbody tr {
+    transition: background-color 140ms ease;
+}
+
+.modo-aplicacion tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.modo-aplicacion tbody tr:hover {
+    background: rgba(96, 165, 250, 0.08);
+}
+
+.modo-aplicacion td .btn,
+.modo-aplicacion td .btn-secundario {
+    min-height: 34px;
+    padding: 6px 11px;
+    border-color: rgba(96, 165, 250, 0.42);
+    color: #dbeafe;
+    background: rgba(37, 99, 235, 0.18);
+}
+
+.modo-aplicacion td .btn:hover,
+.modo-aplicacion td .btn-secundario:hover {
+    border-color: #60a5fa;
+    color: #fff;
+    background: rgba(37, 99, 235, 0.34);
 }
 
 .modo-aplicacion .estado-vacio {
@@ -1220,7 +1263,7 @@ td {
 
     .modo-aplicacion .menu-principal {
         gap: 5px;
-        margin-inline: 20px;
+        margin: 14px 20px 18px;
         overflow-x: auto;
         flex-wrap: nowrap;
     }
@@ -1233,6 +1276,10 @@ td {
 
     .modo-aplicacion .vista-panel {
         padding: 22px 20px 26px;
+    }
+
+    .modo-aplicacion #panelApp > .vista-panel {
+        margin: 0 20px 20px;
     }
 
     .modo-aplicacion .accesos-encabezado {

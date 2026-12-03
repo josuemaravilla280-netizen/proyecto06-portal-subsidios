@@ -23,6 +23,16 @@ async function cargarInfo() {
     const p = await pedir(API);
     programa = p;
     $('tNombre').textContent = p.nombre ?? 'Programa';
+    // Revisa el nombre y el tipo para reconocer el programa aunque su nombre sea distinto al rubro.
+    const programaNormalizado = `${p.nombre ?? ''} ${p.tipo ?? ''}`
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+    const esProgramaInsumos = programaNormalizado.includes('insumos agricolas');
+    $('panelInformacion').classList.toggle(
+        'programa-insumos-agricolas',
+        esProgramaInsumos
+    );
     $('iTipo').textContent = p.tipo ?? '';
     $('iEntrega').textContent = p.entrega ?? '';
     $('iDescripcion').textContent = p.descripcion ?? '';
