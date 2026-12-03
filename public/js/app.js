@@ -90,6 +90,7 @@ $('#btnSalir').addEventListener('click', async () => {
         usuarioActual = null;
         panelApp.classList.add('oculto');
         pantallaLogin.classList.remove('oculto');
+        document.body.classList.remove('modo-aplicacion');
         $('#inicioForm').reset();
         mensajeLogin.className = 'mensaje';
     }
@@ -109,6 +110,7 @@ function addEditarButton(text, id) {
 async function mostrarAplicacion() {
     pantallaLogin.classList.add('oculto');
     panelApp.classList.remove('oculto');
+    document.body.classList.add('modo-aplicacion');
 
     $('#datosUsuario').textContent =
         `${usuarioActual.nombre} · Rol: ${usuarioActual.rol}`;
@@ -178,20 +180,76 @@ function construirMenu() {
 
 // Muestra la pantalla principal.
 function inicio() {
-    vista.innerHTML = `
-    <h2>Bienvenido al Portal de Subsidios</h2>
+    const accesos = [
+        {
+            id: 'programas',
+            titulo: 'Programas',
+            descripcion: 'Consulta los programas de apoyo y su información.',
+            icono: '<path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/>'
+        }
+    ];
 
-    <p>
-      Ha iniciado sesión correctamente.
-    </p>
-  `;
-    if (usuarioActual.rol == "beneficiario") {
-        const btn = document.createElement('button');
-        btn.innerText = "Ver mis datos";
-        btn.className = "btn";
-        btn.onclick = () => window.location.href = `/dashboards/beneficiario.html?id=${encodeURIComponent(usuarioActual.id)}`;
-        vista.appendChild(btn);
+    if (['admin', 'operador'].includes(usuarioActual.rol)) {
+        accesos.push(
+            {
+                id: 'beneficiarios',
+                titulo: 'Beneficiarios',
+                descripcion: 'Consulta y administra la información de beneficiarios.',
+                icono: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
+            },
+            {
+                id: 'asignaciones',
+                titulo: 'Asignaciones',
+                descripcion: 'Revisa solicitudes y da seguimiento a cada asignación.',
+                icono: '<path d="M9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'
+            }
+        );
     }
+
+    vista.innerHTML = `
+      <section class="bienvenida-panel">
+        <span class="bienvenida-etiqueta"><span aria-hidden="true"></span> SUBSIDIA</span>
+        <h2>Bienvenido, <span>${escapar(usuarioActual.nombre)}</span></h2>
+        <p>Tu espacio para consultar y gestionar programas de apoyo de forma clara y segura.</p>
+        <div class="bienvenida-seguridad">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Información protegida en cada paso</span>
+        </div>
+        <span class="bienvenida-decoracion" aria-hidden="true"></span>
+      </section>
+      <div class="accesos-encabezado">
+        <div><span class="accesos-kicker">Tu espacio de trabajo</span><h3>Accesos rápidos</h3></div>
+        <p>Elige una sección para continuar.</p>
+      </div>
+      <div class="accesos-grid">
+        ${accesos.map((acceso, indice) => `
+          <button class="acceso-card" type="button" data-vista="${acceso.id}">
+            <span class="acceso-icono acceso-icono-${indice + 1}" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${acceso.icono}</svg>
+            </span>
+            <strong>${acceso.titulo}</strong>
+            <span class="acceso-descripcion">${acceso.descripcion}</span>
+            <span class="acceso-enlace">Abrir sección <span aria-hidden="true">→</span></span>
+          </button>
+        `).join('')}
+        ${usuarioActual.rol === 'beneficiario' ? `
+          <a class="acceso-card" href="/dashboards/beneficiario.html?id=${encodeURIComponent(usuarioActual.id)}">
+            <span class="acceso-icono acceso-icono-2" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            </span>
+            <strong>Mi información</strong>
+            <span class="acceso-descripcion">Consulta tus datos y los detalles de tus beneficios.</span>
+            <span class="acceso-enlace">Ver mi información <span aria-hidden="true">→</span></span>
+          </a>
+        ` : ''}
+      </div>
+    `;
+
+    vista.querySelectorAll('.acceso-card[data-vista]').forEach((boton) => {
+        boton.addEventListener('click', () => {
+            $(`#menuPrincipal button[data-vista="${boton.dataset.vista}"]`)?.click();
+        });
+    });
 
     $('#menuPrincipal button')?.classList.add('activo');
 }
@@ -216,7 +274,7 @@ async function vistaBeneficiarios() {
     beneficiarioEditando = null;
 
     vista.innerHTML = `
-    <h2>Registro de beneficiarios</h2>
+    <h2 class="titulo-beneficiarios">REGISTRO DE BENEFICIARIOS</h2>
 
     <p>
       Complete los datos personales
@@ -333,7 +391,7 @@ async function vistaProgramas() {
     programaEditando = null;
 
     vista.innerHTML = `
-    ${usuarioActual.rol == "admin" ? `    <h2>Gestión de programas de subsidios</h2>` : ``}
+    ${usuarioActual.rol == "admin" ? `    <h2 class="titulo-programas">GESTIÓN DE PROGRAMAS DE SUBSIDIOS</h2>` : ``}
     ${usuarioActual.rol == "admin" ? formPrograma() : ""}
 
     <div class="tabla-contenedor" id="tablaProgramas"></div>
@@ -467,7 +525,7 @@ async function vistaAsignaciones() {
     }
 
     vista.innerHTML = `
-    <h2>Asignaciones</h2>
+    <h2 class="titulo-asignaciones">ASIGNACIONES</h2>
     <form id="formAsignaciones" style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end">
       ${filtro('fEntidad', 'Entidad responsable', select('fEntidad', catalogos.entidades), false)}
       ${filtro('fPrograma', 'Programa', select('fPrograma', programas.map((p) => ({ id: p.id, name: p.nombre }))), false)}

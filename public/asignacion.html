@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 
-<body>
+<body class="modo-aplicacion">
 
   <div class="panel-app">
     
@@ -29,12 +29,12 @@
     </section>
 
     <header class="barra-app" style="margin-top:18px">
-      <div><span class="tag-portal">PORTAL MULTIEMPRESA</span><p>Detalle de asignación</p></div>
+      <div><span class="tag-portal">SUBSIDIA</span><p>Detalle de asignación</p></div>
       <div style="display:flex;gap:9px"><button id="btnCerrar" class="btn-secundario">Cerrar ventana</button></div>
     </header>
     <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
 
-    <section class="vista-panel" style="margin-top:18px">
+    <section class="vista-panel asignacion-detalle" style="margin-top:18px">
       <h2 id="titulo">Asignación</h2>
       <div style="display:flex;gap:24px;flex-wrap:wrap">
         <div style="flex:1;min-width:280px">
@@ -53,7 +53,7 @@
         <textarea id="motivo" class="oculto" rows="3" style="width:100%"
           placeholder="Motivo de la cancelación. Para enviar sin motivo, presione «Cancelar» de nuevo."></textarea>
       </div>
-      <div style="display:flex;gap:9px;margin-top:12px">
+      <div class="actions asignacion-actions">
         <button id="btnAprobar" class="btn" disabled>Aprobar</button>
         <button id="btnCancelar" class="btn-secundario" disabled>Cancelar</button>
       </div>

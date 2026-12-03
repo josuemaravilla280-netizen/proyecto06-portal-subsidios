@@ -243,7 +243,7 @@ function formPrograma(d = {}) {
 
           <div class="field full">
             <label>Zonas habilitadas *</label>
-            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px 16px">
+            <div class="zonas-grid">
               ${catalogos.departamentos.map((x) => `
                 <label class="check">
                   <input type="checkbox" name="zonas" value="${x.id}" ${zonas.includes(Number(x.id)) ? 'checked' : ''}>
