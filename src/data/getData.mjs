@@ -310,3 +310,4 @@ export async function obtenerCatalogos() {
         estados_inscripciones: listaEstados('inscripcion'),
     };
 }
+

@@ -1,5 +1,4 @@
-/* 
-   PÁGINA: index.html (Login y Panel Principal) */
+/* PÁGINA: index.html / login.html (Login y Panel Principal) */
 
 *,
 *::before,
@@ -11,30 +10,25 @@
 }
 
 body {
-    background: #1a2332;
+    background: #f8fafc;
     color: #fff;
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 32px 20px;
+    margin: 0;
+    padding: 0;
 }
 
 .pantalla-layout {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     justify-content: flex-start;
-    width: calc(100% + 40px);
-    max-width: none;
+    width: 100%;
     min-height: 100vh;
     gap: 0;
-    margin: -32px -20px;
+    margin: 0;
 }
 
 .tarjeta-beneficios {
     flex: 1;
-    align-self: stretch;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -44,14 +38,13 @@ body {
     background-color: #0b192c;
     background-image:
         linear-gradient(90deg, rgba(11, 25, 44, 0.78), rgba(11, 25, 44, 0.58) 65%, rgba(11, 25, 44, 0.45)),
-        url("../img/imagen1.jpeg");
+        url("../img/login.jpeg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     padding: clamp(36px, 6vw, 88px);
     border: 0;
     border-radius: 0;
-    max-width: none;
 }
 
 .encabezado-portal {
@@ -155,15 +148,15 @@ body {
 
 .seccion-formulario {
     flex: 1;
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    max-width: none;
     background: #f8fafc;
     color: #0f172a;
-    padding: 48px clamp(32px, 7vw, 104px) 100px;
+    padding: 64px clamp(32px, 7vw, 104px) 84px;
 }
 
 .seccion-formulario > * {
@@ -468,6 +461,7 @@ footer a:hover {
     border: 1px solid #ffffff12;
     border-radius: 14px;
     padding: 26px;
+    margin: 32px auto;
 }
 
 .barra-app {
@@ -655,15 +649,11 @@ td {
 
 /* [index.html] Diseño adaptable a móviles */
 @media (max-width: 760px) {
-    body {
-        padding: 20px 12px;
-    }
-
     .pantalla-layout {
         flex-direction: column;
         align-items: stretch;
-        width: calc(100% + 24px);
-        margin: -20px -12px;
+        width: 100%;
+        margin: 0;
     }
 
     #pantallaLogin {
@@ -703,8 +693,8 @@ td {
 
     #pantallaLogin:not(.oculto) ~ footer {
         position: static;
-        width: calc(100% + 24px);
-        margin: 0 -12px;
+        width: 100%;
+        margin: 0;
         padding: 18px 20px 24px;
         flex-direction: column;
         gap: 12px;
@@ -719,6 +709,7 @@ td {
 
     .panel-app {
         padding: 16px;
+        margin: 16px auto;
     }
 
     .panel-app:not(.oculto) ~ footer {
@@ -757,7 +748,7 @@ td {
     }
 }
 
-/* [index.html] Widget flotante de soporte (arriba a la derecha, estilo claro) */
+/* [index.html] Widget flotante de soporte */
 .soporte-widget {
     position: fixed !important;
     top: 8px !important;
@@ -859,10 +850,7 @@ td {
     color: #2b579a;
 }
 
-
-/* 
-   PÁGINA: Quienes-somos.html (Misión, Visión y Equipo)
-    */
+/* PÁGINA: Quienes-somos.html (Misión, Visión y Equipo) */
 
 body.pagina-nosotros {
     --primary-blue: #1F5AA6;
@@ -888,23 +876,55 @@ body.pagina-nosotros .container {
 
 /* [Quienes-somos.html] Encabezado Hero */
 body.pagina-nosotros .about-hero {
+    position: relative;
     background: linear-gradient(135deg, var(--dark-navy) 0%, var(--primary-blue) 100%);
     color: var(--white);
-    padding: 80px 0;
+    padding: 72px 0 110px;
     text-align: center;
 }
 
-body.pagina-nosotros .badge {
-    display: inline-block;
-    background-color: rgba(255, 255, 255, 0.15);
-    color: var(--light-bg);
-    padding: 6px 16px;
-    border-radius: 20px;
-    font-size: 3rem;
+/* Botón volver arriba a la izquierda en blanco */
+body.pagina-nosotros .back-link,
+body.pagina-nosotros .btn-volver-inicio {
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 0.9rem;
     font-weight: 600;
-    letter-spacing: 0.5px;
+    line-height: 1;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+body.pagina-nosotros .back-link:hover,
+body.pagina-nosotros .btn-volver-inicio:hover {
+    background-color: rgba(255, 255, 255, 0.24);
+    color: #FFFFFF;
+    transform: translateX(-2px);
+}
+
+/* Badge "Conoce SUBSIDIA" centrado y con tamaño equilibrado */
+body.pagina-nosotros .badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 18px;
+    background-color: rgba(255, 255, 255, 0.16);
+    color: var(--white);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.7px;
     text-transform: uppercase;
-    margin-bottom: 16px;
+    text-align: center;
 }
 
 body.pagina-nosotros .about-hero h1 {
@@ -925,7 +945,9 @@ body.pagina-nosotros .hero-subtitle {
 
 /* [Quienes-somos.html] Sección Misión y Visión */
 body.pagina-nosotros .mission-section {
-    margin-top: -40px;
+    position: relative;
+    z-index: 2;
+    margin-top: -56px;
     margin-bottom: 60px;
 }
 
@@ -1062,7 +1084,7 @@ body.pagina-nosotros .description {
 body.pagina-nosotros .about-footer {
     width: 100%;
     background-color: var(--dark-navy);
-    color: #cbd5e1; 
+    color: #cbd5e1;
     text-align: center;
     padding: 24px 20px;
     font-size: 0.9rem;
@@ -1073,6 +1095,7 @@ body.pagina-nosotros .about-footer p {
     margin: 0;
     color: #cbd5e1;
 }
+
 body.pagina-nosotros .photo-container img.foto-mauricio {
     object-fit: contain;
     object-position: center 25%;
@@ -1115,6 +1138,24 @@ body.pagina-nosotros footer.about-footer p {
 }
 
 @media (max-width: 768px) {
+    body.pagina-nosotros .about-hero {
+        padding-top: 64px;
+        padding-bottom: 96px;
+    }
+
+    body.pagina-nosotros .back-link,
+    body.pagina-nosotros .btn-volver-inicio {
+        top: 14px;
+        left: 14px;
+        font-size: 0.82rem;
+        padding: 6px 12px;
+    }
+
+    body.pagina-nosotros .badge {
+        font-size: 0.9rem;
+        padding: 6px 16px;
+    }
+
     body.pagina-nosotros .about-hero h1 {
         font-size: 1.9rem;
     }
