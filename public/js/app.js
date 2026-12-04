@@ -165,6 +165,7 @@ function construirMenu() {
             boton.dataset.vista = id;
 
             boton.addEventListener('click', () => {
+                document.body.classList.remove('inicio-operador');
                 menu.querySelectorAll('button').forEach((elemento) => {
                     elemento.classList.toggle('activo', elemento === boton);
                 });
@@ -190,6 +191,8 @@ function construirMenu() {
 
 // Muestra la pantalla principal.
 function inicio() {
+    document.body.classList.toggle('inicio-operador', usuarioActual.rol === 'operador');
+
     const accesos = [
         {
             id: 'programas',
