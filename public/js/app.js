@@ -389,12 +389,19 @@ async function cargarBeneficiarios() {
 // Muestra el formulario y la tabla de programas.
 async function vistaProgramas() {
     programaEditando = null;
+    const esBeneficiario = usuarioActual.rol === 'beneficiario';
 
     vista.innerHTML = `
-    ${usuarioActual.rol == "admin" ? `    <h2 class="titulo-programas">GESTIÓN DE PROGRAMAS DE SUBSIDIOS</h2>` : ``}
+    ${esBeneficiario ? `
+      <section class="bienvenida-panel programas-portada">
+        <span class="bienvenida-etiqueta"><span aria-hidden="true"></span> PROGRAMAS DE APOYO</span>
+        <h2>Encuentra el apoyo <span>que necesitas</span></h2>
+        <p>Consulta los programas registrados y abre cada uno para revisar sus requisitos e información.</p>
+      </section>
+    ` : usuarioActual.rol == "admin" ? `    <h2 class="titulo-programas">GESTIÓN DE PROGRAMAS DE SUBSIDIOS</h2>` : ``}
     ${usuarioActual.rol == "admin" ? formPrograma() : ""}
 
-    <div class="tabla-contenedor" id="tablaProgramas"></div>
+    <div id="tablaProgramas" ${esBeneficiario ? 'class="programas-beneficiario"' : 'class="tabla-contenedor"'}></div>
   `;
 
     $('#formPrograma')?.addEventListener('submit', guardarPrograma);
@@ -447,6 +454,16 @@ async function cargarProgramas() {
         const cont = $('#tablaProgramas');
 
         if (!r.datos.length) {
+            if (usuarioActual.rol === 'beneficiario') {
+                cont.innerHTML = `
+                  <div class="programas-vacio">
+                    <strong>Aún no hay programas registrados</strong>
+                    <p>Los programas disponibles para consulta aparecerán aquí.</p>
+                  </div>
+                `;
+                return;
+            }
+
             cont.innerHTML = `
         <p class="estado-vacio">
           Todavía no hay programas creados.
@@ -455,7 +472,25 @@ async function cargarProgramas() {
             return;
         }
 
-        cont.innerHTML = `
+        if (usuarioActual.rol === 'beneficiario') {
+            cont.innerHTML = r.datos.map((p) => `
+              <article class="programa-card">
+                <div class="programa-card-encabezado">
+                  <span class="programa-estado">${escapar(getCatalogoName(catalogos.estados, p.estado) ?? 'Estado no disponible')}</span>
+                  ${p.claveCorrelativa ? `<span class="programa-clave">${escapar(p.claveCorrelativa)}</span>` : ''}
+                </div>
+                <h3>${escapar(p.nombre)}</h3>
+                <dl class="programa-detalles">
+                  <div><dt>Entidad responsable</dt><dd>${escapar(getCatalogoName(catalogos.entidades, p.entidad) ?? 'No especificada')}</dd></div>
+                  <div><dt>Tipo de beneficio</dt><dd>${escapar(getCatalogoName(catalogos.tipos, p.tipo) ?? 'No especificado')}</dd></div>
+                </dl>
+                <button class="btn programa-consultar" type="button" data-editar-programa="${escapar(p.id)}">
+                  Consultar programa <span aria-hidden="true">→</span>
+                </button>
+              </article>
+            `).join('');
+        } else {
+            cont.innerHTML = `
       <h3>Programas registrados</h3>
 
         <table>
@@ -490,15 +525,16 @@ async function cargarProgramas() {
         </tbody>
         </table>
     `;
-        cont.querySelectorAll('[data-editar-programa]')
-            .forEach((boton) => {
-                boton.addEventListener('click', () => {
-                    window.open(
-                        `/dashboards/programa.html?id=${encodeURIComponent(boton.dataset.editarPrograma)}`,
-                        '_blank'
-                    );
-                });
+        }
+
+        cont.querySelectorAll('[data-editar-programa]').forEach((boton) => {
+            boton.addEventListener('click', () => {
+                window.open(
+                    `/dashboards/programa.html?id=${encodeURIComponent(boton.dataset.editarPrograma)}`,
+                    '_blank'
+                );
             });
+        });
     } catch (err) {
         mostrarMensajeVista(err.message);
     }
