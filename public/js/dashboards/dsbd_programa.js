@@ -13,6 +13,14 @@ async function cargarUsuario() {
         const r = await pedir('/api/auth/me');
         if (r.usuario) {
             usuario = r.usuario;
+            document.body.classList.toggle(
+                'portal-administracion',
+                ['admin', 'operador'].includes(r.usuario.rol)
+            );
+            document.body.classList.toggle(
+                'portal-beneficiario',
+                r.usuario.rol === 'beneficiario'
+            );
             $('datosUsuario').textContent = `${r.usuario.nombre} · Rol: ${r.usuario.rol}`;
         }
     } catch { /* sin sesión: las demás solicitudes mostrarán el error */ }
@@ -23,6 +31,16 @@ async function cargarInfo() {
     const p = await pedir(API);
     programa = p;
     $('tNombre').textContent = p.nombre ?? 'Programa';
+    // Revisa el nombre y el tipo para reconocer el programa aunque su nombre sea distinto al rubro.
+    const programaNormalizado = `${p.nombre ?? ''} ${p.tipo ?? ''}`
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+    const esProgramaInsumos = programaNormalizado.includes('insumos agricolas');
+    $('panelInformacion').classList.toggle(
+        'programa-insumos-agricolas',
+        esProgramaInsumos
+    );
     $('iTipo').textContent = p.tipo ?? '';
     $('iEntrega').textContent = p.entrega ?? '';
     $('iDescripcion').textContent = p.descripcion ?? '';

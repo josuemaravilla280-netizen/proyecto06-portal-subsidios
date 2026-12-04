@@ -326,7 +326,7 @@ function addRequisito(r = {}) {
     const n = ++contadorRequisitos;
     const tipo = r.tipo || 'texto';
     return `
-    <div class="panel-requisito" style="border:1px solid #667184;border-radius:9px;padding:13px;margin:10px 0;background:#303a4c">
+    <div class="panel-requisito">
       <div class="form-grid">
 
         <div class="field req-nombre ${tipo === 'cuenta' ? 'oculto' : ''}">

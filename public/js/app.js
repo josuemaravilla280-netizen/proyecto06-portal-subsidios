@@ -91,6 +91,8 @@ $('#btnSalir').addEventListener('click', async () => {
         panelApp.classList.add('oculto');
         pantallaLogin.classList.remove('oculto');
         document.body.classList.remove('modo-aplicacion');
+        document.body.classList.remove('portal-administracion');
+        document.body.classList.remove('portal-beneficiario');
         $('#inicioForm').reset();
         mensajeLogin.className = 'mensaje';
     }
@@ -111,6 +113,14 @@ async function mostrarAplicacion() {
     pantallaLogin.classList.add('oculto');
     panelApp.classList.remove('oculto');
     document.body.classList.add('modo-aplicacion');
+    document.body.classList.toggle(
+        'portal-administracion',
+        ['admin', 'operador'].includes(usuarioActual.rol)
+    );
+    document.body.classList.toggle(
+        'portal-beneficiario',
+        usuarioActual.rol === 'beneficiario'
+    );
 
     $('#datosUsuario').textContent =
         `${usuarioActual.nombre} · Rol: ${usuarioActual.rol}`;
@@ -207,7 +217,7 @@ function inicio() {
     }
 
     vista.innerHTML = `
-      <section class="bienvenida-panel">
+      <section class="bienvenida-panel${['admin', 'operador'].includes(usuarioActual.rol) ? ' bienvenida-admin' : usuarioActual.rol === 'beneficiario' ? ' bienvenida-beneficiario' : ''}">
         <span class="bienvenida-etiqueta"><span aria-hidden="true"></span> SUBSIDIA</span>
         <h2>Bienvenido, <span>${escapar(usuarioActual.nombre)}</span></h2>
         <p>Tu espacio para consultar y gestionar programas de apoyo de forma clara y segura.</p>
@@ -393,7 +403,7 @@ async function vistaProgramas() {
 
     vista.innerHTML = `
     ${esBeneficiario ? `
-      <section class="bienvenida-panel programas-portada">
+      <section class="bienvenida-panel bienvenida-beneficiario programas-portada">
         <span class="bienvenida-etiqueta"><span aria-hidden="true"></span> PROGRAMAS DE APOYO</span>
         <h2>Encuentra el apoyo <span>que necesitas</span></h2>
         <p>Consulta los programas registrados y abre cada uno para revisar sus requisitos e información.</p>

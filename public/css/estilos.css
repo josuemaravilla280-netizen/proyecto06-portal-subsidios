@@ -518,6 +518,89 @@ footer a:hover {
     border-color: #62a0ff;
 }
 
+/* La experiencia administrativa conserva el azul como acento sobre una base clara. */
+.modo-aplicacion.portal-administracion {
+    background:
+        radial-gradient(ellipse at 12% 0, rgba(96, 165, 250, 0.18), transparent 34rem),
+        #f1f5f9;
+}
+
+.modo-aplicacion.portal-administracion .panel-app {
+    border-color: #dbe5f0;
+    color: #1e293b;
+    background: #fff;
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.12);
+}
+
+.modo-aplicacion.portal-administracion .barra-app {
+    border-bottom-color: #e2e8f0;
+}
+
+.modo-aplicacion.portal-administracion .barra-app h1 {
+    color: #1e293b;
+}
+
+.modo-aplicacion.portal-administracion .barra-app p {
+    color: #64748b;
+}
+
+.modo-aplicacion.portal-administracion .btn-secundario {
+    border-color: #cbd5e1;
+    color: #334155;
+    background: #f8fafc;
+}
+
+.modo-aplicacion.portal-administracion .btn-secundario:hover {
+    border-color: #60a5fa;
+    color: #1d4ed8;
+    background: #eff6ff;
+}
+
+.modo-aplicacion.portal-administracion .menu-principal {
+    border-color: #dbe5f0;
+    background: #f1f5f9;
+}
+
+.modo-aplicacion.portal-administracion .menu-principal button {
+    color: #475569;
+}
+
+.modo-aplicacion.portal-administracion #panelApp > .vista-panel {
+    border-color: #e2e8f0;
+    color: #1e293b;
+    background: #f8fafc;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.modo-aplicacion.portal-administracion #panelApp > .vista-panel h2,
+.modo-aplicacion.portal-administracion #panelApp > .vista-panel h3 {
+    color: #1e293b;
+}
+
+.modo-aplicacion.portal-administracion .accesos-encabezado > p {
+    color: #64748b;
+}
+
+.modo-aplicacion.portal-administracion .acceso-card {
+    border-color: #dbe5f0;
+    color: #1e293b;
+    background: #fff;
+}
+
+.modo-aplicacion.portal-administracion .acceso-card:hover {
+    border-color: #93c5fd;
+    box-shadow: 0 12px 26px rgba(37, 99, 235, 0.1);
+}
+
+.modo-aplicacion.portal-administracion .acceso-descripcion {
+    color: #64748b;
+}
+
+.modo-aplicacion.portal-administracion .panel-app:not(.oculto) ~ footer,
+.modo-aplicacion.portal-administracion .panel-app:not(.oculto) ~ footer a {
+    color: #64748b;
+}
+
 .vista-panel {
     background: #303a4c;
     border: 1px solid #667184;
@@ -838,11 +921,14 @@ td {
     background: #3b4f6c;
 }
 
+/* Pulido del menú y del panel principal de la vista autenticada. */
 .modo-aplicacion .menu-principal {
     gap: 8px;
-    margin: 0 30px;
-    padding: 16px 0;
-    border-bottom: 1px solid #ffffff12;
+    margin: 18px 30px 22px;
+    padding: 6px;
+    border: 1px solid #ffffff12;
+    border-radius: 12px;
+    background: #1e293b;
 }
 
 .modo-aplicacion .menu-principal button {
@@ -859,18 +945,24 @@ td {
 
 .modo-aplicacion .menu-principal button:hover,
 .modo-aplicacion .menu-principal button.activo {
-    border-color: #62a0ff;
+    border-color: rgba(96, 165, 250, 0.4);
     color: #fff;
-    background: #3b4f6c;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
 }
 
 .modo-aplicacion .vista-panel {
     min-height: 340px;
     padding: 28px 30px 34px;
-    border: 0;
-    border-radius: 0;
     color: #f4f6fa;
-    background: #303a4c;
+}
+
+.modo-aplicacion #panelApp > .vista-panel {
+    margin: 0 30px 30px;
+    border: 1px solid #ffffff12;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #303a4c, #293445);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
 }
 
 .modo-aplicacion .vista-panel h2,
@@ -937,6 +1029,13 @@ td {
     letter-spacing: -0.045em;
 }
 
+.modo-aplicacion .bienvenida-panel.bienvenida-admin {
+    border-color: rgba(96, 165, 250, 0.32);
+    background:
+        linear-gradient(120deg, #fff 0%, #eff6ff 58%, #dbeafe 100%);
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
+}
+
 .modo-aplicacion .bienvenida-panel h2 span {
     color: #60a5fa;
 }
@@ -985,6 +1084,30 @@ td {
     border: 1px solid rgba(147, 197, 253, 0.1);
     border-radius: inherit;
     content: "";
+}
+
+.modo-aplicacion .bienvenida-admin h2 {
+    color: #1e293b;
+    font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+}
+
+.modo-aplicacion .bienvenida-admin h2 span,
+.modo-aplicacion .bienvenida-admin .bienvenida-etiqueta,
+.modo-aplicacion .bienvenida-admin .bienvenida-seguridad svg {
+    color: #2563eb;
+}
+
+.modo-aplicacion .bienvenida-admin > p,
+.modo-aplicacion .bienvenida-admin .bienvenida-seguridad {
+    color: #475569;
+}
+
+.modo-aplicacion .bienvenida-admin .bienvenida-decoracion {
+    border-color: rgba(37, 99, 235, 0.16);
+}
+
+.modo-aplicacion .bienvenida-admin .bienvenida-decoracion::after {
+    border-color: rgba(37, 99, 235, 0.12);
 }
 
 .modo-aplicacion .accesos-encabezado {
@@ -1142,9 +1265,11 @@ td {
     background: #fff;
 }
 
+/* Mejora el contraste y la lectura de las tablas de la aplicación. */
 .modo-aplicacion .tabla-contenedor {
     border: 1px solid #536176;
     border-radius: 10px;
+    background: rgba(30, 41, 59, 0.48);
 }
 
 .modo-aplicacion th,
@@ -1154,11 +1279,43 @@ td {
 
 .modo-aplicacion th {
     color: #cbd5e1;
-    background: #242d3d;
+    background: #202b3c;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
 }
 
 .modo-aplicacion td {
     color: #f4f6fa;
+}
+
+.modo-aplicacion tbody tr {
+    transition: background-color 140ms ease;
+}
+
+.modo-aplicacion tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.modo-aplicacion tbody tr:hover {
+    background: rgba(96, 165, 250, 0.08);
+}
+
+.modo-aplicacion td .btn,
+.modo-aplicacion td .btn-secundario {
+    min-height: 34px;
+    padding: 6px 11px;
+    border-color: rgba(96, 165, 250, 0.42);
+    color: #dbeafe;
+    background: rgba(37, 99, 235, 0.18);
+}
+
+.modo-aplicacion td .btn:hover,
+.modo-aplicacion td .btn-secundario:hover {
+    border-color: #60a5fa;
+    color: #fff;
+    background: rgba(37, 99, 235, 0.34);
 }
 
 .modo-aplicacion .estado-vacio {
@@ -1220,7 +1377,7 @@ td {
 
     .modo-aplicacion .menu-principal {
         gap: 5px;
-        margin-inline: 20px;
+        margin: 14px 20px 18px;
         overflow-x: auto;
         flex-wrap: nowrap;
     }
@@ -1233,6 +1390,10 @@ td {
 
     .modo-aplicacion .vista-panel {
         padding: 22px 20px 26px;
+    }
+
+    .modo-aplicacion #panelApp > .vista-panel {
+        margin: 0 20px 20px;
     }
 
     .modo-aplicacion .accesos-encabezado {
@@ -1772,4 +1933,781 @@ body:has(.bienvenida-panel) {
     .modo-aplicacion .programa-card:hover {
         transform: none;
     }
+}
+
+/* Ajustes compartidos para todas las vistas administrativas y sus formularios. */
+body.modo-aplicacion.portal-administracion:has(form:not(#inicioForm)),
+body.modo-aplicacion.portal-administracion:has(.bienvenida-panel) {
+    background:
+        radial-gradient(ellipse at 12% 0, rgba(96, 165, 250, 0.18), transparent 34rem),
+        #f1f5f9;
+}
+
+.modo-aplicacion.portal-administracion .panel-app {
+    color: #1e293b;
+    background: #fff;
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.12);
+}
+
+.modo-aplicacion.portal-administracion .vista-panel,
+.modo-aplicacion.portal-administracion #panelApp > .vista-panel {
+    border-color: #e2e8f0;
+    color: #1e293b;
+    background: #f8fafc;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.modo-aplicacion.portal-administracion .panel-app > .vista-panel {
+    margin: 18px 24px;
+    border-radius: 14px;
+}
+
+.modo-aplicacion.portal-administracion .vista-panel h2,
+.modo-aplicacion.portal-administracion .vista-panel h3,
+.modo-aplicacion.portal-administracion .tabla-contenedor h3 {
+    color: #1e293b;
+}
+
+.modo-aplicacion.portal-administracion .vista-panel > p,
+.modo-aplicacion.portal-administracion .perfil-datos li,
+.modo-aplicacion.portal-administracion .datos-lista li,
+.modo-aplicacion.portal-administracion .lista-docs li,
+.modo-aplicacion.portal-administracion .info-programa strong {
+    color: #334155;
+}
+
+.modo-aplicacion.portal-administracion .perfil-datos span,
+.modo-aplicacion.portal-administracion .datos-lista span,
+.modo-aplicacion.portal-administracion .info-programa span,
+.modo-aplicacion.portal-administracion .lista-docs small {
+    color: #64748b;
+}
+
+.modo-aplicacion.portal-administracion .perfil-img {
+    border-color: #dbe5f0;
+    background: #f1f5f9;
+}
+
+.modo-aplicacion.portal-administracion .section {
+    border-color: #e2e8f0;
+}
+
+.modo-aplicacion.portal-administracion .section h3,
+.modo-aplicacion.portal-administracion .field label,
+.modo-aplicacion.portal-administracion .check {
+    color: #334155;
+}
+
+.modo-aplicacion.portal-administracion #formBeneficiario,
+.modo-aplicacion.portal-administracion #formPrograma,
+.modo-aplicacion.portal-administracion #formAsignaciones,
+.modo-aplicacion.portal-administracion #formBuscar {
+    border-color: #dbeafe;
+    color: #1e293b;
+    background: #f8fbff;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.modo-aplicacion.portal-administracion #formBeneficiario .field label,
+.modo-aplicacion.portal-administracion #formPrograma .field label,
+.modo-aplicacion.portal-administracion #formAsignaciones .filtro,
+.modo-aplicacion.portal-administracion #formBuscar > label {
+    color: #334155;
+}
+
+.modo-aplicacion.portal-administracion #formPrograma .check,
+.modo-aplicacion.portal-administracion #formAsignaciones .filtro {
+    border-color: #dbe5f0;
+    background: #fff;
+}
+
+.modo-aplicacion.portal-administracion #formPrograma .check:hover,
+.modo-aplicacion.portal-administracion #formAsignaciones .filtro:hover {
+    border-color: #93c5fd;
+    background: #eff6ff;
+}
+
+.modo-aplicacion.portal-administracion .tabla-contenedor {
+    border-color: #dbe5f0;
+    background: #fff;
+}
+
+.modo-aplicacion.portal-administracion th,
+.modo-aplicacion.portal-administracion td {
+    border-color: #e2e8f0;
+}
+
+.modo-aplicacion.portal-administracion th {
+    color: #475569;
+    background: #f1f5f9;
+}
+
+.modo-aplicacion.portal-administracion td {
+    color: #334155;
+}
+
+.modo-aplicacion.portal-administracion tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.modo-aplicacion.portal-administracion tbody tr:hover {
+    background: #eff6ff;
+}
+
+.modo-aplicacion.portal-administracion td .btn,
+.modo-aplicacion.portal-administracion td .btn-secundario {
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+    background: #eff6ff;
+}
+
+.modo-aplicacion.portal-administracion td .btn:hover,
+.modo-aplicacion.portal-administracion td .btn-secundario:hover {
+    border-color: #60a5fa;
+    color: #1e40af;
+    background: #dbeafe;
+}
+
+.modo-aplicacion.portal-administracion .btn,
+.modo-aplicacion.portal-administracion .btn-secundario {
+    border-color: #cbd5e1;
+    color: #334155;
+    background: #f8fafc;
+}
+
+.modo-aplicacion.portal-administracion .btn:hover,
+.modo-aplicacion.portal-administracion .btn-secundario:hover {
+    border-color: #60a5fa;
+    color: #1d4ed8;
+    background: #eff6ff;
+}
+
+.modo-aplicacion.portal-administracion .btn-primario,
+.modo-aplicacion.portal-administracion .actions .btn-primario {
+    border-color: #2563eb;
+    color: #fff;
+    background: #2563eb;
+}
+
+.modo-aplicacion.portal-administracion .btn-primario:hover,
+.modo-aplicacion.portal-administracion .actions .btn-primario:hover {
+    border-color: #1d4ed8;
+    color: #fff;
+    background: #1d4ed8;
+}
+
+.modo-aplicacion.portal-administracion .estado-vacio,
+.modo-aplicacion.portal-administracion .leyenda {
+    color: #64748b;
+}
+
+.modo-aplicacion.portal-administracion .grafico h3,
+.modo-aplicacion.portal-administracion .grafico text {
+    fill: #334155;
+    color: #1e293b;
+}
+
+.modo-aplicacion.portal-administracion .estado-activo {
+    color: #166534;
+}
+
+.modo-aplicacion.portal-administracion .estado-finalizado,
+.modo-aplicacion.portal-administracion .estado-cerrado {
+    color: #475569;
+}
+
+.modo-aplicacion.portal-administracion .estado-cancelado {
+    color: #991b1b;
+}
+
+.modo-aplicacion.portal-administracion .estado-en-revision,
+.modo-aplicacion.portal-administracion .estado-suspendido {
+    color: #92400e;
+}
+
+.modo-aplicacion.portal-administracion .mensaje.error {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.modo-aplicacion.portal-administracion .mensaje.exito {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.modo-aplicacion.portal-administracion .panel-app:not(.oculto) ~ footer,
+.modo-aplicacion.portal-administracion .panel-app:not(.oculto) ~ footer a {
+    color: #64748b;
+}
+
+.modo-aplicacion.portal-administracion .panel-app:not(.oculto) ~ footer a:hover {
+    color: #2563eb;
+}
+
+body.modo-aplicacion.portal-administracion #panelInformacion.programa-insumos-agricolas,
+body.modo-aplicacion.portal-beneficiario #panelInformacion.programa-insumos-agricolas,
+body.modo-aplicacion #panelInformacion.programa-insumos-agricolas {
+    border-color: #bfdbfe;
+    background:
+        linear-gradient(100deg, rgba(239, 246, 255, 0.84), rgba(219, 234, 254, 0.72) 58%, rgba(191, 219, 254, 0.68)),
+        url("../img/insumos-agricolas.jpg") center 48% / cover no-repeat;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+}
+
+body.modo-aplicacion.portal-administracion #panelInformacion.programa-insumos-agricolas > h2,
+body.modo-aplicacion.portal-beneficiario #panelInformacion.programa-insumos-agricolas > h2,
+body.modo-aplicacion.portal-administracion #panelInformacion.programa-insumos-agricolas .info-programa strong,
+body.modo-aplicacion.portal-beneficiario #panelInformacion.programa-insumos-agricolas .info-programa strong {
+    color: #1e293b;
+    text-shadow: none;
+}
+
+body.modo-aplicacion.portal-administracion #panelInformacion.programa-insumos-agricolas .info-programa span,
+body.modo-aplicacion.portal-beneficiario #panelInformacion.programa-insumos-agricolas .info-programa span {
+    color: #64748b;
+}
+
+body.modo-aplicacion.portal-administracion #panelInformacion.programa-insumos-agricolas .info-programa > div,
+body.modo-aplicacion.portal-beneficiario #panelInformacion.programa-insumos-agricolas .info-programa > div {
+    border-color: #e2e8f0;
+    background: #fff;
+}
+
+body.modo-aplicacion.portal-administracion #panelInformacion.programa-insumos-agricolas .section h3,
+body.modo-aplicacion.portal-beneficiario #panelInformacion.programa-insumos-agricolas .section h3 {
+    color: #1e293b;
+}
+
+@media (max-width: 760px) {
+    .modo-aplicacion.portal-administracion .panel-app > .vista-panel {
+        margin: 14px 12px;
+    }
+}
+
+/* La experiencia del beneficiario usa la misma paleta clara del portal. */
+body.portal-beneficiario:has(form:not(#inicioForm)),
+body.portal-beneficiario:has(.bienvenida-panel) {
+    background:
+        radial-gradient(ellipse at 12% 0, rgba(96, 165, 250, 0.18), transparent 34rem),
+        #f1f5f9;
+}
+
+.portal-beneficiario .panel-app {
+    color: #1e293b;
+    background: #fff;
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.12);
+}
+
+.portal-beneficiario .barra-app {
+    border-bottom-color: #e2e8f0;
+}
+
+.portal-beneficiario .barra-app h1 {
+    color: #1e293b;
+}
+
+.portal-beneficiario .barra-app p {
+    color: #64748b;
+}
+
+.portal-beneficiario .btn-secundario,
+.portal-beneficiario .btn {
+    border-color: #cbd5e1;
+    color: #334155;
+    background: #f8fafc;
+}
+
+.portal-beneficiario .btn:hover,
+.portal-beneficiario .btn-secundario:hover {
+    border-color: #60a5fa;
+    color: #1d4ed8;
+    background: #eff6ff;
+}
+
+.portal-beneficiario .btn-primario {
+    border-color: #2563eb;
+    color: #fff;
+    background: #2563eb;
+}
+
+.portal-beneficiario .btn-primario:hover {
+    border-color: #1d4ed8;
+    color: #fff;
+    background: #1d4ed8;
+}
+
+.portal-beneficiario .menu-principal {
+    border-color: #dbe5f0;
+    background: #f1f5f9;
+}
+
+.portal-beneficiario .menu-principal button {
+    color: #475569;
+}
+
+.portal-beneficiario .menu-principal button:hover,
+.portal-beneficiario .menu-principal button.activo {
+    color: #fff;
+}
+
+.portal-beneficiario .vista-panel {
+    border-color: #e2e8f0;
+    color: #1e293b;
+    background: #f8fafc;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+body.modo-aplicacion.portal-beneficiario #panelApp > .vista-panel {
+    border-color: #e2e8f0;
+    color: #1e293b;
+    background: #f8fafc;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.portal-beneficiario .panel-app > .vista-panel {
+    margin: 18px 24px;
+    border-radius: 14px;
+}
+
+.portal-beneficiario .vista-panel h2,
+.portal-beneficiario .vista-panel h3 {
+    color: #1e293b;
+}
+
+.portal-beneficiario .vista-panel > p,
+.portal-beneficiario .perfil-datos li,
+.portal-beneficiario .datos-lista li,
+.portal-beneficiario .lista-docs li,
+.portal-beneficiario .info-programa strong {
+    color: #334155;
+}
+
+.portal-beneficiario .perfil-datos span,
+.portal-beneficiario .datos-lista span,
+.portal-beneficiario .info-programa span,
+.portal-beneficiario .lista-docs small {
+    color: #64748b;
+}
+
+.portal-beneficiario .perfil-img {
+    border-color: #dbe5f0;
+    background: #f1f5f9;
+}
+
+.portal-beneficiario .section {
+    border-color: #e2e8f0;
+}
+
+.portal-beneficiario .section h3,
+.portal-beneficiario .field label,
+.portal-beneficiario .check {
+    color: #334155;
+}
+
+.portal-beneficiario #formBeneficiario,
+.portal-beneficiario #formInscripcion {
+    border-color: #dbeafe;
+    color: #1e293b;
+    background: #f8fbff;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.portal-beneficiario #formInscripcion {
+    margin-top: 20px;
+    padding: clamp(20px, 3vw, 30px);
+    border: 1px solid #dbeafe;
+    border-radius: 16px;
+}
+
+.portal-beneficiario #formInscripcion .section {
+    border-color: #e2e8f0;
+}
+
+.portal-beneficiario .tabla-contenedor {
+    border-color: #dbe5f0;
+    background: #fff;
+}
+
+.portal-beneficiario th,
+.portal-beneficiario td {
+    border-color: #e2e8f0;
+}
+
+.portal-beneficiario th {
+    color: #475569;
+    background: #f1f5f9;
+}
+
+.portal-beneficiario td {
+    color: #334155;
+}
+
+.portal-beneficiario tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.portal-beneficiario tbody tr:hover {
+    background: #eff6ff;
+}
+
+.portal-beneficiario td .btn {
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+    background: #eff6ff;
+}
+
+.portal-beneficiario .acceso-card {
+    border-color: #dbe5f0;
+    color: #1e293b;
+    background: #fff;
+}
+
+.portal-beneficiario .acceso-card:hover {
+    border-color: #93c5fd;
+    box-shadow: 0 12px 26px rgba(37, 99, 235, 0.1);
+}
+
+.portal-beneficiario .acceso-descripcion,
+.portal-beneficiario .accesos-encabezado > p {
+    color: #64748b;
+}
+
+.portal-beneficiario .bienvenida-beneficiario {
+    border-color: rgba(96, 165, 250, 0.32);
+    color: #1e293b;
+    background: linear-gradient(120deg, #fff 0%, #eff6ff 58%, #dbeafe 100%);
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
+}
+
+.portal-beneficiario .bienvenida-beneficiario h2 {
+    color: #1e293b;
+}
+
+.portal-beneficiario .bienvenida-beneficiario h2 span,
+.portal-beneficiario .bienvenida-beneficiario .bienvenida-etiqueta,
+.portal-beneficiario .bienvenida-beneficiario .bienvenida-seguridad svg,
+.portal-beneficiario .acceso-enlace {
+    color: #2563eb;
+}
+
+.portal-beneficiario .bienvenida-beneficiario > p,
+.portal-beneficiario .bienvenida-beneficiario .bienvenida-seguridad {
+    color: #475569;
+}
+
+.portal-beneficiario .bienvenida-beneficiario .bienvenida-decoracion {
+    border-color: rgba(37, 99, 235, 0.16);
+}
+
+.portal-beneficiario .bienvenida-beneficiario .bienvenida-decoracion::after {
+    border-color: rgba(37, 99, 235, 0.12);
+}
+
+.portal-beneficiario .programas-portada {
+    margin-bottom: 24px;
+}
+
+.portal-beneficiario .programa-card {
+    border-color: #dbe5f0;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+}
+
+.portal-beneficiario .programa-card:hover {
+    border-color: #93c5fd;
+    box-shadow: 0 12px 26px rgba(37, 99, 235, 0.1);
+}
+
+.portal-beneficiario .programa-card h3 {
+    color: #1e293b;
+}
+
+.portal-beneficiario .programa-estado,
+.portal-beneficiario .programa-clave {
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+    background: #eff6ff;
+}
+
+.portal-beneficiario .programa-detalles dt {
+    color: #64748b;
+}
+
+.portal-beneficiario .programa-detalles dd {
+    color: #334155;
+}
+
+.portal-beneficiario .programa-consultar {
+    border-color: #2563eb;
+    color: #fff;
+    background: #2563eb;
+}
+
+.portal-beneficiario .programa-consultar:hover {
+    border-color: #1d4ed8;
+    color: #fff;
+    background: #1d4ed8;
+}
+
+.portal-beneficiario .programas-vacio {
+    border-color: #bfdbfe;
+    background: #fff;
+}
+
+.portal-beneficiario .programas-vacio strong {
+    color: #1e293b;
+}
+
+.portal-beneficiario .programas-vacio p,
+.portal-beneficiario .estado-vacio,
+.portal-beneficiario .leyenda {
+    color: #64748b;
+}
+
+.portal-beneficiario .mensaje.error {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.portal-beneficiario .mensaje.exito {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.portal-beneficiario .panel-app:not(.oculto) ~ footer,
+.portal-beneficiario .panel-app:not(.oculto) ~ footer a {
+    color: #64748b;
+}
+
+.portal-beneficiario .panel-app:not(.oculto) ~ footer a:hover {
+    color: #2563eb;
+}
+
+@media (max-width: 760px) {
+    .portal-beneficiario .panel-app > .vista-panel {
+        margin: 14px 12px;
+    }
+}
+
+/* Superficies claras compartidas por todas las vistas de la aplicación. */
+body.modo-aplicacion {
+    color: #1e293b;
+    background:
+        radial-gradient(ellipse at 12% 0, rgba(96, 165, 250, 0.14), transparent 34rem),
+        #f1f5f9;
+}
+
+.modo-aplicacion .panel-app {
+    border-color: #dbe5f0;
+    color: #1e293b;
+    background: #fff;
+}
+
+.modo-aplicacion .barra-app {
+    border-bottom-color: #e2e8f0;
+}
+
+.modo-aplicacion .barra-app h1 {
+    color: #1e293b;
+}
+
+.modo-aplicacion .barra-app p {
+    color: #64748b;
+}
+
+.modo-aplicacion .menu-principal {
+    border-color: #dbe5f0;
+    background: #f1f5f9;
+}
+
+.modo-aplicacion .menu-principal button {
+    color: #475569;
+    background: transparent;
+}
+
+.modo-aplicacion .vista-panel,
+.modo-aplicacion .acceso-card,
+.modo-aplicacion .programa-card,
+.modo-aplicacion .programas-vacio,
+.modo-aplicacion .tabla-contenedor,
+.modo-aplicacion .panel-requisito {
+    border-color: #e2e8f0;
+    color: #1e293b;
+    background: #fff;
+}
+
+.modo-aplicacion .vista-panel h2,
+.modo-aplicacion .vista-panel h3,
+.modo-aplicacion .section h3,
+.modo-aplicacion .tabla-contenedor h3,
+.modo-aplicacion .programa-card h3,
+.modo-aplicacion .programas-vacio strong {
+    color: #1e293b;
+}
+
+.modo-aplicacion .vista-panel p,
+.modo-aplicacion .acceso-descripcion,
+.modo-aplicacion .programa-detalles dd,
+.modo-aplicacion .programas-vacio p,
+.modo-aplicacion .field label,
+.modo-aplicacion .check,
+.modo-aplicacion .datos-lista li,
+.modo-aplicacion .perfil-datos li,
+.modo-aplicacion .lista-docs li {
+    color: #334155;
+}
+
+.modo-aplicacion .section {
+    border-color: #e2e8f0;
+}
+
+.modo-aplicacion .btn:not(.btn-primario),
+.modo-aplicacion .btn-secundario {
+    border-color: #cbd5e1;
+    color: #334155;
+    background: #fff;
+}
+
+.modo-aplicacion .btn:not(.btn-primario):hover,
+.modo-aplicacion .btn-secundario:hover {
+    border-color: #93c5fd;
+    color: #1d4ed8;
+    background: #eff6ff;
+}
+
+.modo-aplicacion .tabla-contenedor {
+    background: #fff;
+}
+
+.modo-aplicacion th,
+.modo-aplicacion td {
+    border-color: #e2e8f0;
+}
+
+.modo-aplicacion th {
+    color: #475569;
+    background: #f1f5f9;
+}
+
+.modo-aplicacion td {
+    color: #334155;
+}
+
+.modo-aplicacion tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.modo-aplicacion tbody tr:hover {
+    background: #eff6ff;
+}
+
+.modo-aplicacion .estado-vacio,
+.modo-aplicacion .leyenda,
+.modo-aplicacion .programa-detalles dt,
+.modo-aplicacion .lista-docs small {
+    color: #64748b;
+}
+
+.modo-aplicacion .panel-requisito {
+    margin: 10px 0;
+    padding: 13px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.modo-aplicacion #imagenesInscripcion img {
+    max-width: 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.modo-aplicacion #imagenesInscripcion figcaption {
+    margin-top: 6px;
+    color: #64748b;
+    font-size: 0.8rem;
+}
+
+.modo-aplicacion #imagenesInscripcion a {
+    color: #2563eb;
+}
+
+.modo-aplicacion .perfil-img {
+    border-color: #e2e8f0;
+    background: #fff;
+}
+
+.modo-aplicacion .grafico svg path,
+.modo-aplicacion .grafico svg circle {
+    stroke: #e2e8f0;
+}
+
+.modo-aplicacion .grafico svg circle[fill="#667184"] {
+    fill: #e2e8f0;
+}
+
+.modo-aplicacion .grafico svg [fill="#3b4f6c"] {
+    fill: #60a5fa;
+}
+
+.modo-aplicacion .panel-app:not(.oculto) ~ footer,
+.modo-aplicacion .panel-app:not(.oculto) ~ footer a {
+    color: #64748b;
+}
+
+.modo-aplicacion .panel-app:not(.oculto) ~ footer a:hover {
+    color: #2563eb;
+}
+
+.modo-aplicacion .bienvenida-panel:not(.bienvenida-admin):not(.bienvenida-beneficiario) {
+    border-color: #bfdbfe;
+    color: #1e293b;
+    background: linear-gradient(120deg, #fff 0%, #eff6ff 58%, #dbeafe 100%);
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
+}
+
+.modo-aplicacion .bienvenida-panel:not(.bienvenida-admin):not(.bienvenida-beneficiario) h2 {
+    color: #1e293b;
+}
+
+.modo-aplicacion .bienvenida-panel:not(.bienvenida-admin):not(.bienvenida-beneficiario) h2 span,
+.modo-aplicacion .bienvenida-panel:not(.bienvenida-admin):not(.bienvenida-beneficiario) .bienvenida-etiqueta,
+.modo-aplicacion .bienvenida-panel:not(.bienvenida-admin):not(.bienvenida-beneficiario) .bienvenida-seguridad svg {
+    color: #2563eb;
+}
+
+.modo-aplicacion .bienvenida-panel:not(.bienvenida-admin):not(.bienvenida-beneficiario) > p,
+.modo-aplicacion .bienvenida-panel:not(.bienvenida-admin):not(.bienvenida-beneficiario) .bienvenida-seguridad {
+    color: #475569;
+}
+
+.modo-aplicacion .bienvenida-panel:not(.bienvenida-admin):not(.bienvenida-beneficiario) .bienvenida-decoracion {
+    border-color: rgba(37, 99, 235, 0.16);
+}
+
+.modo-aplicacion .bienvenida-panel:not(.bienvenida-admin):not(.bienvenida-beneficiario) .bienvenida-decoracion::after {
+    border-color: rgba(37, 99, 235, 0.12);
+}
+
+body.modo-aplicacion #panelInformacion .info-programa > div,
+body.modo-aplicacion #panelInformacion .datos-lista li {
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #fff;
+    color: #1e293b;
+}
+
+body.modo-aplicacion #panelInformacion .datos-lista li {
+    padding: 12px;
+}
+
+body.modo-aplicacion #panelInformacion .info-programa span,
+body.modo-aplicacion #panelInformacion .datos-lista span {
+    color: #64748b;
+}
+
+body.modo-aplicacion #panelInformacion .info-programa strong,
+body.modo-aplicacion #panelInformacion .section h3 {
+    color: #1e293b;
 }

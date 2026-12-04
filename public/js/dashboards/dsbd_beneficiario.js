@@ -42,6 +42,8 @@ async function cargarUsuario() {
         const r = await pedir('/api/auth/me');
         if (r.usuario) {
             usuario = r.usuario;
+            document.body.classList.toggle('portal-administracion', esStaff());
+            document.body.classList.toggle('portal-beneficiario', usuario.rol === 'beneficiario');
             $('datosUsuario').textContent = `${r.usuario.nombre} · Rol: ${r.usuario.rol}`;
         }
     } catch { /* sin sesión: las demás solicitudes mostrarán el error */ }
