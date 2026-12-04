@@ -518,6 +518,89 @@ footer a:hover {
     border-color: #62a0ff;
 }
 
+/* La pantalla inicial del operador conserva el azul como acento sobre una base clara. */
+.modo-aplicacion.inicio-operador {
+    background:
+        radial-gradient(ellipse at 12% 0, rgba(96, 165, 250, 0.18), transparent 34rem),
+        #f1f5f9;
+}
+
+.modo-aplicacion.inicio-operador .panel-app {
+    border-color: #dbe5f0;
+    color: #1e293b;
+    background: #fff;
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.12);
+}
+
+.modo-aplicacion.inicio-operador .barra-app {
+    border-bottom-color: #e2e8f0;
+}
+
+.modo-aplicacion.inicio-operador .barra-app h1 {
+    color: #1e293b;
+}
+
+.modo-aplicacion.inicio-operador .barra-app p {
+    color: #64748b;
+}
+
+.modo-aplicacion.inicio-operador .btn-secundario {
+    border-color: #cbd5e1;
+    color: #334155;
+    background: #f8fafc;
+}
+
+.modo-aplicacion.inicio-operador .btn-secundario:hover {
+    border-color: #60a5fa;
+    color: #1d4ed8;
+    background: #eff6ff;
+}
+
+.modo-aplicacion.inicio-operador .menu-principal {
+    border-color: #dbe5f0;
+    background: #f1f5f9;
+}
+
+.modo-aplicacion.inicio-operador .menu-principal button {
+    color: #475569;
+}
+
+.modo-aplicacion.inicio-operador #panelApp > .vista-panel {
+    border-color: #e2e8f0;
+    color: #1e293b;
+    background: #f8fafc;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.modo-aplicacion.inicio-operador #panelApp > .vista-panel h2,
+.modo-aplicacion.inicio-operador #panelApp > .vista-panel h3 {
+    color: #1e293b;
+}
+
+.modo-aplicacion.inicio-operador .accesos-encabezado > p {
+    color: #64748b;
+}
+
+.modo-aplicacion.inicio-operador .acceso-card {
+    border-color: #dbe5f0;
+    color: #1e293b;
+    background: #fff;
+}
+
+.modo-aplicacion.inicio-operador .acceso-card:hover {
+    border-color: #93c5fd;
+    box-shadow: 0 12px 26px rgba(37, 99, 235, 0.1);
+}
+
+.modo-aplicacion.inicio-operador .acceso-descripcion {
+    color: #64748b;
+}
+
+.modo-aplicacion.inicio-operador .panel-app:not(.oculto) ~ footer,
+.modo-aplicacion.inicio-operador .panel-app:not(.oculto) ~ footer a {
+    color: #64748b;
+}
+
 .vista-panel {
     background: #303a4c;
     border: 1px solid #667184;
@@ -946,6 +1029,13 @@ td {
     letter-spacing: -0.045em;
 }
 
+.modo-aplicacion .bienvenida-panel.bienvenida-operador {
+    border-color: rgba(96, 165, 250, 0.32);
+    background:
+        linear-gradient(120deg, #fff 0%, #eff6ff 58%, #dbeafe 100%);
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
+}
+
 .modo-aplicacion .bienvenida-panel h2 span {
     color: #60a5fa;
 }
@@ -994,6 +1084,30 @@ td {
     border: 1px solid rgba(147, 197, 253, 0.1);
     border-radius: inherit;
     content: "";
+}
+
+.modo-aplicacion .bienvenida-operador h2 {
+    color: #1e293b;
+    font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+}
+
+.modo-aplicacion .bienvenida-operador h2 span,
+.modo-aplicacion .bienvenida-operador .bienvenida-etiqueta,
+.modo-aplicacion .bienvenida-operador .bienvenida-seguridad svg {
+    color: #2563eb;
+}
+
+.modo-aplicacion .bienvenida-operador > p,
+.modo-aplicacion .bienvenida-operador .bienvenida-seguridad {
+    color: #475569;
+}
+
+.modo-aplicacion .bienvenida-operador .bienvenida-decoracion {
+    border-color: rgba(37, 99, 235, 0.16);
+}
+
+.modo-aplicacion .bienvenida-operador .bienvenida-decoracion::after {
+    border-color: rgba(37, 99, 235, 0.12);
 }
 
 .modo-aplicacion .accesos-encabezado {

@@ -91,6 +91,7 @@ $('#btnSalir').addEventListener('click', async () => {
         panelApp.classList.add('oculto');
         pantallaLogin.classList.remove('oculto');
         document.body.classList.remove('modo-aplicacion');
+        document.body.classList.remove('inicio-operador');
         $('#inicioForm').reset();
         mensajeLogin.className = 'mensaje';
     }
@@ -155,6 +156,7 @@ function construirMenu() {
             boton.dataset.vista = id;
 
             boton.addEventListener('click', () => {
+                document.body.classList.remove('inicio-operador');
                 menu.querySelectorAll('button').forEach((elemento) => {
                     elemento.classList.toggle('activo', elemento === boton);
                 });
@@ -180,6 +182,8 @@ function construirMenu() {
 
 // Muestra la pantalla principal.
 function inicio() {
+    document.body.classList.toggle('inicio-operador', usuarioActual.rol === 'operador');
+
     const accesos = [
         {
             id: 'programas',
@@ -207,7 +211,7 @@ function inicio() {
     }
 
     vista.innerHTML = `
-      <section class="bienvenida-panel">
+      <section class="bienvenida-panel${usuarioActual.rol === 'operador' ? ' bienvenida-operador' : ''}">
         <span class="bienvenida-etiqueta"><span aria-hidden="true"></span> SUBSIDIA</span>
         <h2>Bienvenido, <span>${escapar(usuarioActual.nombre)}</span></h2>
         <p>Tu espacio para consultar y gestionar programas de apoyo de forma clara y segura.</p>
