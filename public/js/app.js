@@ -179,15 +179,7 @@ function construirMenu() {
             menu.appendChild(boton);
         });
 
-    //     if (id === 'inicio') inicio();
-    //     if (id === 'beneficiarios') vistaBeneficiarios();
-    //     if (id === 'programas') vistaProgramas();
-
-    //   });
-
-    //   menu.appendChild(boton);
-    // });
-}
+    }
 
 // Muestra la pantalla principal.
 function inicio() {
