@@ -6,7 +6,6 @@
   --sky: #0ea5e9;
   --emerald: #10b981;
   --green: #22c55e;
-  --gold: #f59e0b;
   --text: #334155;
   --muted: #64748b;
   --border: #e2e8f0;
@@ -210,14 +209,14 @@ svg {
 }
 
 .button-primary {
-  color: var(--navy-deep);
-  background: var(--gold);
-  box-shadow: 0 7px 18px rgba(245, 158, 11, 0.2);
+  color: #ffffff;
+  background: #1d4ed8;
+  box-shadow: 0 7px 18px rgba(29, 78, 216, 0.2);
 }
 
 .button-primary:hover {
-  background: #fbbf24;
-  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.28);
+  background: #1e40af;
+  box-shadow: 0 10px 24px rgba(29, 78, 216, 0.28);
 }
 
 .button-primary svg {
