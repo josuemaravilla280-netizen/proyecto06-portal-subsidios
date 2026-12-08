@@ -33,12 +33,13 @@ cargarCatalogos();
 // [{id, nombre}] -> [[valor, texto]] para opciones()
 const deCatalogo = (lista) => lista.map((x) => [String(x.id), x.name]);
 const getCatalogoName = (lista, id) => lista.find(o => o.id === id)?.name;
+const paginaLegal = new URL('../informacion.html', document.currentScript.src);
 /* Redirección automática de enlaces legales a informacion.html */
 document.addEventListener('DOMContentLoaded', () => {
     const rutasInfo = {
-        privacidad: '/informacion.html#privacidad',
-        tratamiento: '/informacion.html#privacidad',
-        condiciones: '/informacion.html#condiciones'
+        privacidad: `${paginaLegal.href}#privacidad`,
+        tratamiento: `${paginaLegal.href}#privacidad`,
+        condiciones: `${paginaLegal.href}#condiciones`
     };
 
     document.querySelectorAll('a[data-static], footer a, a').forEach((enlace) => {
