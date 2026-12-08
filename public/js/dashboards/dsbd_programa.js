@@ -59,6 +59,21 @@ async function cargarInfo() {
     btn.textContent = p.estado === 'cancelado_incompletado' ? 'Reactivar programa' : 'Cancelar programa';
 }
 
+async function cargarComprobanteBeneficiario() {
+    if (usuario?.rol !== 'beneficiario') return;
+
+    const inscripciones = await pedir(`/api/inscripciones/${encodeURIComponent(usuario.id)}`);
+    const inscripcion = inscripciones.find(
+        (registro) => String(registro.id) === String(ID)
+    );
+    if (!inscripcion?.comprobante_disponible) return;
+
+    const boton = $('btnComprobante');
+    boton.href = `/api/inscripciones/${encodeURIComponent(usuario.id)}/${encodeURIComponent(ID)}/comprobante`;
+    boton.setAttribute('aria-label', `Descargar comprobante PDF de ${programa?.nombre ?? 'este beneficio'}`);
+    boton.classList.remove('oculto');
+}
+
 function punto(cx, cy, r, ang) {
     return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
 }
@@ -229,5 +244,6 @@ if (!ID) {
         if (usuario?.rol === 'admin') $('btnCancelar').classList.remove('oculto');
         if (usuario?.rol === 'beneficiario') $('btnInscribirme').classList.remove('oculto');
         await Promise.all([cargarInfo(), cargarGraficos()]);
+        await cargarComprobanteBeneficiario();
     })().catch((e) => mensaje(p_mensaje,e.message));
 }

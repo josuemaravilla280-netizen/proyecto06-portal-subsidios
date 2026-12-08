@@ -90,6 +90,7 @@ export function listarInscripciones() {
                p.entidad_responsable                  AS entidad,
                e.nombre                               AS entidad_nombre,
                i.estado,
+               i.estado = ${ESTADOS.inscripcion.aprovada} AS comprobante_disponible,
                i.fecha_solicitud,
                i.requisitos                           AS inscripcion_requisitos,
                p.requisitos                           AS programa_requisitos
@@ -100,6 +101,34 @@ export function listarInscripciones() {
         JOIN empresas_ed e              ON e.id = p.entidad_responsable
         ORDER BY fecha_solicitud
     `;
+}
+
+export async function obtenerComprobanteInscripcion(beneficiarioId, programaId) {
+    const [fila] = await sql`
+    SELECT i.usuario_id AS beneficiario_id,
+           i.programa_id,
+           concat_ws(' ', pe.nombre, pe.apellido) AS beneficiario_nombre,
+           c.persona_documento AS documento_unico,
+           p.nombre AS programa_nombre,
+           tb.name AS tipo_beneficio,
+           e.nombre AS entidad_nombre,
+           p.descripcion_beneficio AS descripcion,
+           to_char(i.fecha_solicitud, 'YYYY-MM-DD') AS fecha_solicitud,
+           ei.name AS estado_inscripcion,
+           i.estado = ${ESTADOS.inscripcion.aprovada} AS comprobante_disponible,
+           to_char(p.fecha_inicio, 'YYYY-MM-DD') AS fecha_inicio,
+           to_char(p.fecha_final, 'YYYY-MM-DD') AS fecha_final,
+           i.datos->'entrega' AS entrega
+    FROM inscripciones_ed i
+    JOIN cuentas_beneficiarios_ed c ON c.id = i.usuario_id
+    JOIN personas_ed pe ON pe.documento_unico = c.persona_documento
+    JOIN programas_ed p ON p.id = i.programa_id
+    JOIN tipos_beneficios_ec tb ON tb.id = p.tipo_beneficio
+    JOIN empresas_ed e ON e.id = p.entidad_responsable
+    JOIN estados_incripciones_ec ei ON ei.id = i.estado
+    WHERE i.usuario_id = ${beneficiarioId}
+      AND i.programa_id = ${programaId}`;
+    return fila ?? null;
 }
 
 // Todo menos los jsonb: { usuario_id, programa_id, fecha_solicitud, estado }
@@ -179,6 +208,7 @@ export async function programasDeBeneficiario(id) {
            i.datos->'entrega'    AS entrega,
            to_char(i.fecha_solicitud, 'YYYY-MM-DD') AS fecha_solicitud,
            ei.name             AS estado_inscripcion,
+           i.estado = ${ESTADOS.inscripcion.aprovada} AS comprobante_disponible,
            i.datos             AS datos,
            i.requisitos        AS requisitos
     FROM inscripciones_ed i

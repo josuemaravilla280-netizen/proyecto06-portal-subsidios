@@ -113,8 +113,23 @@ async function cargarProgramas() {
         celda(tr, textoEntrega(p.entrega));
         const td = document.createElement('td');
         const retiro = RETIROS[p.estado_inscripcion];
+        if (p.comprobante_disponible) {
+            const comprobante = document.createElement('a');
+            comprobante.className = 'btn-icono-comprobante';
+            comprobante.href = `${APII}/${encodeURIComponent(p.id)}/comprobante`;
+            comprobante.title = 'Descargar comprobante PDF';
+            comprobante.setAttribute('aria-label', `Descargar comprobante PDF de ${p.nombre}`);
+            comprobante.innerHTML = `
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <path d="m7 10 5 5 5-5M12 15V3"/>
+                </svg>`;
+            td.appendChild(comprobante);
+        }
         if (retiro) {
-            td.textContent = retiro; // inscripción ya retirada: se conserva con su estado
+            const estadoRetiro = document.createElement('span');
+            estadoRetiro.textContent = retiro; // inscripción ya retirada: se conserva con su estado
+            td.appendChild(estadoRetiro);
         } else if (puedeEditar()) { // personal, o el beneficiario en su propio perfil
             const b = document.createElement('button');
             b.className = 'btn';

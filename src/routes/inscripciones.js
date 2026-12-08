@@ -1,4 +1,5 @@
 const express = require('express');
+const PDFDocument = require('pdfkit');
 const { permitir } = require('../middleware/auth');
 // get/setData.mjs es ESM: se carga con import() dinámico.
 const getDB = () => import('../data/getData.mjs');
@@ -22,8 +23,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const idValido = (req, res, next) => UUID.test(req.params.id) ? next() : res.status(404).json({ ok: false, mensaje: 'Beneficiario no encontrado.' });
 const idProgramaValido = (id) => (!Number.isInteger(id) || id <= 0);
 
-const a = (fn) => (req, res) =>
-    fn(req, res).catch((e) => {
+const a = (fn) => (req, res, next) =>
+    fn(req, res, next).catch((e) => {
         if (e.code === '23505') return res.status(409).json({ ok: false, mensaje: 'Ya existe un registro con ese correo, teléfono o documento.' });
         if (e.code === '23503') return res.status(400).json({ ok: false, mensaje: 'Alguno de los valores seleccionados no es válido.' });
         if (e.code === '22007' || e.code === '22008' || e.code === '22P02') return res.status(400).json({ ok: false, mensaje: 'Alguno de los datos tiene un formato no válido.' });
@@ -45,6 +46,67 @@ router.get('/:id', ...conAcceso, idValido, a(async (req, res) => {
     const { obtenerBeneficiario, programasDeBeneficiario } = await getDB();
     if (!(await obtenerBeneficiario(beneficiarioId))) return noEncontrado(res);
     res.json({ ok: true, datos: await programasDeBeneficiario(beneficiarioId) });
+}));
+
+router.get('/:id/:programaId/comprobante', ...conAcceso, idValido, a(async (req, res, next) => {
+    const programaId = Number(req.params.programaId);
+    if (!Number.isInteger(programaId) || programaId < 1)
+        return res.status(404).json({ ok: false, mensaje: 'Programa no encontrado.' });
+
+    const { obtenerComprobanteInscripcion } = await getDB();
+    const asignacion = await obtenerComprobanteInscripcion(req.params.id, programaId);
+    if (!asignacion)
+        return res.status(404).json({ ok: false, mensaje: 'Asignación no encontrada.' });
+    if (!asignacion.comprobante_disponible)
+        return res.status(409).json({ ok: false, mensaje: 'El comprobante solo está disponible para asignaciones aprobadas.' });
+
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader(
+        'Content-Disposition',
+        `attachment; filename="comprobante-asignacion-${programaId}.pdf"`
+    );
+
+    const doc = new PDFDocument({ size: 'LETTER', margins: { top: 54, right: 56, bottom: 54, left: 56 } });
+    doc.on('error', (error) => {
+        if (res.headersSent) return res.destroy(error);
+        next(error);
+    });
+    doc.pipe(res);
+
+    doc.fillColor('#2563eb').font('Helvetica-Bold').fontSize(12).text('SUBSIDIA');
+    doc.moveDown(1.5);
+    doc.fillColor('#0f172a').fontSize(20).text('Comprobante de asignación de beneficio');
+    doc.moveDown(0.5);
+    doc.strokeColor('#bfdbfe').lineWidth(1).moveTo(56, doc.y).lineTo(556, doc.y).stroke();
+    doc.moveDown(1.5);
+
+    const campo = (etiqueta, valor) => {
+        doc.fillColor('#64748b').font('Helvetica-Bold').fontSize(9).text(etiqueta.toUpperCase());
+        doc.fillColor('#1e293b').font('Helvetica').fontSize(12).text(valor || 'No especificado');
+        doc.moveDown(0.8);
+    };
+
+    campo('Beneficiario', asignacion.beneficiario_nombre);
+    campo('Documento', asignacion.documento_unico);
+    campo('Programa', asignacion.programa_nombre);
+    campo('Tipo de beneficio', asignacion.tipo_beneficio);
+    campo('Entidad responsable', asignacion.entidad_nombre);
+    campo('Fecha de solicitud', asignacion.fecha_solicitud);
+    campo('Estado de la asignación', asignacion.estado_inscripcion);
+    campo('Vigencia', [asignacion.fecha_inicio, asignacion.fecha_final].filter(Boolean).join(' — '));
+    if (asignacion.descripcion) campo('Descripción del beneficio', asignacion.descripcion);
+    if (asignacion.entrega?.estado) {
+        campo('Estado de entrega', asignacion.entrega.estado);
+        if (asignacion.entrega.cantidad != null)
+            campo('Cantidad de entregas registradas', String(asignacion.entrega.cantidad));
+        if (asignacion.entrega.desde) campo('Inicio de entrega', asignacion.entrega.desde);
+    }
+
+    doc.moveDown();
+    doc.fillColor('#64748b').fontSize(9).text(
+        `Generado el ${new Date().toLocaleDateString('es-SV')}. Este comprobante refleja la información registrada en SUBSIDIA al momento de su emisión.`
+    );
+    doc.end();
 }));
 
 router.post('/:id/:programaId', ...conAcceso, idValido, a(async (req, res) => {

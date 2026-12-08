@@ -640,7 +640,20 @@ async function cargarAsignaciones() {
               <td>${escapar(i.programa_nombre)}</td>
               <td>${escapar(i.documento_unico)}</td>
               <td>${escapar(getCatalogoName(catalogos.estados_inscripciones, i.estado) ?? i.estado)}</td>
-              <td><button class="btn" data-programa="${escapar(i.programa_id)}" data-cuenta="${escapar(i.beneficiario_id)}">Ver</button></td>
+              <td>
+                <button class="btn" data-programa="${escapar(i.programa_id)}" data-cuenta="${escapar(i.beneficiario_id)}">Ver</button>
+                ${i.comprobante_disponible ? `
+                  <a class="btn-icono-comprobante"
+                     href="/api/inscripciones/${encodeURIComponent(i.beneficiario_id)}/${encodeURIComponent(i.programa_id)}/comprobante"
+                     title="Descargar comprobante PDF"
+                     aria-label="Descargar comprobante PDF de ${escapar(i.programa_nombre)}">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <path d="m7 10 5 5 5-5M12 15V3"/>
+                    </svg>
+                  </a>
+                ` : ''}
+              </td>
             </tr>`).join('')}
         </tbody>
       </table>`;

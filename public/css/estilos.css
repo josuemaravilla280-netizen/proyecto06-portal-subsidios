@@ -2711,3 +2711,34 @@ body.modo-aplicacion #panelInformacion .info-programa strong,
 body.modo-aplicacion #panelInformacion .section h3 {
     color: #1e293b;
 }
+
+.modo-aplicacion .btn-icono-comprobante {
+    display: inline-flex;
+    width: 38px;
+    height: 38px;
+    margin-left: 8px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #bfdbfe;
+    border-radius: 9px;
+    color: #1d4ed8;
+    background: #eff6ff;
+    vertical-align: middle;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.modo-aplicacion .btn-icono-comprobante:hover,
+.modo-aplicacion .btn-icono-comprobante:focus-visible {
+    border-color: #93c5fd;
+    background: #dbeafe;
+}
+
+.modo-aplicacion .btn-icono-comprobante:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.25);
+    outline-offset: 2px;
+}
+
+.modo-aplicacion .btn-icono-comprobante svg {
+    width: 19px;
+    height: 19px;
+}

@@ -88,14 +88,32 @@
     // ---- Acciones ----
     const btnA = $('#btnAprobar');
     const btnC = $('#btnCancelar');
+    const btnComprobante = $('#btnComprobante');
     btnA.disabled = btnC.disabled = false;
 
     const url = `/api/inscripciones/${encodeURIComponent(cuentaId)}/${encodeURIComponent(programaId)}`;
+    if (inscripcion.comprobante_disponible) {
+        btnComprobante.href = `${url}/comprobante`;
+        btnComprobante.classList.remove('oculto');
+        btnComprobante.setAttribute(
+            'aria-label',
+            `Descargar comprobante PDF de ${inscripcion.programa_nombre}`
+        );
+    }
+
     async function cambiarEstado(estado, motivo = '') {
         btnA.disabled = btnC.disabled = true;
         try {
             const r = await api(url, { method: 'PUT', body: JSON.stringify({ estado, motivo }) });
             mensaje(msg, r.mensaje || 'Estado actualizado.', 'exito');
+            if (estado === 3) {
+                btnComprobante.href = `${url}/comprobante`;
+                btnComprobante.classList.remove('oculto');
+                btnComprobante.setAttribute(
+                    'aria-label',
+                    `Descargar comprobante PDF de ${inscripcion.programa_nombre}`
+                );
+            }
         } catch (e) {
             mensaje(msg, e.message);
             btnA.disabled = btnC.disabled = false;
