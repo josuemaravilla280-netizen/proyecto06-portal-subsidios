@@ -53,8 +53,9 @@ async function cargarUsuario() {
 function sinImagen() {
     const img = $('imgDocumento');
     const ph = document.createElement('div');
-    ph.className = 'perfil-img';
-    ph.style.cssText = 'display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:0.85rem;';
+    ph.className = 'perfil-img perfil-placeholder';
+    ph.setAttribute('role', 'img');
+    ph.setAttribute('aria-label', 'Sin imagen del documento');
     ph.textContent = 'Sin imagen del documento';
     img?.replaceWith(ph);
 }
