@@ -32,4 +32,30 @@ cargarCatalogos();
 
 // [{id, nombre}] -> [[valor, texto]] para opciones()
 const deCatalogo = (lista) => lista.map((x) => [String(x.id), x.name]);
-const getCatalogoName = (lista, id) => lista.find(o => o.id === id)?.name;;
+const getCatalogoName = (lista, id) => lista.find(o => o.id === id)?.name;
+/* Redirección automática de enlaces legales a informacion.html */
+document.addEventListener('DOMContentLoaded', () => {
+    const rutasInfo = {
+        privacidad: '/informacion.html#privacidad',
+        tratamiento: '/informacion.html#privacidad',
+        condiciones: '/informacion.html#condiciones'
+    };
+
+    document.querySelectorAll('a[data-static], footer a, a').forEach((enlace) => {
+        const claveStatic = (enlace.dataset.static || '').trim().toLowerCase();
+        const texto = enlace.textContent.trim().toLowerCase();
+
+        // Ignoramos botones o enlaces que claramente son para entrar o registrarse
+        if (texto.includes('iniciar sesión') || texto.includes('iniciar sesion') || texto.includes('registr')) {
+            return;
+        }
+
+        if (rutasInfo[claveStatic]) {
+            enlace.setAttribute('href', rutasInfo[claveStatic]);
+        } else if (texto.includes('privacidad') || texto.includes('tratamiento de datos')) {
+            enlace.setAttribute('href', rutasInfo.privacidad);
+        } else if (texto.includes('condiciones de uso')) {
+            enlace.setAttribute('href', rutasInfo.condiciones);
+        }
+    });
+});

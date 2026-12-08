@@ -5,9 +5,6 @@ const getDB = () => import('../data/getData.mjs');
 const setDB = () => import('../data/setData.mjs');
 const router = express.Router();
 const admin = permitir('admin');
-// Este const comentado era antes para que se admitieran GET de cualquier cuenta,
-// pero por ahora solo estaban en donde no quiero que se requiera cuenta
-// const lectura = permitir('admin', 'operador', 'beneficiario');
 
 // Captura errores async; 23503 = referencia inexistente, 22xxx = dato mal formado.
 const a = (fn) => (req, res) =>

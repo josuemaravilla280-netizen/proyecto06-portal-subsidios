@@ -25,6 +25,7 @@
         <a href="#beneficios">Beneficios disponibles</a>
         <a href="#como-funciona">¿Cómo funciona?</a>
         <a href="#preguntas">Preguntas frecuentes</a>
+        <a href="./Quienes-somos.html">¿Quiénes somos?</a>
       </nav>
       <div class="nav-actions">
         <a class="button button-outline button-small" href="./login.html">Consultar estado</a>
@@ -55,11 +56,9 @@
       </div>
 
       <div class="hero-visual" role="group" aria-label="Ilustración de apoyo comunitario y beneficios">
-        <img class="hero-photo" src="./img/imagen1.jpeg" alt="Entrega de ayuda y suministros a una comunidad">
+        <img class="hero-photo" src="./img/logo.png" alt="Entrega de ayuda y suministros a una comunidad">
         <div class="visual-wash" aria-hidden="true"></div>
-        <div class="planet-emblem" aria-hidden="true">
-        
-        </div>
+        <div class="planet-emblem" aria-hidden="true"></div>
         <div class="floating-card approved-card">
           <span class="floating-icon success-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
@@ -149,21 +148,6 @@
         <li><span aria-hidden="true">✓</span>Procesos 100% digitales</li>
       </ul>
     </section>
-    <section class="seccion-formulario">
-       <!-- Botón principal -->
-    <button class="soporte-btn" id="soporteBtn" aria-label="Ayuda y contacto">
-        ?
-    </button>   
-      <h2>Inicio de sesión</h2><p class="subtitulo">Ingresa tu DUI o número de pasaporte y contraseña.</p>
-      <p id="mensajeLogin" class="mensaje" role="status" aria-live="polite"></p>
-      <form id="inicioForm">
-                <div class="input-verificacion"><label for="documento_unico">DUI o número de pasaporte</label><input type="text" id="documento_unico" autocomplete="username" placeholder="01234567-8" required></div>
-        <div class="input-verificacion"><label for="password">Contraseña</label><div class="contenedor-password"><input type="password" id="password" autocomplete="current-password" placeholder="Ingresa tu contraseña" required><button type="button" id="btnTogglePassword" class="btn-toggle-password" aria-label="Mostrar u ocultar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="ojo-tachado" d="m3 3 18 18"/></svg></button></div></div>
-        <div class="opciones-acceso"><!-- <label for="recordarSesion"><input type="checkbox" id="recordarSesion"> Recordar sesión</label> --><a href="./correo.html" class="enlace-recuperar">¿Olvidaste tu contraseña?</a></div>
-                <button type="submit" class="btn-continuar">Continuar</button>
-      </form>
-      
-
     <section class="faq section-shell section-space" id="preguntas">
       <div class="section-heading">
         <span class="section-kicker">Estamos para ayudarte</span>
@@ -174,10 +158,37 @@
           <summary>¿Qué necesito para ingresar al portal?</summary>
           <p>Tu DUI o número de pasaporte y la contraseña de tu cuenta.</p>
         </details>
+
         <details>
           <summary>¿Dónde puedo consultar mis beneficios?</summary>
           <p>Inicia sesión y revisa la información disponible según tu perfil y los programas activos.</p>
         </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>¿Qué documentos necesito para solicitar un beneficio?</span>
+            <span class="faq-toggle"></span>
+          </summary>
+          <p>Para el beneficio al que desees aplicar, puedes encontrar información aquí:</p>
+          <ul>
+            <li><a href="paqueteAgricola.html">Documentos para aplicar al Paquete Agrícola.</a></li>
+            <li><a href="FUSAL.html">Documentos para aplicar al programa de FUSAL.</a></li>
+          </ul>
+        </details>
+          <details class="faq-item">
+                        <summary>
+                            <span>¿Cómo recupero mi contraseña?</span>
+                            <span class="faq-toggle"></span>
+                        </summary>
+                        <div class="faq-answer">
+                        <p>
+  Para recuperar tu contraseña, contacta al equipo del sistema a través del correo específico:
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=soportesubsidia@gmail.com" target="_blank" rel="noopener noreferrer">
+    soportesubsidia@gmail.com
+  </a>
+</p>
+                        </div>
+                    </details>
       </div>
     </section>
   </main>
@@ -199,6 +210,7 @@
       </div>
       <div class="footer-column">
         <h2>Ayuda</h2>
+        <a href="./Quienes-somos.html" target="_blank" rel="noopener noreferrer">¿Quiénes somos?</a>
         <a href="#preguntas">Preguntas frecuentes</a>
         <a href="./login.html">Consultar estado</a>
         <a href="./login.html">Iniciar sesión</a>
@@ -214,15 +226,6 @@
       <span>Una plataforma para gestionar apoyos de forma transparente.</span>
     </div>
   </footer>
+  <script src="js/common.js" defer></script>
 </body>
 </html>
-  <main class="panel-app oculto" id="panelApp">
-    <header class="barra-app"><div><span class="tag-portal">PORTAL MULTIEMPRESA</span><h1>Portal de Subsidios</h1><p id="datosUsuario"></p></div><button id="btnSalir" class="btn-secundario">Cerrar sesión</button></header>
-    <nav id="menuPrincipal" class="menu-principal" aria-label="Navegación principal"></nav>
-    <section id="vista" class="vista-panel"><h2>Bienvenido</h2><p>Seleccione una opción del menú según sus permisos.</p></section>
-  </main>
-  <footer><span>Subsidios · ayudas</span><div class="links-footer"><a href="#" data-static="privacidad">Privacidad y tratamiento de datos</a><a href="#" data-static="condiciones">Condiciones de uso</a></div></footer>
-  <script src="./js/app.js" defer></script>
-  <script src="./js/common.js" defer></script>
-  <script src="./js/formularios.js" defer></script>
-</body></html>

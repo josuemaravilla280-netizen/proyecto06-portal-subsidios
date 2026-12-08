@@ -649,3 +649,28 @@ async function cargarAsignaciones() {
         mostrarMensajeVista(err.message);
     }
 }// bajo el ultimo querySelectorAll el codigo es igual a la funcion cargarProgramas asi que este comentario hacia que no se tomara como cambio en esa funcion
+const soporteBtn = document.getElementById('soporteBtn');
+const soportePanel = document.getElementById('soportePanel');
+
+if (soporteBtn && soportePanel) {
+    soporteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const activo = soportePanel.classList.toggle('activo');
+        soporteBtn.setAttribute('aria-expanded', String(activo));
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!soportePanel.contains(e.target) && e.target !== soporteBtn) {
+            soportePanel.classList.remove('activo');
+            soporteBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            soportePanel.classList.remove('activo');
+            soporteBtn.setAttribute('aria-expanded', 'false');
+            soporteBtn.focus();
+        }
+    });
+}

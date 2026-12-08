@@ -1,7 +1,3 @@
-function autenticado(req, res, next) {
-    if (!req.session.usuario) return res.status(401).json({ ok: false, mensaje: 'Debe iniciar sesión.' });
-    next();
-}
 function permitir(...roles) {
     return (req, res, next) => {
         if (!req.session.usuario) return res.status(401).json({ ok: false, mensaje: 'Debe iniciar sesión.' });
@@ -9,4 +5,4 @@ function permitir(...roles) {
         next();
     };
 }
-module.exports = { autenticado, permitir };
+module.exports = { permitir };

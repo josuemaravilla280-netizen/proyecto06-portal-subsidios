@@ -20,7 +20,6 @@ const conAcceso = [
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const idValido = (req, res, next) => UUID.test(req.params.id) ? next() : res.status(404).json({ ok: false, mensaje: 'Beneficiario no encontrado.' });
-const idProgramaValido = (id) => (!Number.isInteger(id) || id <= 0);
 
 const a = (fn) => (req, res) =>
     fn(req, res).catch((e) => {
