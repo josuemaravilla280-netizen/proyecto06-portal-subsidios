@@ -293,5 +293,5 @@ $('btnInactivar').onclick = async () => {
 };
 $('btnCerrar').onclick = () => window.close();
 
-$('btnDescargarJSON').addEventListener('click', () => descargarDatos({"perfil":perfil, "programas_asignados":programas_asignados, "docsList":docsList}, perfil.nombre, false));
-$('btnDescargarCSV').addEventListener('click', () => descargarDatos({"perfil":perfil, "programas_asignados":programas_asignados, "docsList":docsList}, perfil.nombre, true));
+$('btnDescargarJSON').addEventListener('click', () => descargarDatos([perfil, programas_asignados, docsList], perfil.nombre, false));
+$('btnDescargarCSV').addEventListener('click', () => descargarDatos([perfil, programas_asignados, docsList], perfil.nombre, true));

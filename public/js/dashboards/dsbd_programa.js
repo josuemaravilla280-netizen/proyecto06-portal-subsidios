@@ -205,5 +205,5 @@ $('btnCancelar').onclick = async () => {
     } catch (e) { mensaje(p_mensaje, e.message); }
 };
 
-$('btnDescargarJSON').addEventListener('click', () => descargarDatos({"programa":programa, "estadisticas":estadisticas}, programa.nombre, false));
-$('btnDescargarCSV').addEventListener('click', () => descargarDatos({"programa":programa, "estadisticas":estadisticas}, programa.nombre, true));
+$('btnDescargarJSON').addEventListener('click', () => descargarDatos([programa,estadisticas], programa.nombre, false));
+$('btnDescargarCSV').addEventListener('click', () => descargarDatos([programa,estadisticas], programa.nombre, true));
