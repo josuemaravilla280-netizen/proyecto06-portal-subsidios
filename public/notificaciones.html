@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal de Beneficios</title>
+  <link rel="stylesheet" href="./css/notificaciones.css">
+</head>
+<body>
+
+<div class="container">
+  <!-- BARRA DE NAVEGACIÓN PRINCIPAL -->
+  <div class="navbar">
+    <div class="nav-left">
+      <h1 class="nav-title">Portal de Beneficios</h1>
+      <button class="btn-reset" onclick="reiniciarDatos()">Reiniciar datos</button>
+    </div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="cambiarVista('admin', this)"> Administrador</button>
+      <button class="tab-btn" onclick="cambiarVista('operador', this)"> Operador</button>
+      <button class="tab-btn" onclick="cambiarVista('beneficiario', this)"> Beneficiario</button>
+    </div>
+  </div>
+
+  
+   VISTA 1: ADMINISTRADOR                     
+  
+  <div id="vista-admin" class="grid-2">
+    <div class="card">
+      <h3>Configurar automatización</h3>
+      <p class="subtitle">Define los mensajes automáticos que el operador enviará al beneficiario y el cupo máximo.</p>
+      
+      <form id="formAdmin">
+        <div class="form-group">
+          <label for="adminEmpresa">Institución / Empresa</label>
+          <select id="adminEmpresa" required>
+            <option value="" disabled selected>Ej. Selecciona una institución...</option>
+            <option value="Ministerio de Agricultura">Ministerio de Agricultura</option>
+            <option value="FUSAL">FUSAL</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="adminPrograma">Programa por defecto</label>
+          <select id="adminPrograma" required>
+            <option value="" disabled selected>Primero elige una institución...</option>
+            <option value="Paquete agrícola">Paquete agrícola</option>
+            <option value="Programa horizonte">Programa horizonte</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="adminCupo">Cupo total de beneficios a registrar (Meta Operador)</label>
+          <input type="number" id="adminCupo" placeholder="Ej. 100" min="1" required>
+        </div>
+
+        <div class="form-group">
+          <label for="adminAsunto">Asunto</label>
+          <input type="text" id="adminAsunto" placeholder="Ej. Tu beneficio ya está disponible" required>
+        </div>
+
+        <div class="form-group">
+          <label for="adminMensaje">Mensaje (Usa {nombre} para personalizar)</label>
+          <textarea id="adminMensaje" rows="3" placeholder="Ej. Hola {nombre}, te informamos que tu beneficio está listo para retiro." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Guardar y activar automatización</button>
+      </form>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3>Vista previa del mensaje</h3>
+        <p class="subtitle">Así visualizará el beneficiario la notificación automática.</p>
+        <div class="preview-box">
+          <strong id="previewAsunto">[Asunto del mensaje]</strong>
+          <span id="previewCuerpo">Escribe un mensaje a la izquierda...</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Resumen y Monitoreo del Sistema</h3>
+        <p class="subtitle">Control total de personas registradas y consultas realizadas por beneficiarios.</p>
+        <div class="grid-3">
+          <div class="kpi-card text-center">
+            <div class="kpi-value text-blue" id="adminTotalReg">0</div>
+            <div class="kpi-label">Total Registrados</div>
+          </div>
+          <div class="kpi-card text-center">
+            <div class="kpi-value text-blue" id="adminNotificados">0</div>
+            <div class="kpi-label">Disponibles Notificados</div>
+          </div>
+          <div class="kpi-card text-center">
+            <div class="kpi-value text-blue" id="adminConsultasCount">0</div>
+            <div class="kpi-label">Consultas Recibidas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+     
+     VISTA 2: OPERADOR                          
+    
+  <div id="vista-operador" class="hidden">
+    <div class="grid-4">
+      <div class="kpi-card">
+        <div class="kpi-label">Cupo Asignado</div>
+        <div class="kpi-value text-blue" id="opCupo">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Beneficios Registrados</div>
+        <div class="kpi-value text-green" id="opRegistrados">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Faltan por Registrar</div>
+        <div class="kpi-value text-orange" id="opFaltan">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pendientes de Notificar</div>
+        <div class="kpi-value text-blue" id="opPendientes">0</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Registrar Nuevo Beneficiario</h3>
+      <p class="subtitle">Agrega una persona al padrón con su número de contacto para asignar su beneficio.</p>
+      
+      <form id="formOperador" class="form-inline">
+        <div>
+          <label for="opDui">Número de DUI</label>
+          <input type="text" id="opDui" placeholder="Ej. 04567891-2" required>
+        </div>
+        <div>
+          <label for="opNombre">Nombre Completo</label>
+          <input type="text" id="opNombre" placeholder="Ej. Juan José" required>
+        </div>
+        <div>
+          <label for="opApellidos">Apellidos</label>
+          <input type="text" id="opApellidos" placeholder="Ej. Portillo Martinez" required>
+        </div>
+        <div>
+          <label for="opTelefono">Teléfono</label>
+          <input type="text" id="opTelefono" placeholder="Ej. 7890-1234" required>
+        </div>
+        <div>
+          <label for="opPrograma">Programa</label>
+          <select id="opPrograma" required>
+            <option value="Paquete agrícola">Paquete agrícola</option>
+            <option value="Programa horizonte">Programa horizonte</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary">Registrar</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Personas Registradas</h3>
+      <p class="subtitle">Visualiza el padrón, teléfono de contacto y notifica disponibilidad automáticamente.</p>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>DUI</th>
+              <th>Nombre Completo</th>
+              <th>Apellidos</th>
+              <th>Teléfono</th>
+              <th>Programa</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tablaBeneficiarios"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Consultas de Beneficiarios</h3>
+      <p class="subtitle">Mensajes enviados desde el portal ciudadano consultando si su beneficio ya está disponible.</p>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Beneficiario (DUI)</th>
+              <th>Mensaje de Consulta</th>
+              <th>Hora</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tablaConsultasOp"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+   VISTA 3: BENEFICIARIO                      
+  
+  <div id="vista-beneficiario" class="hidden">
+    <div class="card">
+      <h3>Consulta tu Beneficio</h3>
+      <p class="subtitle">Ingresa tu nombre completo, número de DUI y un mensaje sobre tu beneficio.</p>
+      
+      <form id="formBeneficiario">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="benNombre">Nombre Completo</label>
+            <input type="text" id="benNombre" placeholder="Ej. Carlos Alberto Mendoza" required>
+          </div>
+          <div class="form-group">
+            <label for="benDui">Número de DUI</label>
+            <input type="text" id="benDui" placeholder="Ej. 01234567-8" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="benMensaje">Mensaje o Consulta</label>
+          <textarea id="benMensaje" rows="3" placeholder="Ej. Hola, quisiera saber si mi paquete agrícola ya está disponible para retiro." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Enviar Consulta</button>
+      </form>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Notificaciones Recibidas</h3>
+        <p class="subtitle">Avisos automáticos enviados por el operador sobre la disponibilidad de tu beneficio.</p>
+        <div id="listaNotificaciones"></div>
+      </div>
+
+      <div class="card">
+        <h3>Historial de Consultas</h3>
+        <p class="subtitle">Mensajes que has enviado al portal ciudadano.</p>
+        <div id="listaConsultasBen"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./js/notificaciones.js"></script>
+</body>
+</html>
