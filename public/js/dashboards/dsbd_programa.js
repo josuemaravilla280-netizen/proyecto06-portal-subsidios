@@ -204,3 +204,6 @@ $('btnCancelar').onclick = async () => {
         mensaje(p_mensaje, r.mensaje || `Programa ${cancelado ? 'reactivado' : 'cancelado'}.`, 'exito');
     } catch (e) { mensaje(p_mensaje, e.message); }
 };
+
+$('btnDescargarJSON').addEventListener('click', () => descargarDatos({"programa":programa, "estadisticas":estadisticas}, programa.nombre, false));
+$('btnDescargarCSV').addEventListener('click', () => descargarDatos({"programa":programa, "estadisticas":estadisticas}, programa.nombre, true));
