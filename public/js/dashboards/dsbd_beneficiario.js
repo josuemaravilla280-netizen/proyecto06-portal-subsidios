@@ -5,10 +5,19 @@ const APII = `/api/inscripciones/${encodeURIComponent(ID)}`;
 // en este element salen los errores
 const p_mensaje = $('mensaje');
 
+if (!ID) {
+    mensaje(p_mensaje ,'Falta el ID del beneficiario.');
+} else {
+    (async () => {
+        await cargarUsuario(); // el rol define qué botones se muestran
+        $('datosUsuario').textContent = `${usuarioActual.nombre} · Rol: ${usuarioActual.rol}`;
+        if (puedeEditar()) $('btnEditar').classList.remove('oculto');
+        await Promise.all([cargarPerfil(), cargarProgramas(), cargarDocumentos()]);
+    })().catch((e) => mensaje(p_mensaje ,e.message));
+}
 
-let usuario = null; // sesión actual (/api/auth/me)
 let perfil = null;  // datos cargados del beneficiario
-const esStaff = () => ['admin', 'operador'].includes(usuario?.rol);
+const esStaff = () => ['admin', 'operador'].includes(usuarioActual?.rol);
 
 // Estados de inscripción que indican quién la retiró (no se borra ningún registro).
 const RETIROS = {
@@ -37,16 +46,6 @@ function abrirSeguro(url) {
     }
 }
 
-async function cargarUsuario() {
-    try {
-        const r = await pedir('/api/auth/me');
-        if (r.usuario) {
-            usuario = r.usuario;
-            $('datosUsuario').textContent = `${r.usuario.nombre} · Rol: ${r.usuario.rol}`;
-        }
-    } catch { /* sin sesión: las demás solicitudes mostrarán el error */ }
-}
-
 /* Perfil: { nombre, departamento, municipio, direccion, edad, numero_documento, numero_pasaporte, imagen_documento, fecha_nacimiento, estado_cuenta, datos (jsonb de la cuenta) } */
 function sinImagen() {
     const img = $('imgDocumento');
@@ -58,7 +57,7 @@ function sinImagen() {
 }
 
 async function cargarPerfil() {
-    const p = await pedir(APIB);
+    const p = await api(APIB);
     perfil = p;
     $('pNombre').textContent = p.nombre ?? '';
     $('pUbicacion').textContent = [p.departamento, p.municipio].filter(Boolean).join(' / ');
@@ -100,7 +99,7 @@ function textoEntrega(e) {
 }
 
 async function cargarProgramas() {
-    const programas = await pedir(`${APII}`);
+    const programas = await api(`${APII}`);
     const tbody = $('tbodyProgramas');
     tbody.replaceChildren();
 
@@ -120,7 +119,7 @@ async function cargarProgramas() {
             b.onclick = async () => {
                 if (!confirm(`¿Retirar la inscripción en "${p.nombre}"?`)) return;
                 try {
-                    const r = await pedir(`${APII}/${encodeURIComponent(p.id)}`, { method: 'DELETE' });
+                    const r = await api(`${APII}/${encodeURIComponent(p.id)}`, { method: 'DELETE' });
                     await cargarProgramas();
                     mensaje(p_mensaje ,r.mensaje || 'Inscripción retirada.', 'exito');
                 } catch (e) { mensaje(p_mensaje ,e.message); }
@@ -170,7 +169,7 @@ async function cargarProgramas() {
 
 async function mostrarSelector(td, actuales) {
     try {
-        const todos = await pedir('/api/programas');
+        const todos = await api('/api/programas');
         const ids = new Set(actuales.map((p) => String(p.id)));
         const disponibles = todos.filter((p) => !ids.has(String(p.id)) && p.estado !== 'cancelado_incompletado');
         td.replaceChildren();
@@ -184,7 +183,7 @@ async function mostrarSelector(td, actuales) {
         ok.textContent = 'Registrar';
         ok.onclick = async () => {
             try {
-                await pedir(`${APII}/${sel.value}`, {
+                await api(`${APII}/${sel.value}`, {
                     method: 'POST',
                     body: JSON.stringify({ programa_id: sel.value }),
                 });
@@ -197,7 +196,7 @@ async function mostrarSelector(td, actuales) {
 
 /* Documentos: [{ tipo, nombre_archivo, url }] */
 async function cargarDocumentos() {
-    const docs = await pedir(`${APIB}/documentos`);
+    const docs = await api(`${APIB}/documentos`);
     const ul = $('listaDocumentos');
     ul.replaceChildren();
     if (!docs.length) {
@@ -227,9 +226,9 @@ async function cargarDocumentos() {
 // Personal: cualquier beneficiario. Beneficiario: solo el suyo (si /me informa el id se compara;
 // si no, lo decide el servidor con 403).
 function puedeEditar() {
-    if (!usuario) return false;
+    if (!usuarioActual) return false;
     if (esStaff()) return true;
-    return usuario.rol === 'beneficiario' && (usuario.id === undefined || String(usuario.id) === ID);
+    return usuarioActual.rol === 'beneficiario' && (usuarioActual.id === undefined || String(usuarioActual.id) === ID);
 }
 
 async function abrirEdicion() {
@@ -284,20 +283,10 @@ $('btnInactivar').onclick = async () => {
     if (!confirm(`¿${verbo} la cuenta de este beneficiario?`)) return;
     try {
         const r = reactivar
-            ? await pedir(`${APIB}/reactivar`, { method: 'PATCH' })
-            : await pedir(APIB, { method: 'DELETE' });
+            ? await api(`${APIB}/reactivar`, { method: 'PATCH' })
+            : await api(APIB, { method: 'DELETE' });
         await cargarPerfil();
         mensaje(p_mensaje ,r.mensaje || `Cuenta ${reactivar ? 'reactivada' : 'inactivada'}.`, 'exito');
     } catch (e) { mensaje(p_mensaje, e.message); }
 };
 $('btnCerrar').onclick = () => window.close();
-
-if (!ID) {
-    mensaje(p_mensaje ,'Falta el ID del beneficiario.');
-} else {
-    (async () => {
-        await cargarUsuario(); // el rol define qué botones se muestran
-        if (puedeEditar()) $('btnEditar').classList.remove('oculto');
-        await Promise.all([cargarPerfil(), cargarProgramas(), cargarDocumentos()]);
-    })().catch((e) => mensaje(p_mensaje ,e.message));
-}
