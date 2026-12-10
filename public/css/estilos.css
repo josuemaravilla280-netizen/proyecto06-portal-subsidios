@@ -1666,6 +1666,13 @@ td {
     color: #526579;
 }
 
+.modo-aplicacion #formPrograma .clave-nota {
+    grid-column: 1 / -1;
+    margin: 2px 0 0;
+    color: #526579;
+    font-size: 0.9rem;
+}
+
 .modo-aplicacion #formPrograma .status {
     padding: 6px 10px;
     border: 1px solid #bfcee0;

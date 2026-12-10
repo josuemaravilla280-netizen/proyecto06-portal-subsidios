@@ -113,9 +113,10 @@ async function mostrarAplicacion() {
     pantallaLogin.classList.add('oculto');
     panelApp.classList.remove('oculto');
     document.body.classList.add('modo-aplicacion');
+    // Los tres roles comparten el tema claro; los permisos siguen dependiendo del rol.
     document.body.classList.toggle(
         'portal-administracion',
-        ['admin', 'operador'].includes(usuarioActual.rol)
+        ['admin', 'operador', 'beneficiario'].includes(usuarioActual.rol)
     );
     document.body.classList.toggle(
         'portal-beneficiario',

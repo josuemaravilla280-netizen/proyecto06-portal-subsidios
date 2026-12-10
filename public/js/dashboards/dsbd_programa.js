@@ -15,7 +15,7 @@ async function cargarUsuario() {
             usuario = r.usuario;
             document.body.classList.toggle(
                 'portal-administracion',
-                ['admin', 'operador'].includes(r.usuario.rol)
+                ['admin', 'operador', 'beneficiario'].includes(r.usuario.rol)
             );
             document.body.classList.toggle(
                 'portal-beneficiario',

@@ -215,8 +215,7 @@ function formPrograma(d = {}) {
 
         ${campo('Monto por asignación (USD)', 'monto', d.monto ?? 0, 'number', '0', 'min="0" step="0.01"')}
 
-        <!--${campo('Clave correlativa', 'claveCorrelativa', d.claveCorrelativa, 'text', 'Se genera automáticamente', 'readonly')} -->
-        <p>Se generara una clave correlativa</p>
+        <p class="clave-nota">Se generará una clave correlativa automáticamente</p>
 
         <div class="field full">
           <label for="composicion">Composición del paquete *</label>

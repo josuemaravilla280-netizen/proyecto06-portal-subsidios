@@ -111,6 +111,18 @@
       font-weight: 700;
     }
 
+    body.modo-aplicacion.portal-administracion .barra-app #btnSalir {
+      border-color: #2563eb;
+      color: #fff;
+      background: #2563eb;
+    }
+
+    body.modo-aplicacion.portal-administracion .barra-app #btnSalir:hover {
+      border-color: #1d4ed8;
+      color: #fff;
+      background: #1d4ed8;
+    }
+
     body.modo-aplicacion.portal-administracion .menu-principal {
       width: min(998px, calc(100% - 72px));
       height: 67px;
@@ -172,6 +184,18 @@
       background: #1d4ed8;
     }
 
+    body.modo-aplicacion.portal-administracion #tablaProgramas td .btn {
+      border: 1px solid #2563eb;
+      color: #fff;
+      background: #2563eb;
+      font-weight: 700;
+    }
+
+    body.modo-aplicacion.portal-administracion #tablaProgramas td .btn:hover {
+      border-color: #1d4ed8;
+      background: #1d4ed8;
+    }
+
     body.modo-aplicacion.portal-administracion #formBeneficiario .actions {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 325px));
@@ -216,6 +240,58 @@
     body.modo-aplicacion.portal-administracion #formBeneficiario .actions #cancelarBeneficiario:hover {
       border-color: #6f8eab;
       background: #dceaf8;
+    }
+
+    body.modo-aplicacion.portal-administracion #formPrograma .actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 180px));
+      justify-content: start;
+      gap: 12px;
+      padding: 12px;
+      background: #2563eb;
+    }
+
+    body.modo-aplicacion.portal-administracion #formPrograma .actions .btn-primario,
+    body.modo-aplicacion.portal-administracion #formPrograma .actions #cancelarPrograma {
+      width: 180px;
+      min-height: 56px;
+      margin: 0;
+      padding: 0 18px;
+      border: 1px solid #fff;
+      color: #1d4ed8;
+      background: #fff;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 750;
+    }
+
+    body.modo-aplicacion.portal-administracion #formPrograma .actions .btn-primario:hover,
+    body.modo-aplicacion.portal-administracion #formPrograma .actions #cancelarPrograma:hover {
+      border-color: #dbeafe;
+      color: #1d4ed8;
+      background: #eff6ff;
+    }
+
+    body.modo-aplicacion.portal-administracion #formPrograma #agregarRequisito {
+      display: inline-flex;
+      width: 180px;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 12px;
+      border: 1px solid #2563eb;
+      border-radius: 8px;
+      color: #fff;
+      background: #2563eb;
+      font-size: 15px;
+      font-weight: 750;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.18);
+    }
+
+    body.modo-aplicacion.portal-administracion #formPrograma #agregarRequisito:hover {
+      border-color: #1d4ed8;
+      color: #fff;
+      background: #1d4ed8;
     }
 
     body.modo-aplicacion.portal-administracion .bienvenida-panel {
@@ -364,7 +440,24 @@
         min-width: 0;
         max-width: none;
         padding: 0 6px;
+      }
+
+      body.modo-aplicacion.portal-administracion #formPrograma .actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      body.modo-aplicacion.portal-administracion #formPrograma .actions .btn-primario,
+      body.modo-aplicacion.portal-administracion #formPrograma .actions #cancelarPrograma {
+        width: 100%;
+        min-width: 0;
+        padding: 0 8px;
         font-size: clamp(11px, 3.2vw, 13px);
+      }
+
+      body.modo-aplicacion.portal-administracion #formPrograma #agregarRequisito {
+        width: 100%;
+        max-width: 180px;
       }
 
       body.modo-aplicacion.portal-administracion .bienvenida-panel {
@@ -425,7 +518,7 @@
           <a href="ayuda.html" class="soporte-item">
             <span>📄</span> Enviar solicitud a soporte
           </a>
-          <a href="mailto:soporte@portal.com" class="soporte-item">
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=soportesubsidia@gmail.com" class="soporte-item" target="_blank" rel="noopener noreferrer">
             <span>🛠️</span> Escribir correo directo
           </a>
         </div>
@@ -443,6 +536,6 @@
 
   <script src="js/common.js" defer></script>
   <script src="js/formularios.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <script src="js/app.js?v=20261210-beneficiario-theme" defer></script>
 </body>
 </html>

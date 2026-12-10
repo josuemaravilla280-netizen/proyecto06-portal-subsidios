@@ -70,3 +70,275 @@
 .datos-lista span { display: block; font-size: 0.75rem; color: #94a3b8; }
 details summary { cursor: pointer; color: #9fc3ff; font-size: 0.85rem; }
 details[open] summary { margin-bottom: 8px; }
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .panel-app {
+  color: #1e293b;
+  background: #fff;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.12);
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion {
+  color: #1e293b;
+  background:
+    radial-gradient(ellipse at 12% 0, rgba(96, 165, 250, 0.18), transparent 34rem),
+    #f1f5f9;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .panel-app > .vista-panel {
+  margin: 18px 24px;
+  border-color: #e2e8f0;
+  border-radius: 14px;
+  color: #1e293b;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion #panelApp > .perfil-panel {
+  border-color: #1e40af;
+  color: #fff;
+  background: #1d4ed8;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion #panelApp > .perfil-panel h2,
+body.vista-beneficiario.modo-aplicacion.portal-administracion #panelApp > .perfil-panel h3,
+body.vista-beneficiario.modo-aplicacion.portal-administracion #panelApp > .perfil-panel .perfil-datos li,
+body.vista-beneficiario.modo-aplicacion.portal-administracion #panelApp > .perfil-panel .datos-lista li {
+  color: #fff;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .perfil-panel .perfil {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 22px;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .perfil-panel .perfil-img {
+  width: 180px;
+  border-color: rgba(15, 23, 42, 0.28);
+  background: transparent;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .perfil-panel .sin-imagen-documento {
+  color: #dbeafe;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .perfil-panel .perfil-datos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(5, auto);
+  grid-auto-flow: column;
+  gap: 12px 24px;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .perfil-panel .perfil-datos span,
+body.vista-beneficiario.modo-aplicacion.portal-administracion .perfil-panel .datos-lista span {
+  color: #dbeafe;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion #panelApp > .perfil-panel .section {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .vista-panel h2,
+body.vista-beneficiario.modo-aplicacion.portal-administracion .vista-panel h3 {
+  color: #1e293b;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .vista-panel > p,
+body.vista-beneficiario.modo-aplicacion.portal-administracion .perfil-datos li,
+body.vista-beneficiario.modo-aplicacion.portal-administracion .datos-lista li,
+body.vista-beneficiario.modo-aplicacion.portal-administracion .lista-docs li {
+  color: #334155;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .perfil-datos li,
+body.vista-beneficiario.modo-aplicacion.portal-administracion .lista-docs li {
+  font-size: 1rem;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .datos-lista li,
+body.vista-beneficiario.modo-aplicacion.portal-administracion .tabla-contenedor td,
+body.vista-beneficiario.modo-aplicacion.portal-administracion details summary {
+  font-size: 0.95rem;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .perfil-datos span,
+body.vista-beneficiario.modo-aplicacion.portal-administracion .datos-lista span,
+body.vista-beneficiario.modo-aplicacion.portal-administracion .lista-docs small {
+  font-size: 0.875rem;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .perfil-datos span,
+body.vista-beneficiario.modo-aplicacion.portal-administracion .datos-lista span,
+body.vista-beneficiario.modo-aplicacion.portal-administracion .lista-docs small {
+  color: #64748b;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .perfil-img {
+  border-color: #dbe5f0;
+  background: #fff;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .lista-docs li {
+  border-color: #e2e8f0;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion details summary {
+  color: #2563eb;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .section {
+  border-color: #e2e8f0;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .section h3 {
+  color: #334155;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .tabla-contenedor {
+  border-color: #dbe5f0;
+  background: #fff;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion th,
+body.vista-beneficiario.modo-aplicacion.portal-administracion td {
+  border-color: #e2e8f0;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion th {
+  color: #475569;
+  background: #f1f5f9;
+  font-size: 0.82rem;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion td {
+  color: #334155;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion tbody tr:hover {
+  background: #eff6ff;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .btn,
+body.vista-beneficiario.modo-aplicacion.portal-administracion .btn-secundario {
+  border-color: #cbd5e1;
+  color: #334155;
+  background: #fff;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .barra-app #btnEditar,
+body.vista-beneficiario.modo-aplicacion.portal-administracion .barra-app #btnCerrar {
+  border-color: #2563eb;
+  color: #fff;
+  background: #2563eb;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .barra-app #btnEditar:hover,
+body.vista-beneficiario.modo-aplicacion.portal-administracion .barra-app #btnCerrar:hover {
+  border-color: #1d4ed8;
+  color: #fff;
+  background: #1d4ed8;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion #panelEdicion #formBeneficiario .actions {
+  border: 1px solid #dbe5f0;
+  color: #1e293b;
+  background: #fff;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .btn:hover,
+body.vista-beneficiario.modo-aplicacion.portal-administracion .btn-secundario:hover {
+  border-color: #60a5fa;
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .btn-primario {
+  border-color: #2563eb;
+  color: #fff;
+  background: #2563eb;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .btn-primario:hover {
+  border-color: #1d4ed8;
+  color: #fff;
+  background: #1d4ed8;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .tabla-contenedor td > .btn {
+  border-color: #2563eb;
+  color: #fff;
+  background: #2563eb;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .tabla-contenedor td > .btn:hover {
+  border-color: #1d4ed8;
+  color: #fff;
+  background: #1d4ed8;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .estado-vacio {
+  color: #64748b;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .estado-activo {
+  color: #166534;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .estado-finalizado,
+body.vista-beneficiario.modo-aplicacion.portal-administracion .estado-cerrado {
+  color: #475569;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .estado-cancelado {
+  color: #991b1b;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .estado-en-revision,
+body.vista-beneficiario.modo-aplicacion.portal-administracion .estado-suspendido {
+  color: #92400e;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .mensaje.error {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .mensaje.exito {
+  color: #166534;
+  background: #dcfce7;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .panel-app:not(.oculto) ~ footer a {
+  color: #dbeafe;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .panel-app:not(.oculto) ~ footer {
+  color: #fff;
+}
+
+body.vista-beneficiario.modo-aplicacion.portal-administracion .panel-app:not(.oculto) ~ footer a:hover {
+  color: #fff;
+}
+
+@media (max-width: 760px) {
+  body.vista-beneficiario.modo-aplicacion.portal-administracion .panel-app > .vista-panel {
+    margin: 14px 12px;
+  }
+
+  body.vista-beneficiario.modo-aplicacion.portal-administracion .perfil-panel .perfil {
+    grid-template-columns: 1fr;
+  }
+
+  body.vista-beneficiario.modo-aplicacion.portal-administracion .perfil-panel .perfil-datos {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+}
