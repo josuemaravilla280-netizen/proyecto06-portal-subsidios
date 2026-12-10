@@ -1,4 +1,5 @@
 import sql from './db.mjs';
+import bcrypt from 'bcrypt';
 import { ESTADOS, estadoPrograma } from './estados.mjs';
 // Escritura (INSERT y UPDATE). Los SELECT están en getData.mjs.
 // Los ids de los estados vienen de data/estados.mjs: se ponen directamente en la consulta.
@@ -154,19 +155,21 @@ export function crearBeneficiario(d) {
         const mun = await buscarMunicipio(tx, d.municipio, dep.id);
         if (!mun) return { municipioInvalido: true };
 
+        const hash = await bcrypt.hash(d.documento, 12);
         await tx`
       INSERT INTO personas_ed (documento_unico, is_dui, nombre, apellido, departamento_residencia, municipio_residencia, direccion, nacimiento)
       VALUES (${d.documento}, ${d.isDui}, ${d.nombre}, ${d.apellido}, ${dep.id}, ${mun.id},${d.direccion}, ${d.nacimiento})
       ON CONFLICT (documento_unico) DO NOTHING`;
 
         const [c] = await tx`
-      INSERT INTO cuentas_beneficiarios_ed (persona_documento, estado, telefono, email, datos)
+      INSERT INTO cuentas_beneficiarios_ed (persona_documento, estado, telefono, email, datos, contraseña_hash)
       VALUES (
         ${d.documento},
         ${ESTADOS.cuenta.activa},
         ${d.telefono},
         ${d.email || null},
-        '{}'::jsonb
+        '{}'::jsonb,
+        ${hash}
       )
       RETURNING id`;
         return { id: c.id };
