@@ -8,43 +8,11 @@ const vista = $('#vista');
 const mensajeLogin = $('#mensajeLogin');
 
 // Variables que guardan el estado actual.
-let usuarioActual = null;
 let programaEditando = null;
 let beneficiarioEditando = null;
 
-// Envía solicitudes al servidor y procesa las respuestas.
-async function api(url, opciones = {}) {
-    const respuesta = await fetch(url, {
-        credentials: 'same-origin',
-        headers: {
-            'Content-Type': 'application/json',
-            ...(opciones.headers || {})
-        },
-        ...opciones
-    });
-
-    const datos = await respuesta.json().catch(() => ({
-        ok: false,
-        mensaje: 'Respuesta no válida del servidor.'
-    }));
-
-    if (!respuesta.ok) {
-        throw new Error(datos.mensaje || 'Ocurrió un error.');
-    }
-
-    return datos;
-}
-
-// Comprueba si existe una sesión activa al cargar la página.
 (async function comprobarSesion() {
-    try {
-        const r = await api('/api/auth/me');
-
-        usuarioActual = r.usuario;
-        mostrarAplicacion();
-    } catch (_) {
-        // El usuario aún no ha iniciado sesión.
-    }
+    if (await cargarUsuario()) mostrarAplicacion();
 })();
 
 // INICIO Y CIERRE DE SESIÓN
@@ -263,7 +231,7 @@ async function cargarBeneficiarios() {
         const r = await api('/api/beneficiarios');
         const cont = $('#tablaBeneficiarios');
 
-        if (!r.datos.length) {
+        if (!r.length) {
             cont.innerHTML = `
         <p class="estado-vacio">
           Todavía no hay beneficiarios registrados.
@@ -286,7 +254,7 @@ async function cargarBeneficiarios() {
         </thead>
 
         <tbody>
-          ${r.datos.map((b) => `
+          ${r.map((b) => `
             <tr>
               <td>
                 ${escapar(b.nombre)} ${escapar(b.apellido)}
@@ -380,7 +348,7 @@ async function cargarProgramas() {
         const r = await api('/api/programas');
         const cont = $('#tablaProgramas');
 
-        if (!r.datos.length) {
+        if (!r.length) {
             cont.innerHTML = `
         <p class="estado-vacio">
           Todavía no hay programas creados.
@@ -404,7 +372,7 @@ async function cargarProgramas() {
         </thead>
 
         <tbody>
-            ${r.datos.map((p) => `
+            ${r.map((p) => `
             <tr>
                 <td>${getCatalogoName(catalogos.entidades,p.entidad)}</td>
                 <td>
@@ -453,7 +421,7 @@ async function vistaAsignaciones() {
 
     let programas = [];
     try {
-        programas = (await api('/api/programas')).datos;
+        programas = (await api('/api/programas'));
     } catch (err) {
         mostrarMensajeVista(err.message);
     }
@@ -496,7 +464,7 @@ async function cargarAsignaciones() {
 
     try {
         const r = await api('/api/inscripciones');
-        const datos = r.datos.filter((i) =>
+        const datos = r.filter((i) =>
             (!fEnt || String(i.entidad) === fEnt) &&
             (!fProg || String(i.programa_id) === fProg) &&
             (!fDoc || String(i.documento_unico).toLowerCase().includes(fDoc.toLowerCase())) &&
