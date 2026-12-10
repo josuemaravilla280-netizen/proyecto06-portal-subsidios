@@ -277,6 +277,53 @@ body {
     height: 19px;
 }
 
+body.modo-aplicacion.portal-administracion #panelEdicion,
+body.modo-aplicacion.portal-administracion #panelEdicion #formPrograma,
+body.modo-aplicacion.portal-administracion #panelEdicion #formPrograma .section,
+body.modo-aplicacion.portal-administracion #panelEdicion #formPrograma .panel-requisito {
+    border-color: #e2e8f0;
+    color: #1e293b;
+    background: #fff;
+}
+
+body.modo-aplicacion.portal-administracion #panelEdicion #formPrograma .field label,
+body.modo-aplicacion.portal-administracion #panelEdicion #formPrograma .check,
+body.modo-aplicacion.portal-administracion #panelEdicion #formPrograma .section h3,
+body.modo-aplicacion.portal-administracion #panelEdicion #formPrograma .notice,
+body.modo-aplicacion.portal-administracion #panelEdicion #formPrograma .estado-vacio {
+    color: #334155;
+}
+
+body.modo-aplicacion.portal-administracion #panelEdicion #formPrograma .field input,
+body.modo-aplicacion.portal-administracion #panelEdicion #formPrograma .field select,
+body.modo-aplicacion.portal-administracion #panelEdicion #formPrograma .field textarea,
+body.modo-aplicacion.portal-administracion #panelEdicion #formPrograma .check {
+    border-color: #e2e8f0;
+    background: #fff;
+}
+
+body.modo-aplicacion.portal-administracion #panelEdicion #formPrograma .actions {
+    border-color: #e2e8f0;
+    color: #334155;
+    background: #fff;
+}
+
+body.modo-aplicacion.portal-administracion #panelEdicion #formPrograma .btn-primario,
+body.modo-aplicacion.portal-administracion #panelEdicion #formPrograma .btn.eliminar-requisito,
+body.modo-aplicacion.portal-administracion #panelEdicion #formPrograma #agregarRequisito {
+    border: 1px solid #bfdbfe;
+    color: #1d4ed8;
+    background: #fff;
+    box-shadow: none;
+}
+
+body.modo-aplicacion.portal-administracion #panelEdicion #formPrograma .btn-primario:hover,
+body.modo-aplicacion.portal-administracion #panelEdicion #formPrograma .btn.eliminar-requisito:hover,
+body.modo-aplicacion.portal-administracion #panelEdicion #formPrograma #agregarRequisito:hover {
+    border-color: #93c5fd;
+    background: #eff6ff;
+}
+
 .ojo-tachado {
     display: none;
 }
@@ -1822,4 +1869,48 @@ td {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+.modo-aplicacion .btn:not(.btn-primario) {
+    border-color: #cbd5e1;
+    color: #1e293b;
+    background: #fff;
+}
+
+.modo-aplicacion .btn:not(.btn-primario):hover {
+    border-color: #93c5fd;
+    color: #1d4ed8;
+    background: #eff6ff;
+}
+
+.modo-aplicacion .btn-secundario {
+    border-color: #cbd5e1;
+    color: #334155;
+    background: #fff;
+}
+
+.modo-aplicacion .btn-secundario:hover {
+    border-color: #93c5fd;
+    color: #1d4ed8;
+    background: #eff6ff;
+}
+
+.modo-aplicacion .programa-consultar {
+    border-color: #2563eb;
+    color: #fff;
+    background: #2563eb;
+}
+
+.modo-aplicacion .programa-consultar:hover {
+    border-color: #1d4ed8;
+    color: #fff;
+    background: #1d4ed8;
+}
+
+.modo-aplicacion .btn:focus-visible,
+.modo-aplicacion .btn-secundario:focus-visible,
+.modo-aplicacion .btn-primario:focus-visible,
+.modo-aplicacion .programa-consultar:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 2px;
 }
