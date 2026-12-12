@@ -17,6 +17,8 @@ if (!ID) {
 }
 
 let perfil = null;  // datos cargados del beneficiario
+let programas_asignados = null;
+let docsList = null;
 const esStaff = () => ['admin', 'operador'].includes(usuarioActual?.rol);
 
 // Estados de inscripción que indican quién la retiró (no se borra ningún registro).
@@ -99,11 +101,11 @@ function textoEntrega(e) {
 }
 
 async function cargarProgramas() {
-    const programas = await api(`${APII}`);
+    programas_asignados = await api(`${APII}`);
     const tbody = $('tbodyProgramas');
     tbody.replaceChildren();
 
-    programas.forEach((p) => {
+    programas_asignados.forEach((p) => {
         const tr = document.createElement('tr');
         celda(tr, p.nombre);
         celda(tr, p.estado, claseEstado(p.estado));
@@ -196,17 +198,17 @@ async function mostrarSelector(td, actuales) {
 
 /* Documentos: [{ tipo, nombre_archivo, url }] */
 async function cargarDocumentos() {
-    const docs = await api(`${APIB}/documentos`);
+    docsList = await api(`${APIB}/documentos`);
     const ul = $('listaDocumentos');
     ul.replaceChildren();
-    if (!docs.length) {
+    if (!docsList.length) {
         const li = document.createElement('li');
         li.className = 'estado-vacio';
         li.textContent = 'No hay documentos subidos.';
         ul.appendChild(li);
         return;
     }
-    docs.forEach((d) => {
+    docsList.forEach((d) => {
         const li = document.createElement('li');
         const info = document.createElement('div');
         info.textContent = d.tipo ?? '';
@@ -290,3 +292,6 @@ $('btnInactivar').onclick = async () => {
     } catch (e) { mensaje(p_mensaje, e.message); }
 };
 $('btnCerrar').onclick = () => window.close();
+
+$('btnDescargarJSON').addEventListener('click', () => descargarDatos([perfil, programas_asignados, docsList], perfil.nombre, false));
+$('btnDescargarCSV').addEventListener('click', () => descargarDatos([perfil, programas_asignados, docsList], perfil.nombre, true));

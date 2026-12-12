@@ -19,6 +19,7 @@ if (!ID) {
 }
 
 let programa = null; // datos cargados del programa
+let estadisticas = null;
 
 /* Programa: { nombre, tipo, entrega, descripcion, cupos_maximos, entidad_nombre, estado, periodicidad,fecha_inicio, fecha_final, documentos, zonas_nombres, datos (jsonb) } */
 async function cargarInfo() {
@@ -113,17 +114,17 @@ function pastel(titulo, datos) {
 
 /* Estadísticas: { enviados, recibidos, pendientes, cupos_ocupados, cupos_disponibles } */
 async function cargarGraficos() {
-    const e = await api(`${API}/estadisticas`);
+    estadisticas = await api(`${API}/estadisticas`);
     const g = $('graficos');
     g.replaceChildren(
         pastel('Estado de entregas', [
-            { etiqueta: 'Enviados', valor: e.enviados, color: '#2477f3' },
-            { etiqueta: 'Recibidos', valor: e.recibidos, color: '#1c9a5f' },
-            { etiqueta: 'Pendientes de envío', valor: e.pendientes, color: '#c98a1b' },
+            { etiqueta: 'Enviados', valor: estadisticas.enviados, color: '#2477f3' },
+            { etiqueta: 'Recibidos', valor: estadisticas.recibidos, color: '#1c9a5f' },
+            { etiqueta: 'Pendientes de envío', valor: estadisticas.pendientes, color: '#c98a1b' },
         ]),
         pastel('Cupos', [
-            { etiqueta: 'Ocupados', valor: e.cupos_ocupados, color: '#8b5cf6' },
-            { etiqueta: 'Disponibles', valor: e.cupos_disponibles, color: '#3b4f6c' },
+            { etiqueta: 'Ocupados', valor: estadisticas.cupos_ocupados, color: '#8b5cf6' },
+            { etiqueta: 'Disponibles', valor: estadisticas.cupos_disponibles, color: '#3b4f6c' },
         ])
     );
 }
@@ -203,3 +204,6 @@ $('btnCancelar').onclick = async () => {
         mensaje(p_mensaje, r.mensaje || `Programa ${cancelado ? 'reactivado' : 'cancelado'}.`, 'exito');
     } catch (e) { mensaje(p_mensaje, e.message); }
 };
+
+$('btnDescargarJSON').addEventListener('click', () => descargarDatos([programa,estadisticas], programa.nombre, false));
+$('btnDescargarCSV').addEventListener('click', () => descargarDatos([programa,estadisticas], programa.nombre, true));
