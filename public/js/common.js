@@ -1,3 +1,4 @@
+let usuarioActual = null;
 // Esto es en parte para evitar el XSS, que metan HTML que conecten a scripsts cuando se muestre
 // el texto a un operador o admin
 // Pero creo que tambien para la SQLi sirve.
@@ -33,3 +34,31 @@ cargarCatalogos();
 // [{id, nombre}] -> [[valor, texto]] para opciones()
 const deCatalogo = (lista) => lista.map((x) => [String(x.id), x.name]);
 const getCatalogoName = (lista, id) => lista.find(o => o.id === id)?.name;;
+
+// El servidor responde { ok, datos } o { ok, dato } y, en error, { ok:false, mensaje }.
+async function api(url, opciones = {}) {
+    const respuesta = await fetch(url, {
+        credentials: 'same-origin',
+        ...opciones,
+        headers: { 'Content-Type': 'application/json', ...(opciones.headers || {}) },
+    });
+    const json = await respuesta.json().catch(() => ({
+        ok: false,
+        mensaje: 'Respuesta no válida del servidor.'
+    }));
+    if (!respuesta.ok) throw new Error(j.mensaje || `Error ${respuesta.status}`);
+    // return json;
+    return json.datos ?? json.dato ?? json;
+}
+
+// Comprueba si existe una sesión activa al cargar la página.
+async function cargarUsuario() {
+    try {
+        const respuesta = await api('/api/auth/me');
+        if (respuesta.usuario) {
+            usuarioActual = respuesta.usuario;
+            return true
+        }
+        else [false]
+    } catch (_) {return false}// sin sesion
+};
