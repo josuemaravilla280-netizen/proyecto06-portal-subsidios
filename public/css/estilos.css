@@ -547,9 +547,20 @@ body.pagina-nosotros .about-intro {
 }
 
 body.pagina-nosotros .back-link {
-    display: inline-block;
-    margin-bottom: 20px;
+    position: fixed;
+    z-index: 100;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
     color: var(--white);
+    background: rgba(45, 53, 64, 0.92);
+    box-shadow: 0 8px 20px rgba(45, 53, 64, 0.18);
+    backdrop-filter: blur(8px);
     text-decoration: none;
 }
 
