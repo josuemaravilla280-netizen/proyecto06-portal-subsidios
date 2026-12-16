@@ -292,7 +292,7 @@ $('btnInactivar').onclick = async () => {
         mensaje(p_mensaje ,r.mensaje || `Cuenta ${reactivar ? 'reactivada' : 'inactivada'}.`, 'exito');
     } catch (e) { mensaje(p_mensaje, e.message); }
 };
-$('btnCerrar').onclick = () => window.close();
+$('btnCerrar').onclick = () => window.close() ? usuario_actual.id != ID : window.location.re(`../login.html`);
 
 if (!ID) {
     mensaje(p_mensaje ,'Falta el ID del beneficiario.');
