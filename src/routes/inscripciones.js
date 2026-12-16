@@ -1,6 +1,8 @@
 const express = require('express');
 const { permitir } = require('../middleware/auth');
 // get/setData.mjs es ESM: se carga con import() dinámico.
+const { buildContent, sendEmail } = require('../data/emailSms');
+
 const getDB = () => import('../data/getData.mjs');
 const setDB = () => import('../data/setData.mjs');
 const router = express.Router();
@@ -20,7 +22,6 @@ const conAcceso = [
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const idValido = (req, res, next) => UUID.test(req.params.id) ? next() : res.status(404).json({ ok: false, mensaje: 'Beneficiario no encontrado.' });
-const idProgramaValido = (id) => (!Number.isInteger(id) || id <= 0);
 
 const a = (fn) => (req, res) =>
     fn(req, res).catch((e) => {
@@ -29,7 +30,7 @@ const a = (fn) => (req, res) =>
         if (e.code === '22007' || e.code === '22008' || e.code === '22P02') return res.status(400).json({ ok: false, mensaje: 'Alguno de los datos tiene un formato no válido.' });
         console.error(e);
         res.status(500).json({ ok: false, mensaje: 'Error del servidor.' });
-    });
+});
 
 const noEncontrado = (res) => res.status(404).json({ ok: false, mensaje: 'Beneficiario no encontrado.' });
 
@@ -116,14 +117,31 @@ router.put('/:id/:programaId', operador, idValido, a(async (req, res) => {
         return res.status(400).json({ ok: false, mensaje: 'Estado no válido.' });
  
     const motivo = String(req.body?.motivo ?? '').trim();
-    if (motivo.length > 500)
-        return res.status(400).json({ ok: false, mensaje: 'El motivo es demasiado largo.' });
  
     const { resolverInscripcion } = await setDB();
     const r = await resolverInscripcion(beneficiarioId, programaId, estado, motivo || null);
     if (r.noEncontrado) return res.status(404).json({ ok: false, mensaje: 'Inscripción no encontrada.' });
     if (r.yaResuelta) return res.status(409).json({ ok: false, mensaje: 'La inscripción ya no está en espera.' });
-    res.json({ ok: true, mensaje: estado === APROBADA ? 'Inscripción aprobada.' : 'Inscripción denegada.' });
+    let notificacionEnviada;
+    try {
+        const {personaNombre, programaNombre, beneficiarioPersonaDocumento} = await getDB();
+        const documento = await beneficiarioPersonaDocumento(beneficiarioId);
+        const beneficiario = await personaNombre(documento);
+        const programa = await programaNombre(programaId);
+
+        const { subject, text } = buildContent('asignacionAprobada' ? estado==3 : 'asignacionCancelada', { beneficiario, programa });
+        const tasks = [];
+        if (email) tasks.push(sendEmail({ to: email, subject, text }));
+        //   if (telefono) tasks.push(sendSms({ to: telefono, text }));
+        // es array para cuando se añada el sms
+        
+        await Promise.all(tasks);
+        notificacionEnviada = true;
+    } catch (err) {
+        console.error(err);
+        notificacionEnviada = err;
+    }
+    res.json({ ok: true, mensaje: estado === APROBADA ? 'Inscripción aprobada.' : 'Inscripción denegada.', notificacion: notificacionEnviada });
 }));
 
 // Retirar de un programa: no borra la inscripción, cambia su estado.

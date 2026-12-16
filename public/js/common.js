@@ -46,7 +46,7 @@ async function api(url, opciones = {}) {
         ok: false,
         mensaje: 'Respuesta no válida del servidor.'
     }));
-    if (!respuesta.ok) throw new Error(j.mensaje || `Error ${respuesta.status}`);
+    if (!respuesta.ok) throw new Error(json.mensaje || `Error ${respuesta.status}`);
     // return json;
     return json.datos ?? json.dato ?? json;
 }

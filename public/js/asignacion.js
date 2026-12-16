@@ -95,7 +95,7 @@
         btnA.disabled = btnC.disabled = true;
         try {
             const r = await api(url, { method: 'PUT', body: JSON.stringify({ estado, motivo }) });
-            mensaje(msg, r.mensaje || 'Estado actualizado.', 'exito');
+            mensaje(msg, r.mensaje +'\nNotificacion envidad: '+r.notificacion, 'exito');
         } catch (e) {
             mensaje(msg, e.message);
             btnA.disabled = btnC.disabled = false;
