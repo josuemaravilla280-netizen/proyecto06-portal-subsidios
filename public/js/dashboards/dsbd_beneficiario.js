@@ -291,7 +291,7 @@ $('btnInactivar').onclick = async () => {
         mensaje(p_mensaje ,r.mensaje || `Cuenta ${reactivar ? 'reactivada' : 'inactivada'}.`, 'exito');
     } catch (e) { mensaje(p_mensaje, e.message); }
 };
-$('btnCerrar').onclick = () => window.close() ? usuario_actual.id != ID : window.location.re(`../login.html`);
+$('btnCerrar').onclick = () => window.close() ? usuario_actual.id != ID : window.location.replace(`../login.html`);
 
 $('btnDescargarJSON').addEventListener('click', () => descargarDatos([perfil, programas_asignados, docsList], perfil.nombre, false));
 $('btnDescargarCSV').addEventListener('click', () => descargarDatos([perfil, programas_asignados, docsList], perfil.nombre, true));
