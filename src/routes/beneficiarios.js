@@ -141,7 +141,7 @@ router.put('/:id', ...conAcceso, idValido, a(async (req, res) => {
 // En cuentas_beneficiarios_ed.datos.documentos: { "acta de nacimiento": "enlace/al/archivo" }.
 const TIPOS_ARCHIVO = { 'image/png': 'png', 'image/jpeg': 'jpg', 'application/pdf': 'pdf' };
 const MIME_POR_EXTENSION = { png: 'image/png', jpg: 'image/jpeg', pdf: 'application/pdf' };
-const CARPETA_DOCS = path.join(process.cwd(), 'uploads', 'documentos');
+const CARPETA_DOCS = path.join(process.cwd(), 'users_private_data', 'uploads', 'documentos');
 const decodificar = (v) => { try { return decodeURIComponent(String(v ?? '')); } catch { return ''; } };
 const capitalizar = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
