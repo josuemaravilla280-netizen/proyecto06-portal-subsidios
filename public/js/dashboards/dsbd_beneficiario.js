@@ -42,6 +42,8 @@ async function cargarUsuario() {
         const r = await pedir('/api/auth/me');
         if (r.usuario) {
             usuario = r.usuario;
+            document.body.classList.toggle('portal-administracion', esStaff() || usuario.rol === 'beneficiario');
+            document.body.classList.toggle('portal-beneficiario', usuario.rol === 'beneficiario');
             $('datosUsuario').textContent = `${r.usuario.nombre} · Rol: ${r.usuario.rol}`;
         }
     } catch { /* sin sesión: las demás solicitudes mostrarán el error */ }
@@ -51,8 +53,8 @@ async function cargarUsuario() {
 function sinImagen() {
     const img = $('imgDocumento');
     const ph = document.createElement('div');
-    ph.className = 'perfil-img';
-    ph.style.cssText = 'display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:0.85rem;';
+    ph.className = 'perfil-img sin-imagen-documento';
+    ph.style.cssText = 'display:flex;align-items:center;justify-content:center;font-size:0.875rem;';
     ph.textContent = 'Sin imagen del documento';
     img?.replaceWith(ph);
 }

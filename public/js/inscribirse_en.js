@@ -103,10 +103,10 @@ function htmlImagenesDocumentos() {
         if (!url) return '';
         return esImagen(d)
             ? `<figure>
-                 <img src="${escapar(url)}" alt="${escapar(d.tipo)}" style="max-width:100%;border:1px solid #667184;border-radius:8px;background:#1a2332">
-                 <figcaption style="margin-top:6px;font-size:0.8rem;color:#94a3b8">${escapar(d.tipo)}</figcaption>
+                 <img src="${escapar(url)}" alt="${escapar(d.tipo)}">
+                 <figcaption>${escapar(d.tipo)}</figcaption>
                </figure>`
-            : `<p>${escapar(d.tipo)}: <a href="${escapar(url)}" target="_blank" rel="noopener" style="color:#9fc3ff">Abrir ${escapar(d.nombre_archivo || 'archivo')}</a></p>`;
+            : `<p>${escapar(d.tipo)}: <a href="${escapar(url)}" target="_blank" rel="noopener">Abrir ${escapar(d.nombre_archivo || 'archivo')}</a></p>`;
     }).join('')}
     </div>
   `;
@@ -253,6 +253,7 @@ async function iniciar() {
     if (!usuario) throw new Error('Inicie sesión para inscribirse.');
     $('datosUsuario').textContent = `${usuario.nombre} · Rol: ${usuario.rol}`;
     if (usuario.rol !== 'beneficiario') throw new Error('Solo un beneficiario puede solicitar su inscripción.');
+    document.body.classList.add('portal-beneficiario');
     if (!usuario.id) throw new Error('No se pudo identificar su cuenta.');
 
     const base = `/api/beneficiarios/${encodeURIComponent(usuario.id)}`;

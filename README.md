@@ -12,6 +12,7 @@ Incluye HU01–HU08: inicio de sesión, roles y permisos, registro/validación/a
 2. En Terminal > Nueva terminal, ejecute `npm install`.
 3. Ejecute `npm run dev`.
 4. Abra `http://localhost:3000`.
+   La página de bienvenida está en la ruta raíz; el inicio de sesión está en `http://localhost:3000/login.html`.
 
 
 ## Cuentas de demostración

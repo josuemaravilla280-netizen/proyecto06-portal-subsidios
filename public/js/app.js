@@ -90,6 +90,9 @@ $('#btnSalir').addEventListener('click', async () => {
         usuarioActual = null;
         panelApp.classList.add('oculto');
         pantallaLogin.classList.remove('oculto');
+        document.body.classList.remove('modo-aplicacion');
+        document.body.classList.remove('portal-administracion');
+        document.body.classList.remove('portal-beneficiario');
         $('#inicioForm').reset();
         mensajeLogin.className = 'mensaje';
     }
@@ -109,6 +112,16 @@ function addEditarButton(text, id) {
 async function mostrarAplicacion() {
     pantallaLogin.classList.add('oculto');
     panelApp.classList.remove('oculto');
+    document.body.classList.add('modo-aplicacion');
+    // Los tres roles comparten el tema claro; los permisos siguen dependiendo del rol.
+    document.body.classList.toggle(
+        'portal-administracion',
+        ['admin', 'operador', 'beneficiario'].includes(usuarioActual.rol)
+    );
+    document.body.classList.toggle(
+        'portal-beneficiario',
+        usuarioActual.rol === 'beneficiario'
+    );
 
     $('#datosUsuario').textContent =
         `${usuarioActual.nombre} · Rol: ${usuarioActual.rol}`;
@@ -153,6 +166,7 @@ function construirMenu() {
             boton.dataset.vista = id;
 
             boton.addEventListener('click', () => {
+                document.body.classList.remove('inicio-operador');
                 menu.querySelectorAll('button').forEach((elemento) => {
                     elemento.classList.toggle('activo', elemento === boton);
                 });
@@ -166,32 +180,82 @@ function construirMenu() {
             menu.appendChild(boton);
         });
 
-    //     if (id === 'inicio') inicio();
-    //     if (id === 'beneficiarios') vistaBeneficiarios();
-    //     if (id === 'programas') vistaProgramas();
-
-    //   });
-
-    //   menu.appendChild(boton);
-    // });
-}
+    }
 
 // Muestra la pantalla principal.
 function inicio() {
-    vista.innerHTML = `
-    <h2>Bienvenido al Portal de Subsidios</h2>
+    document.body.classList.toggle('inicio-operador', usuarioActual.rol === 'operador');
 
-    <p>
-      Ha iniciado sesión correctamente.
-    </p>
-  `;
-    if (usuarioActual.rol == "beneficiario") {
-        const btn = document.createElement('button');
-        btn.innerText = "Ver mis datos";
-        btn.className = "btn";
-        btn.onclick = () => window.location.href = `/dashboards/beneficiario.html?id=${encodeURIComponent(usuarioActual.id)}`;
-        vista.appendChild(btn);
+    const accesos = [
+        {
+            id: 'programas',
+            titulo: 'Programas',
+            descripcion: 'Consulta los programas de apoyo y su información.',
+            icono: '<path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/>'
+        }
+    ];
+
+    if (['admin', 'operador'].includes(usuarioActual.rol)) {
+        accesos.push(
+            {
+                id: 'beneficiarios',
+                titulo: 'Beneficiarios',
+                descripcion: 'Consulta y administra la información de beneficiarios.',
+                icono: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
+            },
+            {
+                id: 'asignaciones',
+                titulo: 'Asignaciones',
+                descripcion: 'Revisa solicitudes y da seguimiento a cada asignación.',
+                icono: '<path d="M9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'
+            }
+        );
     }
+
+    vista.innerHTML = `
+      <section class="bienvenida-panel${['admin', 'operador'].includes(usuarioActual.rol) ? ' bienvenida-admin' : usuarioActual.rol === 'beneficiario' ? ' bienvenida-beneficiario' : ''}">
+        <span class="bienvenida-etiqueta"><span aria-hidden="true"></span> SUBSIDIA</span>
+        <h2>Bienvenido, <span>${escapar(usuarioActual.nombre)}</span></h2>
+        <p>Tu espacio para consultar y gestionar programas de apoyo de forma clara y segura.</p>
+        <div class="bienvenida-seguridad">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Información protegida en cada paso</span>
+        </div>
+        <span class="bienvenida-decoracion" aria-hidden="true"></span>
+      </section>
+      <div class="accesos-encabezado">
+        <div><span class="accesos-kicker">Tu espacio de trabajo</span><h3>Accesos rápidos</h3></div>
+        <p>Elige una sección para continuar.</p>
+      </div>
+      <div class="accesos-grid">
+        ${accesos.map((acceso, indice) => `
+          <button class="acceso-card" type="button" data-vista="${acceso.id}">
+            <span class="acceso-icono acceso-icono-${indice + 1}" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${acceso.icono}</svg>
+            </span>
+            <strong>${acceso.titulo}</strong>
+            <span class="acceso-descripcion">${acceso.descripcion}</span>
+            <span class="acceso-enlace">Abrir sección <span aria-hidden="true">→</span></span>
+          </button>
+        `).join('')}
+        ${usuarioActual.rol === 'beneficiario' ? `
+          <a class="acceso-card" href="/dashboards/beneficiario.html?id=${encodeURIComponent(usuarioActual.id)}">
+            <span class="acceso-icono acceso-icono-2" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            </span>
+            <strong>Mi información</strong>
+            <span class="acceso-descripcion">Consulta tus datos y los detalles de tus beneficios.</span>
+            <span class="acceso-enlace">Ver mi información <span aria-hidden="true">→</span></span>
+          </a>
+        ` : ''}
+      </div>
+    `;
+
+    vista.querySelectorAll('.acceso-card[data-vista]').forEach((boton) => {
+        boton.addEventListener('click', () => {
+            $(`#menuPrincipal button[data-vista="${boton.dataset.vista}"]`)?.click();
+        });
+    });
 
     $('#menuPrincipal button')?.classList.add('activo');
 }
@@ -216,7 +280,7 @@ async function vistaBeneficiarios() {
     beneficiarioEditando = null;
 
     vista.innerHTML = `
-    <h2>Registro de beneficiarios</h2>
+    <h2 class="titulo-beneficiarios">REGISTRO DE BENEFICIARIOS</h2>
 
     <p>
       Complete los datos personales
@@ -331,12 +395,19 @@ async function cargarBeneficiarios() {
 // Muestra el formulario y la tabla de programas.
 async function vistaProgramas() {
     programaEditando = null;
+    const esBeneficiario = usuarioActual.rol === 'beneficiario';
 
     vista.innerHTML = `
-    ${usuarioActual.rol == "admin" ? `    <h2>Gestión de programas de subsidios</h2>` : ``}
+    ${esBeneficiario ? `
+      <section class="bienvenida-panel bienvenida-beneficiario programas-portada">
+        <span class="bienvenida-etiqueta"><span aria-hidden="true"></span> PROGRAMAS DE APOYO</span>
+        <h2>Encuentra el apoyo <span>que necesitas</span></h2>
+        <p>Consulta los programas registrados y abre cada uno para revisar sus requisitos e información.</p>
+      </section>
+    ` : usuarioActual.rol == "admin" ? `    <h2 class="titulo-programas">GESTIÓN DE PROGRAMAS DE SUBSIDIOS</h2>` : ``}
     ${usuarioActual.rol == "admin" ? formPrograma() : ""}
 
-    <div class="tabla-contenedor" id="tablaProgramas"></div>
+    <div id="tablaProgramas" ${esBeneficiario ? 'class="programas-beneficiario"' : 'class="tabla-contenedor"'}></div>
   `;
 
     $('#formPrograma')?.addEventListener('submit', guardarPrograma);
@@ -389,6 +460,16 @@ async function cargarProgramas() {
         const cont = $('#tablaProgramas');
 
         if (!r.datos.length) {
+            if (usuarioActual.rol === 'beneficiario') {
+                cont.innerHTML = `
+                  <div class="programas-vacio">
+                    <strong>Aún no hay programas registrados</strong>
+                    <p>Los programas disponibles para consulta aparecerán aquí.</p>
+                  </div>
+                `;
+                return;
+            }
+
             cont.innerHTML = `
         <p class="estado-vacio">
           Todavía no hay programas creados.
@@ -397,7 +478,25 @@ async function cargarProgramas() {
             return;
         }
 
-        cont.innerHTML = `
+        if (usuarioActual.rol === 'beneficiario') {
+            cont.innerHTML = r.datos.map((p) => `
+              <article class="programa-card">
+                <div class="programa-card-encabezado">
+                  <span class="programa-estado">${escapar(getCatalogoName(catalogos.estados, p.estado) ?? 'Estado no disponible')}</span>
+                  ${p.claveCorrelativa ? `<span class="programa-clave">${escapar(p.claveCorrelativa)}</span>` : ''}
+                </div>
+                <h3>${escapar(p.nombre)}</h3>
+                <dl class="programa-detalles">
+                  <div><dt>Entidad responsable</dt><dd>${escapar(getCatalogoName(catalogos.entidades, p.entidad) ?? 'No especificada')}</dd></div>
+                  <div><dt>Tipo de beneficio</dt><dd>${escapar(getCatalogoName(catalogos.tipos, p.tipo) ?? 'No especificado')}</dd></div>
+                </dl>
+                <button class="btn programa-consultar" type="button" data-editar-programa="${escapar(p.id)}">
+                  Consultar programa <span aria-hidden="true">→</span>
+                </button>
+              </article>
+            `).join('');
+        } else {
+            cont.innerHTML = `
       <h3>Programas registrados</h3>
 
         <table>
@@ -432,15 +531,16 @@ async function cargarProgramas() {
         </tbody>
         </table>
     `;
-        cont.querySelectorAll('[data-editar-programa]')
-            .forEach((boton) => {
-                boton.addEventListener('click', () => {
-                    window.open(
-                        `/dashboards/programa.html?id=${encodeURIComponent(boton.dataset.editarPrograma)}`,
-                        '_blank'
-                    );
-                });
+        }
+
+        cont.querySelectorAll('[data-editar-programa]').forEach((boton) => {
+            boton.addEventListener('click', () => {
+                window.open(
+                    `/dashboards/programa.html?id=${encodeURIComponent(boton.dataset.editarPrograma)}`,
+                    '_blank'
+                );
             });
+        });
     } catch (err) {
         mostrarMensajeVista(err.message);
     }
@@ -467,7 +567,7 @@ async function vistaAsignaciones() {
     }
 
     vista.innerHTML = `
-    <h2>Asignaciones</h2>
+    <h2 class="titulo-asignaciones">ASIGNACIONES</h2>
     <form id="formAsignaciones" style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end">
       ${filtro('fEntidad', 'Entidad responsable', select('fEntidad', catalogos.entidades), false)}
       ${filtro('fPrograma', 'Programa', select('fPrograma', programas.map((p) => ({ id: p.id, name: p.nombre }))), false)}
@@ -550,3 +650,28 @@ async function cargarAsignaciones() {
         mostrarMensajeVista(err.message);
     }
 }// bajo el ultimo querySelectorAll el codigo es igual a la funcion cargarProgramas asi que este comentario hacia que no se tomara como cambio en esa funcion
+const soporteBtn = document.getElementById('soporteBtn');
+const soportePanel = document.getElementById('soportePanel');
+
+if (soporteBtn && soportePanel) {
+    soporteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const activo = soportePanel.classList.toggle('activo');
+        soporteBtn.setAttribute('aria-expanded', String(activo));
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!soportePanel.contains(e.target) && e.target !== soporteBtn) {
+            soportePanel.classList.remove('activo');
+            soporteBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            soportePanel.classList.remove('activo');
+            soporteBtn.setAttribute('aria-expanded', 'false');
+            soporteBtn.focus();
+        }
+    });
+}

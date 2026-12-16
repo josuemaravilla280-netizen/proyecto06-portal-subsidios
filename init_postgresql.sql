@@ -92,7 +92,7 @@ CREATE TABLE cuentas_beneficiarios_ed (
 
 CREATE TABLE cuentas_staff_ed (
     id                UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    persona_documento TEXT NOT NULL REFERENCES personas_ed(documento_unico)
+    persona_documento TEXT NOT NULL REFERENCES personas_ed(documento_unico),
     contraseña_hash TEXT,
     telefono TEXT,
     email TEXT,
@@ -113,10 +113,10 @@ CREATE TABLE inscripciones_ed (
 
 -- mini log --
 CREATE TABLE tiny_log(
-    is_staff           BOOLEAN,
-    staff_actor        UUID NOT NULL REFERENCES cuentas_staff_ed(id),
-    beneficiario_actor UUID NOT NULL REFERENCES cuentas_beneficiarios_ed(id),
-	action_description NOT NULL VARCHAR(250)
+    is_staff           BOOLEAN NOT NULL,
+    staff_actor        UUID REFERENCES cuentas_staff_ed(id),
+    beneficiario_actor UUID REFERENCES cuentas_beneficiarios_ed(id),
+    action_description VARCHAR(250) NOT NULL,
 
     CONSTRAINT chk_actor_type CHECK (
         (is_staff = true AND staff_actor IS NOT NULL AND beneficiario_actor IS NULL) OR
@@ -148,63 +148,64 @@ GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO server_user;
 
 
 --Test--
-INSERT INTO empresas_ed (nombre,campo,estado) VALUES ('gob','Estado',1)
+INSERT INTO empresas_ed (nombre,campo,estado) VALUES ('gob','Estado',1);
 INSERT INTO personas_ed
-    (documento_unico, is_dui, nombre, apellido, departamento_residencia, nacimiento)
+    (documento_unico, is_dui, nombre, apellido, departamento_residencia, municipio_residencia, direccion, nacimiento)
 VALUES
-    ('000000000', true, 'Administrador', 'PENDIENTE', 1, '1900-01-01'),
-    ('111111111', true, 'Operador',      'PENDIENTE', 1, '1900-01-01'),
-    ('222222222', true, 'Beneficiario',  'PENDIENTE', 1, '1900-01-01');
+    ('000000000', true, 'Administrador', 'PENDIENTE', 1, 1, 'Calle 1', '1900-01-01'),
+    ('111111111', true, 'Operador',      'PENDIENTE', 1, 1, 'Calle 2', '1900-01-01'),
+    ('222222222', true, 'Beneficiario',  'PENDIENTE', 1, 1, 'Calle 3', '1900-01-01'),
+    ('123456789', true, 'test',  'test', 1, 2, 'Calle walaby', '2000-01-01');
 	
 INSERT INTO cuentas_staff_ed
     (persona_documento, contraseña_hash, rol, empresa, estado)
 VALUES
     ('000000000', '$2b$12$Mb5PjwALepi678TUXXcD0eBPUv.TE09155wkSoazTAPWpg7xBEoxG', 1, 1, 1),  -- Administrador
+    ('123456789', '$2b$12$kF/BzYyJVI8tACX2bDN87OtWeKQBQgCEGdy/j0abUSKg.StVAU0m.', 1, 1, 1),  -- Administrador
     ('111111111', '$2b$12$uOxl2VbBdjhH6EroHsMlh.c0HxVLgJJfRLJxyxCuPd7koygbbiJDq', 3, 1, 1);  -- Operador
 
 	INSERT INTO cuentas_beneficiarios_ed
     (persona_documento, contraseña_hash, estado)
 VALUES
-    ('222222222',
-     '$2b$12$kQICOKRmZQtA/aYUGIeTv.W3RNv.S4MqOUGrd.4yg1B8YifnakVky',
-     1);
-
-INSERT INTO tipos_beneficios_ec (name) VALUES
-  ('Insumos agrícolas'),
-  ('Becas'),
-  ('Apoyo para vivienda'),
-  ('Recursos humanitarios'),
-  ('Apoyo económico'),
-  ('Vales de transporte'),
-  ('Canasta básica');
+    ('222222222','$2b$12$kQICOKRmZQtA/aYUGIeTv.W3RNv.S4MqOUGrd.4yg1B8YifnakVky',1),
+     ('123456789', '$2b$12$zmtjUWhALmCUCVe4RswLB.OkuJLQG9ZB.nyWVHQNY1.v/rLNCEf.C',1);
 
 WITH nuevo AS (
-  INSERT INTO programas_ed
+    INSERT INTO programas_ed
     (nombre, entidad_responsable, estado, tipo_beneficio, descripcion_beneficio,
-     fecha_inicio, fecha_final, perioricidad, documentos_registro_requiere, datos)
-  VALUES (
-    'programa test',
-	1,
-	1,
-    (SELECT id FROM tipos_beneficios_ec WHERE name   = 'Insumos agrícolas'),
+        fecha_inicio, fecha_final, perioricidad, requisitos, datos)
+    VALUES ('programa test',
+    1,
+    1,
+    (
+        SELECT id
+        FROM tipos_beneficios_ec
+        WHERE name = 'Insumos agrícolas'
+    ),
     'test insumos agricolas',
     '2026-01-15',
     '2026-12-15',
     1,
-    'TEST DOCUMENTOS REQUERIDOS',
+    '[
+            {
+                "tipo": "numero",
+                "nombre": "funciones que actualmente no tienen uso porque las deje, por si acaso, no tener 4 verciones para la misma tabla",
+                "obligatorio": true
+            }
+            ]'::jsonb,
     '{
-      "cantidad": 1,
-      "unidad": "Paquete / kit",
-      "cupos": 250,
-      "monto": 0,
-      "clave_correlativa": "PRG-AGR-02-001",
-      "composicion": "Semillas, fertilizante y herramientas básicas.",
-      "periodo": "Campaña 2026",
-      "criterios": ["unidad", "residencia", "declaracion", "consentimiento"]
-    }'::jsonb
-  )
-  RETURNING id
-)
+        "cantidad": 1,
+        "unidad": "Paquete / kit",
+        "cupos": 250,
+        "monto": 0,
+        "clave_correlativa": "PRG-AGR-02-001",
+        "composicion": "Semillas, fertilizante y herramientas básicas.",
+        "periodo": "Campaña 2026",
+        "criterios": ["unidad", "residencia", "declaracion", "consentimiento"]
+        }'::jsonb
+    )
+    RETURNING id
+    )
 INSERT INTO programas_departamentos_ep (programa_id, departamento_id)
 SELECT nuevo.id, d.id
 FROM nuevo

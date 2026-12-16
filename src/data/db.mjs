@@ -1,11 +1,12 @@
 import postgres from 'postgres';
 import 'dotenv/config.js';
-const sql = postgres('postgres://username:password@host:port/database', {
-    host: process.env.PGHOST,            // Postgres ip address[s] or domain name[s]
-    port: Number(process.env.PGPORT),          // Postgres server port[s]
-    database: process.env.PGDB,            // Name of database to connect to
-    username: process.env.PGUSER,            // Username of database user
-    password: process.env.PGPASSWORD,            // Password of database user
-})
+
+const sql = postgres({
+    host: process.env.PGHOST || 'localhost',
+    port: Number(process.env.PGPORT) || 5432,
+    database: process.env.PGDB || 'test',
+    username: process.env.PGUSER || 'server_user',
+    password: process.env.PGPASSWORD || 'server_user',
+});
 
 export default sql;

@@ -215,8 +215,7 @@ function formPrograma(d = {}) {
 
         ${campo('Monto por asignación (USD)', 'monto', d.monto ?? 0, 'number', '0', 'min="0" step="0.01"')}
 
-        <!--${campo('Clave correlativa', 'claveCorrelativa', d.claveCorrelativa, 'text', 'Se genera automáticamente', 'readonly')} -->
-        <p>Se generara una clave correlativa</p>
+        <p class="clave-nota">Se generará una clave correlativa automáticamente</p>
 
         <div class="field full">
           <label for="composicion">Composición del paquete *</label>
@@ -243,7 +242,7 @@ function formPrograma(d = {}) {
 
           <div class="field full">
             <label>Zonas habilitadas *</label>
-            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px 16px">
+            <div class="zonas-grid">
               ${catalogos.departamentos.map((x) => `
                 <label class="check">
                   <input type="checkbox" name="zonas" value="${x.id}" ${zonas.includes(Number(x.id)) ? 'checked' : ''}>
@@ -326,7 +325,7 @@ function addRequisito(r = {}) {
     const n = ++contadorRequisitos;
     const tipo = r.tipo || 'texto';
     return `
-    <div class="panel-requisito" style="border:1px solid #667184;border-radius:9px;padding:13px;margin:10px 0;background:#303a4c">
+    <div class="panel-requisito">
       <div class="form-grid">
 
         <div class="field req-nombre ${tipo === 'cuenta' ? 'oculto' : ''}">

@@ -32,52 +32,20 @@ async function getAtributo(tabla, columna, pk, valor) {
     return fila ? fila.valor : null;
 }
  
-async function getAtributoFecha(tabla, columna, pk, valor) {
-    const [fila] = await sql`SELECT to_char(${sql(columna)}, 'YYYY-MM-DD') AS valor FROM ${sql(tabla)} WHERE ${sql(pk)} = ${valor}`;
-    return fila ? fila.valor : null;
-}
-
 /* ---------- personas_ed (PK: documento_unico) ---------- */
-export const personaIsDui = (documento) => getAtributo('personas_ed', 'is_dui', 'documento_unico', documento);
 export async function personaNombre(documento) {
     const [fila] = await sql`SELECT apellido || ' ' || nombre AS valor FROM personas_ed WHERE documento_unico = ${documento}`;
     return fila ? fila.valor : null;
 }
-export const personaDepartamentoResidencia = (documento) => getAtributo('personas_ed', 'departamento_residencia', 'documento_unico', documento);
-export const personaMunicipioResidencia = (documento) => getAtributo('personas_ed', 'municipio_residencia', 'documento_unico', documento);
-export const personaDireccion = (documento) => getAtributo('personas_ed', 'direccion', 'documento_unico', documento);
-export const personaNacimiento = (documento) => getAtributoFecha('personas_ed', 'nacimiento', 'documento_unico', documento);
 
 /* ---------- cuentas_beneficiarios_ed (PK: id) ---------- */
-export const beneficiarioPersonaDocumento = (id) => getAtributo('cuentas_beneficiarios_ed', 'persona_documento', 'id', id);
-export const beneficiarioContrasenaHash = (id) => getAtributo('cuentas_beneficiarios_ed', 'contraseña_hash', 'id', id);
-export const beneficiarioTelefono = (id) => getAtributo('cuentas_beneficiarios_ed', 'telefono', 'id', id);
-export const beneficiarioEmail = (id) => getAtributo('cuentas_beneficiarios_ed', 'email', 'id', id);
 export const beneficiarioEstado = (id) => getAtributo('cuentas_beneficiarios_ed', 'estado', 'id', id);
-export const beneficiarioDatos = (id) => getAtributo('cuentas_beneficiarios_ed', 'datos', 'id', id);
 
 /* ---------- cuentas_staff_ed (PK: id) ---------- */
-export const staffPersonaDocumento = (id) => getAtributo('cuentas_staff_ed', 'persona_documento', 'id', id);
-export const staffContrasenaHash = (id) => getAtributo('cuentas_staff_ed', 'contraseña_hash', 'id', id);
-export const staffTelefono = (id) => getAtributo('cuentas_staff_ed', 'telefono', 'id', id);
-export const staffEmail = (id) => getAtributo('cuentas_staff_ed', 'email', 'id', id);
 export const staffRol = (id) => getAtributo('cuentas_staff_ed', 'rol', 'id', id);
-export const staffEmpresa = (id) => getAtributo('cuentas_staff_ed', 'empresa', 'id', id);
 export const staffEstado = (id) => getAtributo('cuentas_staff_ed', 'estado', 'id', id);
 /* ---------- roles_ec (PK: id) ---------- */
 export const rolNombre = (id) => getAtributo('roles_ec', 'name', 'id', id);
-
-/* ---------- programas_ed (PK: id) ---------- */
-export const programaNombre = (id) => getAtributo('programas_ed', 'nombre', 'id', id);
-export const programaEntidadResponsable = (id) => getAtributo('programas_ed', 'entidad_responsable', 'id', id);
-export const programaEstado = (id) => getAtributo('programas_ed', 'estado', 'id', id);
-export const programaTipoBeneficio = (id) => getAtributo('programas_ed', 'tipo_beneficio', 'id', id);
-export const programaDescripcionBeneficio = (id) => getAtributo('programas_ed', 'descripcion_beneficio', 'id', id);
-export const programaFechaInicio = (id) => getAtributoFecha('programas_ed', 'fecha_inicio', 'id', id);
-export const programaFechaFinal = (id) => getAtributoFecha('programas_ed', 'fecha_final', 'id', id);
-export const programaPerioricidad = (id) => getAtributo('programas_ed', 'perioricidad', 'id', id);
-export const programaRequisitos = (id) => getAtributo('programas_ed', 'requisitos', 'id', id);
-export const programaDatos = (id) => getAtributo('programas_ed', 'datos', 'id', id);
 
 /* ---------- inscripciones_ed (PK: usuario_id + programa_id) ----------*/
 export function listarInscripciones() {
@@ -110,21 +78,6 @@ export async function inscripcion(usuarioId, programaId) {
     WHERE usuario_id = ${usuarioId} AND programa_id = ${programaId}`;
     return fila ?? null;
 }
-export async function inscripcionDatos(usuarioId, programaId) {
-    const [fila] = await sql`
-    SELECT datos FROM inscripciones_ed
-    WHERE usuario_id = ${usuarioId} AND programa_id = ${programaId}`;
-    return fila ? fila.datos : null;
-}
-export async function inscripcionRequisitos(usuarioId, programaId) {
-    const [fila] = await sql`
-    SELECT requisitos FROM inscripciones_ed
-    WHERE usuario_id = ${usuarioId} AND programa_id = ${programaId}`;
-    return fila ? fila.datos : null;
-}
-
-
-
 export function listarBeneficiarios() {
     return sql`
     SELECT c.id,
@@ -310,3 +263,4 @@ export async function obtenerCatalogos() {
         estados_inscripciones: listaEstados('inscripcion'),
     };
 }
+
