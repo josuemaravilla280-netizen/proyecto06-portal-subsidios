@@ -4,6 +4,9 @@ import { ESTADOS, listaEstados } from './estados.mjs';
 // Lo demas como los datos de los programas deben se publicas, sin necesitar autenticacion.
 // A lo mucho podrian poner que las de programas de empresas necesiten que sea una cuenta de la empresa
 
+export const normalizarTexto = (s) =>
+    String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+
 function retraso(desde) {
     if (!desde) return '';
     const dias = Math.max(0, Math.floor((Date.now() - new Date(desde).getTime()) / 864e5));

@@ -5,30 +5,25 @@ const NS = 'http://www.w3.org/2000/svg';
 // en este element salen los errores
 const p_mensaje = $('mensaje');
 
-let usuario = null; // sesión actual (/api/auth/me)
-let programa = null; // datos cargados del programa
-
-async function cargarUsuario() {
-    try {
-        const r = await pedir('/api/auth/me');
-        if (r.usuario) {
-            usuario = r.usuario;
-            document.body.classList.toggle(
-                'portal-administracion',
-                ['admin', 'operador', 'beneficiario'].includes(r.usuario.rol)
-            );
-            document.body.classList.toggle(
-                'portal-beneficiario',
-                r.usuario.rol === 'beneficiario'
-            );
-            $('datosUsuario').textContent = `${r.usuario.nombre} · Rol: ${r.usuario.rol}`;
-        }
-    } catch { /* sin sesión: las demás solicitudes mostrarán el error */ }
+if (!ID) {
+    mensaje(p_mensaje,'Falta el ID del programa.');
+} else {
+    (async () => {
+        await cargarUsuario();  // el rol define qué botones se muestran
+        $('datosUsuario').textContent = `${usuarioActual.nombre} · Rol: ${usuarioActual.rol}`;
+        if (usuarioActual?.rol === 'admin') $('btnEditar').classList.remove('oculto');
+        if (usuarioActual?.rol === 'admin') $('btnCancelar').classList.remove('oculto');
+        if (usuarioActual?.rol === 'beneficiario') $('btnInscribirme').classList.remove('oculto');
+        await Promise.all([cargarInfo(), cargarGraficos()]);
+    })().catch((e) => mensaje(p_mensaje,e.message));
 }
+
+let programa = null; // datos cargados del programa
+let estadisticas = null;
 
 /* Programa: { nombre, tipo, entrega, descripcion, cupos_maximos, entidad_nombre, estado, periodicidad,fecha_inicio, fecha_final, documentos, zonas_nombres, datos (jsonb) } */
 async function cargarInfo() {
-    const p = await pedir(API);
+    const p = await api(API);
     programa = p;
     $('tNombre').textContent = p.nombre ?? 'Programa';
     // Revisa el nombre y el tipo para reconocer el programa aunque su nombre sea distinto al rubro.
@@ -129,17 +124,17 @@ function pastel(titulo, datos) {
 
 /* Estadísticas: { enviados, recibidos, pendientes, cupos_ocupados, cupos_disponibles } */
 async function cargarGraficos() {
-    const e = await pedir(`${API}/estadisticas`);
+    estadisticas = await api(`${API}/estadisticas`);
     const g = $('graficos');
     g.replaceChildren(
         pastel('Estado de entregas', [
-            { etiqueta: 'Enviados', valor: e.enviados, color: '#2477f3' },
-            { etiqueta: 'Recibidos', valor: e.recibidos, color: '#1c9a5f' },
-            { etiqueta: 'Pendientes de envío', valor: e.pendientes, color: '#c98a1b' },
+            { etiqueta: 'Enviados', valor: estadisticas.enviados, color: '#2477f3' },
+            { etiqueta: 'Recibidos', valor: estadisticas.recibidos, color: '#1c9a5f' },
+            { etiqueta: 'Pendientes de envío', valor: estadisticas.pendientes, color: '#c98a1b' },
         ]),
         pastel('Cupos', [
-            { etiqueta: 'Ocupados', valor: e.cupos_ocupados, color: '#8b5cf6' },
-            { etiqueta: 'Disponibles', valor: e.cupos_disponibles, color: '#3b4f6c' },
+            { etiqueta: 'Ocupados', valor: estadisticas.cupos_ocupados, color: '#8b5cf6' },
+            { etiqueta: 'Disponibles', valor: estadisticas.cupos_disponibles, color: '#3b4f6c' },
         ])
     );
 }
@@ -213,21 +208,12 @@ $('btnCancelar').onclick = async () => {
     if (!confirm(`¿${verbo} este programa?`)) return;
     try {
         const r = cancelado
-            ? await pedir(`${API}/reactivar`, { method: 'PATCH' })
-            : await pedir(API, { method: 'DELETE' });
+            ? await api(`${API}/reactivar`, { method: 'PATCH' })
+            : await api(API, { method: 'DELETE' });
         await Promise.all([cargarInfo(), cargarGraficos()]);
         mensaje(p_mensaje, r.mensaje || `Programa ${cancelado ? 'reactivado' : 'cancelado'}.`, 'exito');
     } catch (e) { mensaje(p_mensaje, e.message); }
 };
 
-if (!ID) {
-    mensaje(p_mensaje,'Falta el ID del programa.');
-} else {
-    (async () => {
-        await cargarUsuario(); // el rol define si se muestra Editar
-        if (usuario?.rol === 'admin') $('btnEditar').classList.remove('oculto');
-        if (usuario?.rol === 'admin') $('btnCancelar').classList.remove('oculto');
-        if (usuario?.rol === 'beneficiario') $('btnInscribirme').classList.remove('oculto');
-        await Promise.all([cargarInfo(), cargarGraficos()]);
-    })().catch((e) => mensaje(p_mensaje,e.message));
-}
+$('btnDescargarJSON').addEventListener('click', () => descargarDatos([programa,estadisticas], programa.nombre, false));
+$('btnDescargarCSV').addEventListener('click', () => descargarDatos([programa,estadisticas], programa.nombre, true));
