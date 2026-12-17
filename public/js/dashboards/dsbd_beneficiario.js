@@ -52,8 +52,8 @@ function abrirSeguro(url) {
 function sinImagen() {
     const img = $('imgDocumento');
     const ph = document.createElement('div');
-    ph.className = 'perfil-img';
-    ph.style.cssText = 'display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:0.85rem;';
+    ph.className = 'perfil-img sin-imagen-documento';
+    ph.style.cssText = 'display:flex;align-items:center;justify-content:center;font-size:0.875rem;';
     ph.textContent = 'Sin imagen del documento';
     img?.replaceWith(ph);
 }
@@ -291,7 +291,7 @@ $('btnInactivar').onclick = async () => {
         mensaje(p_mensaje ,r.mensaje || `Cuenta ${reactivar ? 'reactivada' : 'inactivada'}.`, 'exito');
     } catch (e) { mensaje(p_mensaje, e.message); }
 };
-$('btnCerrar').onclick = () => window.close();
+$('btnCerrar').onclick = () => window.close() ? usuario_actual.id != ID : window.location.replace(`../login.html`);
 
 $('btnDescargarJSON').addEventListener('click', () => descargarDatos([perfil, programas_asignados, docsList], perfil.nombre, false));
 $('btnDescargarCSV').addEventListener('click', () => descargarDatos([perfil, programas_asignados, docsList], perfil.nombre, true));
