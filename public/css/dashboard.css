@@ -71,20 +71,20 @@
 details summary { cursor: pointer; color: #9fc3ff; font-size: 0.85rem; }
 details[open] summary { margin-bottom: 8px; }
 
-body.vista-beneficiario.modo-aplicacion .panel-app {
+body.modo-aplicacion .panel-app {
   color: #1e293b;
   background: #fff;
   box-shadow: 0 24px 64px rgba(15, 23, 42, 0.12);
 }
 
-body.vista-beneficiario.modo-aplicacion {
+body.modo-aplicacion {
   color: #1e293b;
   background:
     radial-gradient(ellipse at 12% 0, rgba(96, 165, 250, 0.18), transparent 34rem),
     #f1f5f9;
 }
 
-body.vista-beneficiario.modo-aplicacion .panel-app > .vista-panel {
+body.modo-aplicacion .panel-app > .vista-panel {
   margin: 18px 24px;
   border-color: #e2e8f0;
   border-radius: 14px;
@@ -93,182 +93,182 @@ body.vista-beneficiario.modo-aplicacion .panel-app > .vista-panel {
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
 }
 
-body.vista-beneficiario.modo-aplicacion #panelApp > .perfil-panel {
+body.modo-aplicacion #panelApp > .perfil-panel {
   border-color: #1e40af;
   color: #fff;
   background: #1d4ed8;
 }
 
-body.vista-beneficiario.modo-aplicacion #panelApp > .perfil-panel h2,
-body.vista-beneficiario.modo-aplicacion #panelApp > .perfil-panel h3,
-body.vista-beneficiario.modo-aplicacion #panelApp > .perfil-panel .perfil-datos li,
-body.vista-beneficiario.modo-aplicacion #panelApp > .perfil-panel .datos-lista li {
+body.modo-aplicacion #panelApp > .perfil-panel h2,
+body.modo-aplicacion #panelApp > .perfil-panel h3,
+body.modo-aplicacion #panelApp > .perfil-panel .perfil-datos li,
+body.modo-aplicacion #panelApp > .perfil-panel .datos-lista li {
   color: #fff;
 }
 
-body.vista-beneficiario.modo-aplicacion .perfil-panel .perfil {
+body.modo-aplicacion .perfil-panel .perfil {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
   gap: 22px;
 }
 
-body.vista-beneficiario.modo-aplicacion .perfil-panel .perfil-img {
+body.modo-aplicacion .perfil-panel .perfil-img {
   width: 180px;
   border-color: rgba(15, 23, 42, 0.28);
   background: transparent;
 }
 
-body.vista-beneficiario.modo-aplicacion .perfil-panel .sin-imagen-documento {
+body.modo-aplicacion .perfil-panel .sin-imagen-documento {
   color: #dbeafe;
 }
 
-body.vista-beneficiario.modo-aplicacion .perfil-panel .perfil-datos {
+body.modo-aplicacion .perfil-panel .perfil-datos {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(5, auto);
   grid-auto-flow: column;
   gap: 12px 24px;
 }
 
-body.vista-beneficiario.modo-aplicacion .perfil-panel .perfil-datos span,
-body.vista-beneficiario.modo-aplicacion .perfil-panel .datos-lista span {
+body.modo-aplicacion .perfil-panel .perfil-datos span,
+body.modo-aplicacion .perfil-panel .datos-lista span {
   color: #dbeafe;
 }
 
-body.vista-beneficiario.modo-aplicacion #panelApp > .perfil-panel .section {
+body.modo-aplicacion #panelApp > .perfil-panel .section {
   border-color: rgba(255, 255, 255, 0.3);
 }
 
-body.vista-beneficiario.modo-aplicacion .vista-panel h2,
-body.vista-beneficiario.modo-aplicacion .vista-panel h3 {
+body.modo-aplicacion .vista-panel h2,
+body.modo-aplicacion .vista-panel h3 {
   color: #1e293b;
 }
 
-body.vista-beneficiario.modo-aplicacion .vista-panel > p,
-body.vista-beneficiario.modo-aplicacion .perfil-datos li,
-body.vista-beneficiario.modo-aplicacion .datos-lista li,
-body.vista-beneficiario.modo-aplicacion .lista-docs li {
+body.modo-aplicacion .vista-panel > p,
+body.modo-aplicacion .perfil-datos li,
+body.modo-aplicacion .datos-lista li,
+body.modo-aplicacion .lista-docs li {
   color: #334155;
 }
 
-body.vista-beneficiario.modo-aplicacion .perfil-datos li,
-body.vista-beneficiario.modo-aplicacion .lista-docs li {
+body.modo-aplicacion .perfil-datos li,
+body.modo-aplicacion .lista-docs li {
   font-size: 1rem;
 }
 
-body.vista-beneficiario.modo-aplicacion .datos-lista li,
-body.vista-beneficiario.modo-aplicacion .tabla-contenedor td,
-body.vista-beneficiario.modo-aplicacion details summary {
+body.modo-aplicacion .datos-lista li,
+body.modo-aplicacion .tabla-contenedor td,
+body.modo-aplicacion details summary {
   font-size: 0.95rem;
 }
 
-body.vista-beneficiario.modo-aplicacion .perfil-datos span,
-body.vista-beneficiario.modo-aplicacion .datos-lista span,
-body.vista-beneficiario.modo-aplicacion .lista-docs small {
+body.modo-aplicacion .perfil-datos span,
+body.modo-aplicacion .datos-lista span,
+body.modo-aplicacion .lista-docs small {
   font-size: 0.875rem;
 }
 
-body.vista-beneficiario.modo-aplicacion .perfil-datos span,
-body.vista-beneficiario.modo-aplicacion .datos-lista span,
-body.vista-beneficiario.modo-aplicacion .lista-docs small {
+body.modo-aplicacion .perfil-datos span,
+body.modo-aplicacion .datos-lista span,
+body.modo-aplicacion .lista-docs small {
   color: #64748b;
 }
 
-body.vista-beneficiario.modo-aplicacion .perfil-img {
+body.modo-aplicacion .perfil-img {
   border-color: #dbe5f0;
   background: #fff;
 }
 
-body.vista-beneficiario.modo-aplicacion .lista-docs li {
+body.modo-aplicacion .lista-docs li {
   border-color: #e2e8f0;
 }
 
-body.vista-beneficiario.modo-aplicacion details summary {
+body.modo-aplicacion details summary {
   color: #2563eb;
 }
 
-body.vista-beneficiario.modo-aplicacion .section {
+body.modo-aplicacion .section {
   border-color: #e2e8f0;
 }
 
-body.vista-beneficiario.modo-aplicacion .section h3 {
+body.modo-aplicacion .section h3 {
   color: #334155;
 }
 
-body.vista-beneficiario.modo-aplicacion .tabla-contenedor {
+body.modo-aplicacion .tabla-contenedor {
   border-color: #dbe5f0;
   background: #fff;
 }
 
-body.vista-beneficiario.modo-aplicacion th,
-body.vista-beneficiario.modo-aplicacion td {
+body.modo-aplicacion th,
+body.modo-aplicacion td {
   border-color: #e2e8f0;
 }
 
-body.vista-beneficiario.modo-aplicacion th {
+body.modo-aplicacion th {
   color: #475569;
   background: #f1f5f9;
   font-size: 0.82rem;
 }
 
-body.vista-beneficiario.modo-aplicacion td {
+body.modo-aplicacion td {
   color: #334155;
 }
 
-body.vista-beneficiario.modo-aplicacion tbody tr:nth-child(even) {
+body.modo-aplicacion tbody tr:nth-child(even) {
   background: #f8fafc;
 }
 
-body.vista-beneficiario.modo-aplicacion tbody tr:hover {
+body.modo-aplicacion tbody tr:hover {
   background: #eff6ff;
 }
 
-body.vista-beneficiario.modo-aplicacion .btn,
-body.vista-beneficiario.modo-aplicacion .btn-secundario {
+body.modo-aplicacion .btn,
+body.modo-aplicacion .btn-secundario {
   border-color: #cbd5e1;
   color: #334155;
   background: #fff;
 }
 
-body.vista-beneficiario.modo-aplicacion .barra-app #btnEditar,
-body.vista-beneficiario.modo-aplicacion .barra-app #btnCerrar {
+body.modo-aplicacion .barra-app #btnEditar,
+body.modo-aplicacion .barra-app #btnCerrar {
   border-color: #2563eb;
   color: #fff;
   background: #2563eb;
 }
 
-body.vista-beneficiario.modo-aplicacion .barra-app #btnEditar:hover,
-body.vista-beneficiario.modo-aplicacion .barra-app #btnCerrar:hover {
+body.modo-aplicacion .barra-app #btnEditar:hover,
+body.modo-aplicacion .barra-app #btnCerrar:hover {
   border-color: #1d4ed8;
   color: #fff;
   background: #1d4ed8;
 }
 
-body.vista-beneficiario.modo-aplicacion #panelEdicion #formBeneficiario .actions {
+body.modo-aplicacion #panelEdicion #formBeneficiario .actions {
   border: 1px solid #dbe5f0;
   color: #1e293b;
   background: #fff;
 }
 
-body.vista-beneficiario.modo-aplicacion .btn:hover,
-body.vista-beneficiario.modo-aplicacion .btn-secundario:hover {
+body.modo-aplicacion .btn:hover,
+body.modo-aplicacion .btn-secundario:hover {
   border-color: #60a5fa;
   color: #1d4ed8;
   background: #eff6ff;
 }
 
-body.vista-beneficiario.modo-aplicacion .btn-primario {
+body.modo-aplicacion .btn-primario {
   border-color: #2563eb;
   color: #fff;
   background: #2563eb;
 }
 
-body.vista-beneficiario.modo-aplicacion .btn-primario:hover {
+body.modo-aplicacion .btn-primario:hover {
   border-color: #1d4ed8;
   color: #fff;
   background: #1d4ed8;
 }
 
-body.vista-beneficiario.modo-aplicacion .tabla-contenedor td > .btn {
+body.modo-aplicacion .tabla-contenedor td > .btn {
   border-color: #2563eb;
   color: #fff;
   background: #2563eb;
@@ -277,66 +277,66 @@ body.vista-beneficiario.modo-aplicacion .tabla-contenedor td > .btn {
   font-weight: 600;
 }
 
-body.vista-beneficiario.modo-aplicacion .tabla-contenedor td > .btn:hover {
+body.modo-aplicacion .tabla-contenedor td > .btn:hover {
   border-color: #1d4ed8;
   color: #fff;
   background: #1d4ed8;
 }
 
-body.vista-beneficiario.modo-aplicacion .estado-vacio {
+body.modo-aplicacion .estado-vacio {
   color: #64748b;
 }
 
-body.vista-beneficiario.modo-aplicacion .estado-activo {
+body.modo-aplicacion .estado-activo {
   color: #166534;
 }
 
-body.vista-beneficiario.modo-aplicacion .estado-finalizado,
-body.vista-beneficiario.modo-aplicacion .estado-cerrado {
+body.modo-aplicacion .estado-finalizado,
+body.modo-aplicacion .estado-cerrado {
   color: #475569;
 }
 
-body.vista-beneficiario.modo-aplicacion .estado-cancelado {
+body.modo-aplicacion .estado-cancelado {
   color: #991b1b;
 }
 
-body.vista-beneficiario.modo-aplicacion .estado-en-revision,
-body.vista-beneficiario.modo-aplicacion .estado-suspendido {
+body.modo-aplicacion .estado-en-revision,
+body.modo-aplicacion .estado-suspendido {
   color: #92400e;
 }
 
-body.vista-beneficiario.modo-aplicacion .mensaje.error {
+body.modo-aplicacion .mensaje.error {
   color: #991b1b;
   background: #fee2e2;
 }
 
-body.vista-beneficiario.modo-aplicacion .mensaje.exito {
+body.modo-aplicacion .mensaje.exito {
   color: #166534;
   background: #dcfce7;
 }
 
-body.vista-beneficiario.modo-aplicacion .panel-app:not(.oculto) ~ footer a {
+body.modo-aplicacion .panel-app:not(.oculto) ~ footer a {
   color: #dbeafe;
 }
 
-body.vista-beneficiario.modo-aplicacion .panel-app:not(.oculto) ~ footer {
+body.modo-aplicacion .panel-app:not(.oculto) ~ footer {
   color: #fff;
 }
 
-body.vista-beneficiario.modo-aplicacion .panel-app:not(.oculto) ~ footer a:hover {
+body.modo-aplicacion .panel-app:not(.oculto) ~ footer a:hover {
   color: #fff;
 }
 
 @media (max-width: 760px) {
-  body.vista-beneficiario.modo-aplicacion .panel-app > .vista-panel {
+  body.modo-aplicacion .panel-app > .vista-panel {
     margin: 14px 12px;
   }
 
-  body.vista-beneficiario.modo-aplicacion .perfil-panel .perfil {
+  body.modo-aplicacion .perfil-panel .perfil {
     grid-template-columns: 1fr;
   }
 
-  body.vista-beneficiario.modo-aplicacion .perfil-panel .perfil-datos {
+  body.modo-aplicacion .perfil-panel .perfil-datos {
     grid-template-columns: 1fr;
     grid-template-rows: none;
     grid-auto-flow: row;
