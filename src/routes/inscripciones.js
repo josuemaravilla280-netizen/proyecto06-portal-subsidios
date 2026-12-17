@@ -124,12 +124,15 @@ router.put('/:id/:programaId', operador, idValido, a(async (req, res) => {
     if (r.yaResuelta) return res.status(409).json({ ok: false, mensaje: 'La inscripción ya no está en espera.' });
     let notificacionEnviada;
     try {
-        const {personaNombre, programaNombre, beneficiarioPersonaDocumento} = await getDB();
+        const {personaNombre, programaNombre, beneficiarioPersonaDocumento, beneficiarioEmail} = await getDB();
         const documento = await beneficiarioPersonaDocumento(beneficiarioId);
         const beneficiario = await personaNombre(documento);
         const programa = await programaNombre(programaId);
+        const email = await beneficiarioEmail(beneficiarioId);
+        // const telefono = await beneficiarioTelefono(beneficiarioId);
 
-        const { subject, text } = buildContent('asignacionAprobada' ? estado==3 : 'asignacionCancelada', { beneficiario, programa });
+
+        const { subject, text } = buildContent(estado==3 ? 'asignacionAprobada' : 'asignacionCancelada', { beneficiario, programa });
         const tasks = [];
         if (email) tasks.push(sendEmail({ to: email, subject, text }));
         //   if (telefono) tasks.push(sendSms({ to: telefono, text }));
