@@ -37,18 +37,6 @@ function abrirSeguro(url) {
     }
 }
 
-async function cargarUsuario() {
-    try {
-        const r = await pedir('/api/auth/me');
-        if (r.usuario) {
-            usuario = r.usuario;
-            document.body.classList.toggle('portal-administracion', esStaff() || usuario.rol === 'beneficiario');
-            document.body.classList.toggle('portal-beneficiario', usuario.rol === 'beneficiario');
-            $('datosUsuario').textContent = `${r.usuario.nombre} · Rol: ${r.usuario.rol}`;
-        }
-    } catch { /* sin sesión: las demás solicitudes mostrarán el error */ }
-}
-
 /* Perfil: { nombre, departamento, municipio, direccion, edad, numero_documento, numero_pasaporte, imagen_documento, fecha_nacimiento, estado_cuenta, datos (jsonb de la cuenta) } */
 function sinImagen() {
     const img = $('imgDocumento');

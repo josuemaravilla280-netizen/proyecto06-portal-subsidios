@@ -12,29 +12,6 @@ let usuarioActual = null;
 let programaEditando = null;
 let beneficiarioEditando = null;
 
-// Envía solicitudes al servidor y procesa las respuestas.
-async function api(url, opciones = {}) {
-    const respuesta = await fetch(url, {
-        credentials: 'same-origin',
-        headers: {
-            'Content-Type': 'application/json',
-            ...(opciones.headers || {})
-        },
-        ...opciones
-    });
-
-    const datos = await respuesta.json().catch(() => ({
-        ok: false,
-        mensaje: 'Respuesta no válida del servidor.'
-    }));
-
-    if (!respuesta.ok) {
-        throw new Error(datos.mensaje || 'Ocurrió un error.');
-    }
-
-    return datos;
-}
-
 // Comprueba si existe una sesión activa al cargar la página.
 (async function comprobarSesion() {
     try {
@@ -90,9 +67,6 @@ $('#btnSalir').addEventListener('click', async () => {
         usuarioActual = null;
         panelApp.classList.add('oculto');
         pantallaLogin.classList.remove('oculto');
-        document.body.classList.remove('modo-aplicacion');
-        document.body.classList.remove('portal-administracion');
-        document.body.classList.remove('portal-beneficiario');
         $('#inicioForm').reset();
         mensajeLogin.className = 'mensaje';
     }

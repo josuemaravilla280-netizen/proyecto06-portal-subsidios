@@ -8,24 +8,6 @@ const p_mensaje = $('mensaje');
 let usuario = null; // sesión actual (/api/auth/me)
 let programa = null; // datos cargados del programa
 
-async function cargarUsuario() {
-    try {
-        const r = await pedir('/api/auth/me');
-        if (r.usuario) {
-            usuario = r.usuario;
-            document.body.classList.toggle(
-                'portal-administracion',
-                ['admin', 'operador', 'beneficiario'].includes(r.usuario.rol)
-            );
-            document.body.classList.toggle(
-                'portal-beneficiario',
-                r.usuario.rol === 'beneficiario'
-            );
-            $('datosUsuario').textContent = `${r.usuario.nombre} · Rol: ${r.usuario.rol}`;
-        }
-    } catch { /* sin sesión: las demás solicitudes mostrarán el error */ }
-}
-
 /* Programa: { nombre, tipo, entrega, descripcion, cupos_maximos, entidad_nombre, estado, periodicidad,fecha_inicio, fecha_final, documentos, zonas_nombres, datos (jsonb) } */
 async function cargarInfo() {
     const p = await pedir(API);

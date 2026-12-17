@@ -5,14 +5,14 @@
   <title>Programa - Portal de Subsidios</title>
   <link rel="stylesheet" href="../css/estilos.css"><link rel="stylesheet" href="../css/dashboard.css">
   <style>
-    body.modo-aplicacion.portal-administracion {
+    body.modo-aplicacion{
       color: #1e293b;
       background:
         radial-gradient(ellipse at 12% 0, rgba(96, 165, 250, 0.18), transparent 34rem),
         #f1f5f9;
     }
 
-    body.modo-aplicacion.portal-administracion .panel-app {
+    body.modo-aplicacion.panel-app {
       width: min(1100px, calc(100% - 24px));
       margin: 22px auto 28px;
       border: 1px solid #dbe5f0;
@@ -22,13 +22,13 @@
       box-shadow: 0 24px 64px rgba(15, 23, 42, 0.12);
     }
 
-    body.modo-aplicacion.portal-administracion .barra-app {
+    body.modo-aplicacion.barra-app {
       min-height: 171px;
       padding: 30px 36px 26px;
       border-bottom-color: #e2e8f0;
     }
 
-    body.modo-aplicacion.portal-administracion .barra-app .tag-portal {
+    body.modo-aplicacion.barra-app .tag-portal {
       min-height: 32px;
       padding: 0 13px;
       border-color: #cbdcf5;
@@ -39,26 +39,26 @@
       letter-spacing: 0.08em;
     }
 
-    body.modo-aplicacion.portal-administracion .barra-app h1 {
+    body.modo-aplicacion.barra-app h1 {
       margin: 18px 0 6px;
       color: #1e293b;
       font-size: clamp(24px, 3vw, 30px);
       line-height: 1.15;
     }
 
-    body.modo-aplicacion.portal-administracion .barra-app p {
+    body.modo-aplicacion.barra-app p {
       color: #64748b;
       font-size: 15px;
     }
 
-    body.modo-aplicacion.portal-administracion .barra-app > div:last-child {
+    body.modo-aplicacion.barra-app > div:last-child {
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
       gap: 9px;
     }
 
-    body.modo-aplicacion.portal-administracion .barra-app .btn-secundario {
+    body.modo-aplicacion.barra-app .btn-secundario {
       min-height: 50px;
       margin: 0;
       padding: 0 18px;
@@ -70,7 +70,7 @@
       font-weight: 700;
     }
 
-    body.modo-aplicacion.portal-administracion .barra-app .btn-secundario:hover {
+    body.modo-aplicacion.barra-app .btn-secundario:hover {
       border-color: #93c5fd;
       color: #1d4ed8;
       background: #eff6ff;
@@ -90,7 +90,7 @@
       background: #1d4ed8;
     }
 
-    body.modo-aplicacion.portal-administracion #panelInformacion.vista-panel {
+    body.modo-aplicacion#panelInformacion.vista-panel {
       min-height: 0;
       margin: 20px 28px 30px;
       padding: 36px;
@@ -101,24 +101,24 @@
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
     }
 
-    body.modo-aplicacion.portal-administracion #panelInformacion.programa-insumos-agricolas {
+    body.modo-aplicacion#panelInformacion.programa-insumos-agricolas {
       background:
         linear-gradient(110deg, rgba(221, 246, 244, 0.86), rgba(202, 235, 237, 0.78) 58%, rgba(201, 223, 246, 0.76)),
         url("../img/insumos-agricolas.jpg") center 48% / cover no-repeat;
     }
 
-    body.modo-aplicacion.portal-administracion #panelInformacion > h2 {
+    body.modo-aplicacion#panelInformacion > h2 {
       margin-bottom: 16px;
       color: #1e293b;
       font-size: clamp(22px, 2.4vw, 27px);
       font-weight: 800;
     }
 
-    body.modo-aplicacion.portal-administracion #panelInformacion .info-programa {
+    body.modo-aplicacion#panelInformacion .info-programa {
       gap: 16px 18px;
     }
 
-    body.modo-aplicacion.portal-administracion #panelInformacion .info-programa > div {
+    body.modo-aplicacion#panelInformacion .info-programa > div {
       min-width: 0;
       padding: 16px;
       border: 1px solid rgba(226, 232, 240, 0.92);
@@ -127,13 +127,13 @@
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
-    body.modo-aplicacion.portal-administracion #panelInformacion .info-programa span {
+    body.modo-aplicacion#panelInformacion .info-programa span {
       margin-bottom: 4px;
       color: #64748b;
       font-size: 14px;
     }
 
-    body.modo-aplicacion.portal-administracion #panelInformacion .info-programa strong {
+    body.modo-aplicacion#panelInformacion .info-programa strong {
       display: block;
       color: #1e293b;
       font-size: 16px;
@@ -141,15 +141,15 @@
       overflow-wrap: anywhere;
     }
 
-    body.modo-aplicacion.portal-administracion #panelInformacion .section {
+    body.modo-aplicacion#panelInformacion .section {
       border-color: rgba(148, 163, 184, 0.42);
     }
 
-    body.modo-aplicacion.portal-administracion #panelInformacion .section h3 {
+    body.modo-aplicacion#panelInformacion .section h3 {
       color: #1e293b;
     }
 
-    body.modo-aplicacion.portal-administracion #panelInformacion .datos-lista li {
+    body.modo-aplicacion#panelInformacion .datos-lista li {
       display: flex;
       min-width: 0;
       flex-direction: column;
@@ -162,19 +162,19 @@
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
-    body.modo-aplicacion.portal-administracion #panelInformacion .datos-lista span {
+    body.modo-aplicacion#panelInformacion .datos-lista span {
       color: #64748b;
       font-size: 14px;
     }
 
-    body.modo-aplicacion.portal-administracion #panelInformacion .datos-lista b {
+    body.modo-aplicacion#panelInformacion .datos-lista b {
       color: #1e293b;
       font-size: 16px;
       line-height: 1.45;
       overflow-wrap: anywhere;
     }
 
-    body.modo-aplicacion.portal-administracion .panel-app > section.vista-panel:last-of-type {
+    body.modo-aplicacion.panel-app > section.vista-panel:last-of-type {
       min-height: 0;
       margin: 0 28px 30px;
       padding: 30px 32px;
@@ -185,38 +185,38 @@
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
     }
 
-    body.modo-aplicacion.portal-administracion .panel-app > section.vista-panel:last-of-type .grafico h3 {
+    body.modo-aplicacion.panel-app > section.vista-panel:last-of-type .grafico h3 {
       color: #1e293b;
     }
 
-    body.modo-aplicacion.portal-administracion .panel-app > section.vista-panel:last-of-type .leyenda {
+    body.modo-aplicacion.panel-app > section.vista-panel:last-of-type .leyenda {
       color: #475569;
     }
 
     @media (max-width: 760px) {
-      body.modo-aplicacion.portal-administracion .panel-app {
+      body.modo-aplicacion.panel-app {
         width: calc(100% - 24px);
         margin: 16px auto 20px;
         border-radius: 16px;
       }
 
-      body.modo-aplicacion.portal-administracion .barra-app {
+      body.modo-aplicacion.barra-app {
         min-height: 0;
         flex-wrap: wrap;
         padding: 22px 20px 18px;
       }
 
-      body.modo-aplicacion.portal-administracion .barra-app > div:last-child {
+      body.modo-aplicacion.barra-app > div:last-child {
         width: 100%;
         justify-content: flex-start;
       }
 
-      body.modo-aplicacion.portal-administracion #panelInformacion.vista-panel {
+      body.modo-aplicacion#panelInformacion.vista-panel {
         margin: 16px;
         padding: 22px 18px;
       }
 
-      body.modo-aplicacion.portal-administracion .panel-app > section.vista-panel:last-of-type {
+      body.modo-aplicacion.panel-app > section.vista-panel:last-of-type {
         margin: 0 16px 20px;
         padding: 22px 18px;
       }
