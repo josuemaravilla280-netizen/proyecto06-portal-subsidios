@@ -13,7 +13,7 @@ const TEMPLATES = {
     },
     asignacionCancelada: {
         subject: 'Asignación cancelada',
-        body: 'Saludos {{beneficiario}}, le informamos que no {{programa}}.',
+        body: 'Saludos {{beneficiario}}, le informamos que no fue aceptado en el programa {{programa}}.',
     },
 };
 
